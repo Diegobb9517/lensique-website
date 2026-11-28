@@ -6286,3 +6286,13 @@ body.no-scroll .whatsapp-float {
     display: inline-block !important;
   }
 }
+
+
+@keyframes lsq-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.lsq-spin {
+  animation: lsq-spin 0.9s linear infinite;
+}

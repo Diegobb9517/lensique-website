@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Trash2, CreditCard, ShoppingBag, MapPin, Clock, Check, ChevronLeft, ShieldCheck } from 'lucide-react';
+import { X, Trash2, CreditCard, ShoppingBag, MapPin, Clock, Check, ChevronLeft, ShieldCheck, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { useCart, isKitItem, isContactLensItem } from '../context/CartContext';
 import { resolveImageUrl } from '../App';
 import { parseCartItemDisplay } from '../lib/format';
@@ -66,6 +66,10 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
   const [paypalClientId, setPaypalClientId] = useState<string>('');
   const [paypalSdkReady, setPaypalSdkReady] = useState(false);
   const currentPaypalCheckoutIdRef = React.useRef<number | null>(null);
+  const [isConnectingMp, setIsConnectingMp] = useState(false);
+  const [paypalNotice, setPaypalNotice] = useState<{ type: 'cancelled' | 'popup_blocked' | 'info'; message: string } | null>(null);
+  const mpTimeoutRef = React.useRef<any>(null);
+  const paypalButtonsRef = React.useRef<any>(null);
   
   const [buyerName, setBuyerName] = useState('');
   const [buyerPhone, setBuyerPhone] = useState('');
@@ -119,6 +123,73 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
       script.addEventListener('load', () => setPaypalSdkReady(true));
     }
   }, [paypalClientId]);
+
+  // Limpieza integral cuando se cierra el drawer o se cancela el checkout
+  useEffect(() => {
+    if (!showCheckoutForm || !isCartOpen) {
+      if (mpTimeoutRef.current) {
+        clearTimeout(mpTimeoutRef.current);
+        mpTimeoutRef.current = null;
+      }
+      setIsConnectingMp(false);
+      setIsProcessing(false);
+      setPaymentError('');
+      setPaypalNotice(null);
+      if (paypalButtonsRef.current) {
+        try { paypalButtonsRef.current.close?.(); } catch (e) {}
+        paypalButtonsRef.current = null;
+      }
+      const container = document.getElementById('paypal-button-container');
+      if (container) container.innerHTML = '';
+    }
+  }, [showCheckoutForm, isCartOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (mpTimeoutRef.current) {
+        clearTimeout(mpTimeoutRef.current);
+        mpTimeoutRef.current = null;
+      }
+      if (paypalButtonsRef.current) {
+        try { paypalButtonsRef.current.close?.(); } catch (e) {}
+        paypalButtonsRef.current = null;
+      }
+    };
+  }, []);
+
+  // Cambio limpio de método de pago (Mercado Pago <-> PayPal)
+  const handleSelectPaymentMethod = (method: 'MERCADOPAGO' | 'PAYPAL') => {
+    if (method === selectedPaymentMethod) return;
+
+    // 1. Limpiar estados de carga y temporizadores
+    setIsProcessing(false);
+    setIsConnectingMp(false);
+    if (mpTimeoutRef.current) {
+      clearTimeout(mpTimeoutRef.current);
+      mpTimeoutRef.current = null;
+    }
+
+    // 2. Limpiar errores y notificaciones previas
+    setPaymentError('');
+    setPaypalNotice(null);
+    setFormError('');
+
+    // 3. Desmontar widget de PayPal inmediatamente si cambiamos a Mercado Pago
+    if (method === 'MERCADOPAGO') {
+      if (paypalButtonsRef.current) {
+        try {
+          paypalButtonsRef.current.close?.();
+        } catch (e) {}
+        paypalButtonsRef.current = null;
+      }
+      const container = document.getElementById('paypal-button-container');
+      if (container) {
+        container.innerHTML = '';
+      }
+    }
+
+    setSelectedPaymentMethod(method);
+  };
 
   const handleInputFocus = (e: React.FocusEvent<HTMLElement>) => {
     setTimeout(() => {
@@ -351,13 +422,29 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
 
   // Montar botones de PayPal cuando el usuario seleccione PayPal en el Paso 2
   useEffect(() => {
-    if (!showCheckoutForm || selectedPaymentMethod !== 'PAYPAL' || !paypalSdkReady || !(window as any).paypal) {
+    // Si no está en formulario de checkout o el método seleccionado NO es PayPal, limpiar y salir
+    if (!showCheckoutForm || selectedPaymentMethod !== 'PAYPAL') {
+      if (paypalButtonsRef.current) {
+        try { paypalButtonsRef.current.close?.(); } catch (e) {}
+        paypalButtonsRef.current = null;
+      }
+      const container = document.getElementById('paypal-button-container');
+      if (container) container.innerHTML = '';
+      return;
+    }
+
+    if (!paypalSdkReady || !(window as any).paypal) {
       return;
     }
 
     const container = document.getElementById('paypal-button-container');
     if (!container) return;
     container.innerHTML = '';
+
+    if (paypalButtonsRef.current) {
+      try { paypalButtonsRef.current.close?.(); } catch (e) {}
+      paypalButtonsRef.current = null;
+    }
 
     try {
       const buttons = (window as any).paypal.Buttons({
@@ -366,6 +453,31 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
           color: 'gold',
           shape: 'rect',
           label: 'paypal'
+        },
+        onClick: (data: any, actions: any) => {
+          setPaymentError('');
+          setPaypalNotice(null);
+          setFormError('');
+
+          if (!buyerName.trim() || !buyerPhone.trim()) {
+            setFormError('Nombre y teléfono son obligatorios.');
+            return actions.reject();
+          }
+          const phoneClean = buyerPhone.replace(/\D/g, '');
+          if (phoneClean.length !== 10) {
+            setFormError('El teléfono debe tener 10 dígitos.');
+            return actions.reject();
+          }
+          if (buyerEmail.trim() && !/^\S+@\S+\.\S+$/.test(buyerEmail)) {
+            setFormError('Ingresa un correo electrónico válido.');
+            return actions.reject();
+          }
+          if (deliveryMethod === 'HOME_DELIVERY' && (!addressDetails.street || !addressDetails.exterior || !addressDetails.colony || !addressDetails.zip || !addressDetails.city || !addressDetails.state)) {
+            setFormError('Por favor completa todos los campos requeridos de la dirección de envío.');
+            return actions.reject();
+          }
+
+          return actions.resolve();
         },
         createOrder: async () => {
           if (!buyerName.trim() || !buyerPhone.trim()) {
@@ -388,6 +500,7 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
           setFormError('');
           setIsProcessing(true);
           setPaymentError('');
+          setPaypalNotice(null);
 
           try {
             localStorage.setItem('lensique_last_order_delivery', maxDelStr);
@@ -432,6 +545,7 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
         onApprove: async (data: any) => {
           setIsProcessing(true);
           setPaymentError('');
+          setPaypalNotice(null);
           try {
             const checkoutId = currentPaypalCheckoutIdRef.current;
             const res = await fetch(`${API_BASE}/api/checkout/paypal/capture-order`, {
@@ -455,14 +569,38 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
           }
         },
         onError: (err: any) => {
-          console.error('PayPal onError:', err);
+          console.warn('PayPal onError:', err);
           setIsProcessing(false);
-          setPaymentError('Hubo un inconveniente con PayPal. Puedes intentar de nuevo o seleccionar Mercado Pago.');
+
+          const errString = String(err?.message || err || '').toLowerCase();
+          const isPopupBlocked = errString.includes('popup') || 
+                                 errString.includes('window') || 
+                                 errString.includes('blocked') || 
+                                 errString.includes('pop-up') ||
+                                 errString.includes('closed before');
+
+          if (isPopupBlocked) {
+            setPaymentError('');
+            setPaypalNotice({
+              type: 'popup_blocked',
+              message: 'Tu navegador bloqueó la ventana de PayPal. Permite las ventanas emergentes para este sitio y vuelve a intentar.'
+            });
+          } else {
+            setPaypalNotice(null);
+            setPaymentError('Hubo un inconveniente al conectar con PayPal. Puedes intentar de nuevo o seleccionar Mercado Pago.');
+          }
         },
         onCancel: () => {
           setIsProcessing(false);
+          setPaymentError('');
+          setPaypalNotice({
+            type: 'cancelled',
+            message: 'Cancelaste el pago con PayPal. Puedes intentar de nuevo o elegir otro método.'
+          });
         }
       });
+
+      paypalButtonsRef.current = buttons;
 
       buttons.render('#paypal-button-container').catch((err: any) => {
         console.warn('PayPal button render catch:', err);
@@ -470,6 +608,15 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
     } catch (e) {
       console.error('Failed to create PayPal buttons:', e);
     }
+
+    return () => {
+      if (paypalButtonsRef.current) {
+        try { paypalButtonsRef.current.close?.(); } catch (e) {}
+        paypalButtonsRef.current = null;
+      }
+      const cont = document.getElementById('paypal-button-container');
+      if (cont) cont.innerHTML = '';
+    };
   }, [showCheckoutForm, selectedPaymentMethod, paypalSdkReady, finalTotal, buyerName, buyerPhone, buyerEmail, deliveryMethod, addressDetails, items, maxDelStr]);
 
   // ============================================================
@@ -525,8 +672,25 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
     }
     
     setFormError('');
+    setPaypalNotice(null);
+    setPaymentError('');
+
+    if (mpTimeoutRef.current) {
+      clearTimeout(mpTimeoutRef.current);
+      mpTimeoutRef.current = null;
+    }
+
     try {
       setIsProcessing(true);
+      setIsConnectingMp(true);
+
+      // Timeout de aviso claro a los 8.5 segundos si la conexión tarda demasiado
+      mpTimeoutRef.current = setTimeout(() => {
+        setIsConnectingMp(false);
+        setIsProcessing(false);
+        setPaymentError('Tardó más de lo normal. Revisa tu conexión e intenta de nuevo.');
+      }, 8500);
+
       localStorage.setItem('lensique_last_order_delivery', maxDelStr);
       localStorage.setItem('lensique_last_order_delivery_method', deliveryMethod);
       if (deliveryMethod === 'HOME_DELIVERY') {
@@ -558,13 +722,25 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
       try {
         responseData = JSON.parse(responseText);
       } catch (err) {
+        if (mpTimeoutRef.current) {
+          clearTimeout(mpTimeoutRef.current);
+          mpTimeoutRef.current = null;
+        }
         console.error("Non-JSON response from server:", responseText);
-        setPaymentError('El servidor está iniciando o hubo un error (502). Por favor, espera un momento e intenta de nuevo.');
+        setPaymentError('El servidor está iniciando o tardó en responder. Por favor intenta de nuevo.');
+        setIsConnectingMp(false);
         setIsProcessing(false);
         return;
       }
       
       if (responseData && responseData.init_point) {
+        if (mpTimeoutRef.current) {
+          clearTimeout(mpTimeoutRef.current);
+          mpTimeoutRef.current = null;
+        }
+        // Mantenemos el estado de carga activo hasta que ocurra la redirección completa
+        setIsConnectingMp(true);
+        setIsProcessing(true);
         window.location.href = responseData.init_point;
         return;
       }
@@ -630,8 +806,13 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
       setPaymentError(responseData.error || 'No se pudo iniciar el pago. Intenta de nuevo.');
       setIsProcessing(false);
     } catch (e: any) {
-      setPaymentError('Error de conexión. Si el servidor estaba inactivo, intenta de nuevo. (' + (e.message || 'Error desconocido') + ')');
+      if (mpTimeoutRef.current) {
+        clearTimeout(mpTimeoutRef.current);
+        mpTimeoutRef.current = null;
+      }
+      setIsConnectingMp(false);
       setIsProcessing(false);
+      setPaymentError('Tardó más de lo normal o hubo un problema de conexión. Revisa tu conexión e intenta de nuevo.');
     }
   };
 
@@ -1092,10 +1273,7 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                         {/* Opción Mercado Pago */}
                         <div
-                          onClick={() => {
-                            setSelectedPaymentMethod('MERCADOPAGO');
-                            setPaymentError('');
-                          }}
+                          onClick={() => handleSelectPaymentMethod('MERCADOPAGO')}
                           style={{
                             border: selectedPaymentMethod === 'MERCADOPAGO' ? '2px solid #16223f' : '1px solid #e2e8f0',
                             background: selectedPaymentMethod === 'MERCADOPAGO' ? '#f8fafc' : '#ffffff',
@@ -1122,10 +1300,7 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
 
                         {/* Opción PayPal */}
                         <div
-                          onClick={() => {
-                            setSelectedPaymentMethod('PAYPAL');
-                            setPaymentError('');
-                          }}
+                          onClick={() => handleSelectPaymentMethod('PAYPAL')}
                           style={{
                             border: selectedPaymentMethod === 'PAYPAL' ? '2px solid #16223f' : '1px solid #e2e8f0',
                             background: selectedPaymentMethod === 'PAYPAL' ? '#f8fafc' : '#ffffff',
@@ -1152,43 +1327,220 @@ export function CartDrawer({ onOpenConfigurator }: CartDrawerProps = {}) {
                       </div>
                     </div>
 
+                    {/* Aviso neutro de PayPal (cancelación o popup bloqueado) */}
+                    {selectedPaymentMethod === 'PAYPAL' && paypalNotice && (
+                      paypalNotice.type === 'popup_blocked' ? (
+                        <div style={{
+                          padding: '14px',
+                          background: '#fffbeb',
+                          border: '1px solid #fde68a',
+                          borderRadius: '12px',
+                          marginBottom: '14px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '10px'
+                        }}>
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                            <span style={{ fontSize: '17px', lineHeight: 1 }}>🛡️</span>
+                            <div>
+                              <div style={{ fontSize: '13px', fontWeight: 700, color: '#92400e', marginBottom: '3px' }}>
+                                Ventana emergente bloqueada
+                              </div>
+                              <div style={{ fontSize: '12.5px', color: '#78350f', lineHeight: 1.45 }}>
+                                Tu navegador bloqueó la ventana de PayPal. Permite las ventanas emergentes para este sitio y vuelve a intentar.
+                              </div>
+                              <div style={{ fontSize: '11.5px', color: '#92400e', marginTop: '6px', background: 'rgba(254, 243, 199, 0.7)', padding: '6px 10px', borderRadius: '6px' }}>
+                                💡 En la barra de direcciones de tu navegador, haz clic en el ícono de ventana emergente y selecciona <b>"Permitir siempre"</b>.
+                              </div>
+                            </div>
+                          </div>
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', paddingTop: '4px', borderTop: '1px solid #fef3c7' }}>
+                            <button
+                              type="button"
+                              onClick={() => handleSelectPaymentMethod('MERCADOPAGO')}
+                              style={{
+                                padding: '7px 14px',
+                                background: '#16223f',
+                                color: '#ffffff',
+                                border: 'none',
+                                borderRadius: '8px',
+                                fontSize: '12px',
+                                fontWeight: 600,
+                                cursor: 'pointer'
+                              }}
+                            >
+                              Pagar con Mercado Pago
+                            </button>
+                            <span style={{ fontSize: '11.5px', color: '#78350f' }}>o presiona el botón amarillo para reintentar</span>
+                          </div>
+                        </div>
+                      ) : (
+                        <div style={{
+                          padding: '12px 14px',
+                          background: '#f8fafc',
+                          border: '1px solid #cbd5e1',
+                          borderRadius: '12px',
+                          marginBottom: '14px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '8px'
+                        }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#334155', fontWeight: 500 }}>
+                            <span style={{ fontSize: '15px' }}>ℹ️</span>
+                            <span>{paypalNotice.message}</span>
+                          </div>
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              onClick={() => handleSelectPaymentMethod('MERCADOPAGO')}
+                              style={{
+                                padding: '6px 14px',
+                                background: '#16223f',
+                                color: '#ffffff',
+                                border: 'none',
+                                borderRadius: '8px',
+                                fontSize: '12px',
+                                fontWeight: 600,
+                                cursor: 'pointer'
+                              }}
+                            >
+                              Pagar con Mercado Pago
+                            </button>
+                            <span style={{ fontSize: '11.5px', color: '#64748b' }}>o haz clic abajo para reintentar con PayPal</span>
+                          </div>
+                        </div>
+                      )
+                    )}
+
+                    {/* Mensaje de error de pago con opción clara de reintentar */}
                     {paymentError && (
-                      <div style={{ padding: '10px 12px', background: '#fef2f2', color: '#b91c1c', borderRadius: '10px', fontSize: '12.5px', marginBottom: '14px', border: '1px solid #fecaca' }}>
-                        ⚠️ {paymentError}
+                      <div style={{
+                        padding: '12px 14px',
+                        background: '#fef2f2',
+                        color: '#991b1b',
+                        borderRadius: '12px',
+                        fontSize: '12.5px',
+                        marginBottom: '14px',
+                        border: '1px solid #fecaca',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px'
+                      }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600 }}>
+                          <AlertCircle size={16} color="#dc2626" style={{ flexShrink: 0 }} />
+                          <span>{paymentError}</span>
+                        </div>
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                          {selectedPaymentMethod === 'MERCADOPAGO' ? (
+                            <button
+                              type="button"
+                              onClick={payOnline}
+                              style={{
+                                alignSelf: 'flex-start',
+                                padding: '6px 14px',
+                                background: '#dc2626',
+                                color: '#ffffff',
+                                border: 'none',
+                                borderRadius: '8px',
+                                fontSize: '12px',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '6px'
+                              }}
+                            >
+                              <RefreshCw size={13} />
+                              <span>Reintentar pago</span>
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleSelectPaymentMethod('MERCADOPAGO')}
+                              style={{
+                                alignSelf: 'flex-start',
+                                padding: '6px 14px',
+                                background: '#16223f',
+                                color: '#ffffff',
+                                border: 'none',
+                                borderRadius: '8px',
+                                fontSize: '12px',
+                                fontWeight: 600,
+                                cursor: 'pointer'
+                              }}
+                            >
+                              Pagar con Mercado Pago
+                            </button>
+                          )}
+                        </div>
                       </div>
                     )}
 
                     {/* Botón según método seleccionado */}
                     {selectedPaymentMethod === 'MERCADOPAGO' ? (
-                      <button 
-                        onClick={payOnline}
-                        disabled={isProcessing}
-                        style={{ 
-                          width: '100%', 
-                          padding: '15px 20px', 
-                          background: isProcessing ? '#94a3b8' : '#16223f', 
-                          color: '#fff', 
-                          border: 'none', 
-                          borderRadius: '14px', 
-                          fontWeight: 700, 
-                          fontSize: '15px', 
-                          cursor: isProcessing ? 'not-allowed' : 'pointer',
-                          display: 'flex',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          gap: '8px',
-                          transition: 'background 0.2s ease',
-                          boxShadow: '0 4px 14px rgba(22, 34, 63, 0.18)'
-                        }}
-                      >
-                        <CreditCard size={18} />
-                        {isProcessing ? 'Procesando pago...' : 'Pagar con Mercado Pago'}
-                      </button>
+                      <div>
+                        <button 
+                          type="button"
+                          onClick={payOnline}
+                          disabled={isConnectingMp || isProcessing}
+                          style={{ 
+                            width: '100%', 
+                            padding: '16px 20px', 
+                            background: isConnectingMp ? '#0f172a' : '#16223f', 
+                            color: '#fff', 
+                            border: 'none', 
+                            borderRadius: '14px', 
+                            fontWeight: 700, 
+                            fontSize: isConnectingMp ? '13.5px' : '15px', 
+                            cursor: isConnectingMp ? 'wait' : 'pointer',
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            gap: '10px',
+                            transition: 'all 0.2s ease',
+                            boxShadow: '0 4px 14px rgba(22, 34, 63, 0.18)',
+                            opacity: isConnectingMp ? 0.95 : 1
+                          }}
+                        >
+                          {isConnectingMp ? (
+                            <>
+                              <Loader2 size={18} className="lsq-spin" style={{ flexShrink: 0 }} />
+                              <span>Conectando con Mercado Pago… no cierres esta ventana</span>
+                            </>
+                          ) : (
+                            <>
+                              <CreditCard size={18} />
+                              <span>Pagar con Mercado Pago</span>
+                            </>
+                          )}
+                        </button>
+
+                        {isConnectingMp && (
+                          <div style={{
+                            marginTop: '10px',
+                            padding: '12px 14px',
+                            background: '#eff6ff',
+                            border: '1px solid #bfdbfe',
+                            borderRadius: '12px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '10px',
+                            fontSize: '12.5px',
+                            color: '#1e40af',
+                            lineHeight: 1.4,
+                            textAlign: 'left'
+                          }}>
+                            <Loader2 size={16} className="lsq-spin" style={{ flexShrink: 0, color: '#2563eb' }} />
+                            <span>Estamos preparando tu sesión de pago seguro. Serás redirigido a Mercado Pago en unos segundos...</span>
+                          </div>
+                        )}
+                      </div>
                     ) : (
                       <div style={{ minHeight: '110px' }}>
                         {!paypalSdkReady && (
-                          <div style={{ padding: '16px', textAlign: 'center', color: '#64748b', fontSize: '13px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0', marginBottom: '8px' }}>
-                            Cargando opciones de pago seguro con PayPal...
+                          <div style={{ padding: '16px', textAlign: 'center', color: '#64748b', fontSize: '13px', background: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0', marginBottom: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                            <Loader2 size={16} className="lsq-spin" />
+                            <span>Cargando opciones de pago seguro con PayPal...</span>
                           </div>
                         )}
                         <div id="paypal-button-container" style={{ width: '100%' }} />

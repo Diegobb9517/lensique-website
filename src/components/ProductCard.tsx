@@ -66,8 +66,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         className={`product-card-editorial hover-scale ${isContactLens ? 'contact-lens-card' : ''} ${className}`}
         style={{ cursor: 'pointer', ...(isContactLens ? { background: '#ffffff', backgroundColor: '#ffffff' } : {}), ...style }}
         onClick={handleCardClick}
-        role="button"
-        tabIndex={0}
       >
         <a 
           href={href} 
@@ -144,20 +142,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             )}
 
             
-            {onSelectAction && (
+            <div className="wp-card-btn-wrap" style={{ marginTop: 'auto', paddingTop: '12px', width: '100%' }}>
               <span 
-                role="button"
-                tabIndex={0}
-                className="product-main-view-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onSelectAction(product);
-                }}
+                className={`wp-card-btn ${outOfStock ? 'wp-card-btn-secondary' : 'wp-card-btn-primary'}`}
               >
-                Elegir micas
+                {outOfStock ? 'Ver detalle' : 'Comprar'}
               </span>
-            )}
+            </div>
           </div>
         </a>
       </motion.div>
@@ -170,8 +161,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       className={`${isContactLens ? 'contact-lens-card' : ''} ${className}`}
       style={{ ...(isContactLens ? { background: '#ffffff', backgroundColor: '#ffffff' } : {}), cursor: 'pointer', ...style }}
       onClick={handleCardClick}
-      role="button"
-      tabIndex={0}
     >
       <a 
         href={href}
@@ -256,18 +245,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           )}
 
           
-          {onSelectAction && (
+          <div className="wp-card-btn-wrap" style={{ marginTop: 'auto', paddingTop: '12px', width: '100%' }}>
             <span 
-              className="wp-card-cta-hover"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onSelectAction(product);
-              }}
+              className={`wp-card-btn ${outOfStock ? 'wp-card-btn-secondary' : 'wp-card-btn-primary'}`}
             >
-              {isContactLens ? 'Ver detalles ›' : 'Elegir micas ›'}
+              {outOfStock ? 'Ver detalle' : 'Comprar'}
             </span>
-          )}
+          </div>
         </div>
       </a>
     </div>

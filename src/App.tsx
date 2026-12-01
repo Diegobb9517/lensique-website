@@ -1,18 +1,16 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Reveal from './components/Reveal';
 import { 
   Search, Menu, X, MapPin, MessageCircle,
   Calendar, Clock, ChevronLeft, ChevronRight, User, Heart, ShoppingBag,
-  Maximize, Camera, Trash2, Sliders, Shield, ShieldCheck, Glasses, Sparkles, CreditCard, Stethoscope, AlertTriangle,
+  Camera, Trash2, Shield, ShieldCheck, Glasses, Sparkles, CreditCard, Stethoscope, AlertTriangle,
   Eye, Sun, Laptop, Layers, CheckCircle2
 } from 'lucide-react';
 import { ImageWithSkeleton } from './components/ImageWithSkeleton';
-import { blogPosts } from './data/blogPosts';
-import { type InfoPageData } from './components/InfoPage';
-import { type ServiceInfoData } from './components/ServiceInfoModal';
+import { LazySection } from './components/LazySection';
+import type { InfoPageData, ServiceInfoData } from './types';
 
-// Code-split heavy below-the-fold components and modals for mobile performance (saves ~327 KiB on initial load)
+// Code-split heavy below-the-fold components and modals for mobile performance
 const ProductCarousel = React.lazy(() => import('./components/ProductCarousel'));
 const TechnologyInfoPage = React.lazy(() => import('./components/TechnologyInfoPage'));
 const LensConfiguratorModal = React.lazy(() => import('./components/LensConfiguratorModal'));
@@ -34,9 +32,10 @@ const OrderTracking = React.lazy(() => import('./components/OrderTracking'));
 const MicasZeissPage = React.lazy(() => import('./components/MicasZeissPage').then(m => ({ default: m.MicasZeissPage })));
 const AboutUsPage = React.lazy(() => import('./components/AboutUsPage').then(m => ({ default: m.AboutUsPage })));
 const ExamenVistaPage = React.lazy(() => import('./components/ExamenVistaPage').then(m => ({ default: m.ExamenVistaPage })));
+const VirtualTryOn = React.lazy(() => import('./components/VirtualTryOn'));
 
-import logo from './assets/logo.png';
-const heroImg = '/hero-desktop.jpg';
+const logo = '/logo.webp';
+const heroImg = '/hero-desktop.webp';
 import { getDisplayName, formatProductTitle, getContactLensUsage, getContactLensFormat, formatContactLensTitle, getProductSlug, findProductBySlug, slugify, isInStock, isProvisionalName, formatBrandName, toTitleCase } from './lib/format';
 import { getOfficialHdImage, getContactLensCardSpecs } from './lib/productImages';
 import { BASE_LENS_PRICE } from './lib/constants';
@@ -63,7 +62,7 @@ import clinicRoomImg from './assets/clinic-room.jpg';
 import eyeExamImg1 from './assets/eye_exam_1.jpg';
 import eyeExamImg2 from './assets/eye_exam_2.jpg';
 import armazonesServiceImg from './assets/DSC09746.jpg';
-import contactLensesImg from './assets/contact_lenses.png';
+import contactLensesImg from './assets/contact_lenses.webp';
 
 import premiumMonofocal from './assets/premium_monofocal_1785865329187.jpg';
 import premiumBifocal from './assets/premium_bifocal_v2_1785866208612.jpg';
@@ -73,53 +72,22 @@ import premiumBluelight from './assets/premium_bluelight_1785865397362.jpg';
 import premiumCustom from './assets/premium_custom_1785865421645.jpg';
 import premiumAntireflective from './assets/premium_antireflective_1785865428939.jpg';
 import premiumPolarized from './assets/premium_polarized_1785866183086.jpg';
-import styleAviator from './assets/style_aviator.png';
-import styleCateye from './assets/style_cateye.png';
-import styleRectangular from './assets/style_rectangular.png';
-import styleRound from './assets/style_round.png';
 import zeissBlueGuardImg from './assets/zeiss/blueguard.jpg';
 import zeissPhotoFusionImg from './assets/zeiss/photofusion.jpg';
 import zeissDuraVisionImg from './assets/zeiss/duravision.jpg';
 import zeissSmartLifeImg from './assets/zeiss/smartlife.jpg';
 import zeissUVProtectImg from './assets/zeiss/uvprotect.jpg';
-import solutionImg from './assets/contact_lens/solution.jpg';
+import solutionImg from './assets/contact_lens/solution.webp';
 import './App.css';
 
 if (typeof window !== 'undefined') {
-  fetch('https://lensique-pos.onrender.com/api/ping').catch(() => {});
-}
-
-
-const faceShapeGuide = [
-  { 
-    id: 'f1',
-    glassesShape: 'Rectangulares',
-    faceShape: 'Rostros redondos u ovalados',
-    description: 'Añaden ángulos y definen tus facciones, alargando visualmente el rostro.',
-    image: styleRectangular
-  },
-  {
-    id: 'f2',
-    glassesShape: 'Redondos o Pantos',
-    faceShape: 'Rostros cuadrados o angulares',
-    description: 'Sus curvas suavizan las líneas fuertes de la mandíbula y equilibran las proporciones.',
-    image: styleRound
-  },
-  {
-    id: 'f3',
-    glassesShape: 'Cat Eye / Mariposa',
-    faceShape: 'Rostros diamante o triángulo',
-    description: 'Acentúan los pómulos y dirigen la atención hacia la parte superior del rostro.',
-    image: styleCateye
-  },
-  {
-    id: 'f4',
-    glassesShape: 'Estilo Aviador',
-    faceShape: 'Rostros tipo corazón u ovalados',
-    description: 'La silueta ancha en la parte inferior equilibra perfectamente una frente amplia.',
-    image: styleAviator
+  const warmBackend = () => fetch('https://lensique-pos.onrender.com/api/ping').catch(() => {});
+  if ('requestIdleCallback' in window) {
+    (window as any).requestIdleCallback(warmBackend, { timeout: 3000 });
+  } else {
+    setTimeout(warmBackend, 1500);
   }
-];
+}
 
 const API_BASE = 'https://lensique-pos.onrender.com';
 
@@ -354,15 +322,11 @@ function FullCatalog({
     return 0;
   });
 
+  if (!isOpen) return null;
+
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div 
-          initial={isPage ? false : { opacity: 0, x: '100%' }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={isPage ? undefined : { opacity: 0, x: '100%' }}
-          transition={{ duration: isPage ? 0 : 0.3 }}
-          className={isStandalone ? "full-catalog-view standalone" : (isPage ? "full-catalog-view is-page" : "full-catalog-view")} 
+        <div 
+          className={isStandalone ? "full-catalog-view standalone" : (isPage ? "full-catalog-view is-page" : "full-catalog-view lsq-fade-in")} 
           style={isStandalone ? {position:"relative", zIndex:1, height:"auto", minHeight:"100vh"} : (isPage ? {position: "relative", zIndex: 1, height: "auto", minHeight: "100vh", top: "auto", left: "auto", overflowY: "visible"} : {})}
         >
           {/* Combined Top bar: Volver, Logo, Cart */}
@@ -596,162 +560,11 @@ function FullCatalog({
               )}
             </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
-function VirtualTryOn({ 
-  isOpen, 
-  onClose, 
-  product 
-}: { 
-  isOpen: boolean, 
-  onClose: () => void, 
-  product: any 
-}) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [scale, setScale] = useState(1.0);
-  const [positionX, setPositionX] = useState(0);
-  const [positionY, setPositionY] = useState(0);
-  const [stream, setStream] = useState<MediaStream | null>(null);
-
-  useEffect(() => {
-    if (isOpen) {
-      startCamera();
-    } else {
-      stopCamera();
-    }
-    return () => stopCamera();
-  }, [isOpen]);
-
-  const startCamera = async () => {
-    try {
-      const s = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } } 
-      });
-      setStream(s);
-      if (videoRef.current) {
-        videoRef.current.srcObject = s;
-      }
-    } catch (err: any) {
-      console.error("Camera error:", err);
-      alert("No se pudo acceder a la cámara. Por favor permite los permisos.");
-    }
-  };
-
-  const stopCamera = () => {
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-      setStream(null);
-    }
-  };
-
-  if (!isOpen) return null;
-
-  return (
-    <AnimatePresence>
-      <motion.div 
-        className="vto-overlay"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-      >
-        <div className="vto-container">
-          <div className="vto-header">
-            <h3>Prueba Virtual: {product?.name}</h3>
-            <button className="vto-close" onClick={onClose} aria-label="Cerrar prueba virtual"><X size={24} /></button>
-          </div>
-
-          <div className="vto-viewport">
-            <video 
-              ref={videoRef} 
-              autoPlay 
-              playsInline 
-              muted 
-              className="vto-video"
-            />
-            
-            {/* The Glasses Overlay */}
-            <motion.div 
-              drag
-              dragMomentum={false}
-              className="vto-glasses-box"
-              style={{ 
-                x: positionX, 
-                y: positionY, 
-                scale: scale,
-                cursor: 'grab' 
-              }}
-            >
-              <img 
-                src={product?.image} 
-                alt="Try on glasses" 
-                className="vto-glasses-img"
-              />
-            </motion.div>
-
-            <div className="vto-hint">
-              Arrastra los lentes para ajustarlos a tu rostro
-            </div>
-          </div>
-
-          <div className="vto-controls">
-            <div className="control-group">
-              <label><Maximize size={16} /> Tamaño</label>
-              <input 
-                type="range" 
-                min="0.5" 
-                max="2.0" 
-                step="0.01" 
-                value={scale} 
-                onChange={(e) => setScale(parseFloat(e.target.value))} 
-                aria-label="Ajustar tamaño de lentes"
-              />
-            </div>
-            
-            <div className="control-group-grid">
-              <div className="control-group">
-                <label><Sliders size={16} /> Vertical</label>
-                <input 
-                  type="range" 
-                  min="-200" 
-                  max="200" 
-                  step="1" 
-                  value={positionY} 
-                  onChange={(e) => setPositionY(parseInt(e.target.value))} 
-                  aria-label="Ajustar posición vertical"
-                />
-              </div>
-              <div className="control-group">
-                <label><Sliders size={16} /> Horizontal</label>
-                <input 
-                  type="range" 
-                  min="-200" 
-                  max="200" 
-                  step="1" 
-                  value={positionX} 
-                  onChange={(e) => setPositionX(parseInt(e.target.value))} 
-                  aria-label="Ajustar posición horizontal"
-                />
-              </div>
-            </div>
-
-            <div className="vto-actions">
-              <button className="btn btn-outline" onClick={() => { setScale(1.0); setPositionX(0); setPositionY(0); }}>
-                Resetear
-              </button>
-              <button className="btn btn-primary" onClick={onClose}>
-                Me encantan
-              </button>
-            </div>
-          </div>
         </div>
-      </motion.div>
-    </AnimatePresence>
   );
 }
+
+// VirtualTryOn extracted to ./components/VirtualTryOn.tsx (lazy-loaded)
 
 class ErrorBoundary extends React.Component<any, { hasError: boolean, error: any }> {
   constructor(props: any) {
@@ -1224,17 +1037,20 @@ function App() {
       title = "Lensique | Óptica en Zapopan, Guadalajara — Examen con oftalmólogo";
     } else if (currentPath.startsWith('/blog/')) {
       const slug = currentPath.replace('/blog/', '');
-      const post = blogPosts.find(p => p.slug === slug);
-      if (post) {
-        title = post.title;
-        desc = post.metaDescription;
-      }
+      import('./data/blogPosts').then(({ blogPosts }) => {
+        const post = blogPosts.find(p => p.slug === slug);
+        if (post) {
+          document.title = post.title;
+          const descEl = document.querySelector('meta[name="description"]');
+          if (descEl) descEl.setAttribute('content', post.metaDescription);
+        }
+      }).catch(() => {});
     } else if (currentPath === '/cotizador') {
       title = "Cotizador de Micas y Lentes Graduados | Óptica Lensique Zapopan";
       desc = "Calcula el costo de tus micas en menos de un minuto. Monofocales, progresivos, antirreflejante y filtro azul. Óptica en Zapopan.";
     } else if (currentPath === '/lentes-de-contacto') {
-      title = "Lentes de Contacto en Zapopan y Guadalajara | Guía y Compra | Lensique";
-      desc = "Descubre cómo usar, ponerte y cuidar tus lentes de contacto en Zapopan y Guadalajara. Guía paso a paso, validación por optometrista y marcas líderes originales.";
+      title = "Lentes de contacto en Zapopan y Guadalajara | Óptica Lensique";
+      desc = "Lentes de contacto con adaptación por especialista en Zapopan. Marcas originales (Acuvue, Biofinity, Air Optix) para miopía, astigmatismo y presbicia. Agenda tu valoración.";
     } else if (currentPath === '/micas') {
       title = "Micas ZEISS · Lensique";
       desc = "Todas nuestras micas son ZEISS: tecnología óptica alemana de precisión, diseñada para cada necesidad de tu vista.";
@@ -1306,10 +1122,10 @@ function App() {
     about_text: 'Lensique nació en Zapopan con una idea simple: comprar lentes no debería ser aburrido, complicado, ni costoso. Nos dimos cuenta de que la gente tenía que elegir entre diseños increíbles a precios inalcanzables, o armazones genéricos de mala calidad. Por eso decidimos cambiar las reglas. Traemos los armazones con más estilo y usamos tecnología de última generación en nuestro consultorio clínico para darte una graduación perfecta. Todo esto con un trato humano, directo y transparente. Porque ver bien y verte bien es tu derecho, no un lujo.',
     nav_links: JSON.stringify([
       { name: 'Catálogo', href: '/catalogo' },
-      { name: 'Servicios', href: '#servicios' },
       { name: 'Examen', href: '/examen-de-la-vista' },
       { name: 'Micas', href: '/micas' },
-        { name: 'Blog', href: '/blog' },
+      { name: 'Lentes de contacto', href: '/lentes-de-contacto' },
+      { name: 'Blog', href: '/blog' },
       { name: 'Nosotros', href: '/nosotros' }
     ]),
     category_bricks: JSON.stringify([
@@ -1689,6 +1505,7 @@ function App() {
             return { 
               ...prev, 
               ...data, 
+              nav_links: prev.nav_links,
               featured_products: JSON.stringify(featuredProducts),
               featured_contact_lenses: JSON.stringify(featuredContact),
               full_catalog_data: JSON.stringify(catalog)
@@ -1706,7 +1523,14 @@ function App() {
       }
     };
 
-    fetchContent();
+    const scheduleFetch = () => {
+      if ('requestIdleCallback' in window) {
+        (window as any).requestIdleCallback(() => fetchContent(), { timeout: 1500 });
+      } else {
+        setTimeout(fetchContent, 350);
+      }
+    };
+    scheduleFetch();
     return () => {
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('click', handleWhatsappClick);
@@ -1954,25 +1778,22 @@ function App() {
 
   return (
     <div className="app-container">
-      <AnimatePresence>
-        {selectedTech && (
-          <React.Suspense fallback={null}>
-            <TechnologyInfoPage 
-              tech={selectedTech} 
-              resolvedImage={resolveImageUrl(selectedTech.image_url, selectedTech.image) || heroImg}
-              onBack={() => setSelectedTech(null)} 
-              onBook={() => {
-                setSelectedTech(null);
-                handleOpenBooking(`Consulta ${selectedTech.title}`);
-              }}
-            />
-          </React.Suspense>
-        )}
-      </AnimatePresence>
+      {selectedTech && (
+        <React.Suspense fallback={null}>
+          <TechnologyInfoPage 
+            tech={selectedTech} 
+            resolvedImage={resolveImageUrl(selectedTech.image_url, selectedTech.image) || heroImg}
+            onBack={() => setSelectedTech(null)} 
+            onBook={() => {
+              setSelectedTech(null);
+              handleOpenBooking(`Consulta ${selectedTech.title}`);
+            }}
+          />
+        </React.Suspense>
+      )}
 
       {/* Product Detail Modal */}
-      <AnimatePresence>
-        {selectedProductDetail && (() => {
+      {selectedProductDetail && (() => {
           const isContact = String(selectedProductDetail.category || '').toLowerCase().includes('contacto');
 
           if (isContact) {
@@ -1985,21 +1806,14 @@ function App() {
             const imgSrc = resolveImageUrl(rawImg, contactLensesImg, 800) || contactLensesImg;
 
             return (
-              <motion.div
+              <div
                 key="product-detail-modal-overlay"
-                className="product-detail-overlay"
+                className="product-detail-overlay lsq-fade-in"
                 style={{ zIndex: 99999 }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
                 onClick={() => setSelectedProductDetail(null)}
               >
-                <motion.div
-                  className="cl-product-modal"
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 40 }}
-                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                <div
+                  className="cl-product-modal lsq-modal-in"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button 
@@ -2081,8 +1895,8 @@ function App() {
                       </div>
                     )}
                   </div>
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
             );
           }
 
@@ -2094,21 +1908,14 @@ function App() {
           const deliv = calculateDeliveryTime(selectedProductDetail);
 
           return (
-            <motion.div
+            <div
                 key="product-detail-modal-overlay"
-                className="product-detail-overlay"
+                className="product-detail-overlay lsq-fade-in"
                 style={{ zIndex: 99999 }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
                 onClick={() => setSelectedProductDetail(null)}
               >
-              <motion.div
-                className="product-detail-modal"
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 40 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
+              <div
+                className="product-detail-modal lsq-modal-in"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button 
@@ -2251,11 +2058,10 @@ function App() {
                     </div>
                   )}
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           );
         })()}
-      </AnimatePresence>
 
       {/* Full Catalog View */}
       {isStyleQuizOpen && (
@@ -2287,11 +2093,15 @@ function App() {
       )}
 
 
-      <VirtualTryOn 
-        isOpen={isTryOnOpen}
-        onClose={() => setIsTryOnOpen(false)}
-        product={tryOnProduct}
-      />
+      {isTryOnOpen && (
+        <React.Suspense fallback={null}>
+          <VirtualTryOn 
+            isOpen={isTryOnOpen}
+            onClose={() => setIsTryOnOpen(false)}
+            product={tryOnProduct}
+          />
+        </React.Suspense>
+      )}
 
       {contactConfiguratorProduct && (
         <React.Suspense fallback={null}>
@@ -2548,14 +2358,10 @@ function App() {
         {/* Mobile sticky agenda bar removed - Agenda CTA is strategic in hero, nav and service cards */}
 
         {/* Booking Modal */}
-        <AnimatePresence>
         {isBookingOpen && (
-          <div className="modal-overlay" onClick={() => setIsBookingOpen(false)}>
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="booking-modal"
+          <div className="modal-overlay lsq-fade-in" onClick={() => setIsBookingOpen(false)}>
+            <div 
+              className="booking-modal lsq-modal-in"
               onClick={e => e.stopPropagation()}
             >
               <button className="modal-close" onClick={() => setIsBookingOpen(false)} aria-label="Cerrar ventana de agendar cita">
@@ -2613,14 +2419,10 @@ function App() {
                   </div>
                 </div>
 
-                <AnimatePresence mode="popLayout">
-                  {selectedDate && (
-                    <motion.div 
-                      initial={{ opacity: 0, x: 16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 16 }}
-                      className="booking-right-panel"
-                    >
+                {selectedDate && (
+                  <div 
+                    className="booking-right-panel lsq-fade-in"
+                  >
                       <div className="time-selection">
                         <div className="time-header">
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -2686,9 +2488,8 @@ function App() {
                           aria-label="Tu nombre completo"
                         />
                       </div>
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
               </div>
 
               <div className="modal-footer">
@@ -2704,10 +2505,9 @@ function App() {
                   {selectedTime ? `Confirmar cita (${selectedTime}) por WhatsApp` : 'Confirmar cita por WhatsApp'}
                 </button>
               </div>
-            </motion.div>
+            </div>
           </div>
         )}
-      </AnimatePresence>
 
       {!currentPath.startsWith('/marca/') && (
         <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
@@ -2717,7 +2517,7 @@ function App() {
           <div className="nav-content">
             <div className="nav-left">
               <a href="/" className="logo" aria-label="Ir al inicio - Óptica Lensique">
-                <img src={logo} alt="Lensique" className="logo-img" width="160" height="40" />
+                <img src={logo} alt="Lensique" className="logo-img" width="126" height="24" decoding="async" />
               </a>
             </div>
 
@@ -2763,6 +2563,12 @@ function App() {
                       setIsCatalogOpen(false);
                       setCurrentPath('/micas');
                       window.history.pushState(null, '', '/micas');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (link.href === '/lentes-de-contacto') {
+                      e.preventDefault();
+                      setIsCatalogOpen(false);
+                      setCurrentPath('/lentes-de-contacto');
+                      window.history.pushState(null, '', '/lentes-de-contacto');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     } else if (link.href === '/blog') {
                       e.preventDefault();
@@ -2811,14 +2617,9 @@ function App() {
         </nav>
       )}
 
-      <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="mobile-menu"
+          <div 
+            className="mobile-menu lsq-slide-down"
           >
             <a
               href="/"
@@ -2863,6 +2664,12 @@ function App() {
                       setIsCatalogOpen(false);
                       setCurrentPath('/micas');
                       window.history.pushState(null, '', '/micas');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (link.href === '/lentes-de-contacto') {
+                      e.preventDefault();
+                      setIsCatalogOpen(false);
+                      setCurrentPath('/lentes-de-contacto');
+                      window.history.pushState(null, '', '/lentes-de-contacto');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     } else if (link.href === '/blog') {
                       e.preventDefault();
@@ -2950,9 +2757,8 @@ function App() {
                 <span style={{ fontSize: '16px' }}>💬</span> ¿Dudas? Escríbenos por WhatsApp
               </a>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
 
       <main>
         {(currentPath === '/catalogo' || currentPath === '/armazones' || currentPath.startsWith('/marca/')) && (
@@ -3029,7 +2835,7 @@ function App() {
                 const cleanPhone = (settings.contact_whatsapp || '523316929111').replace(/\D/g, '');
                 window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg || 'Hola, tengo dudas sobre lentes de contacto')}`, '_blank', 'noopener,noreferrer');
               }}
-              onBookExam={() => handleOpenBooking()}
+              onBookExam={() => handleOpenBooking('Valoración de Lentes de Contacto')}
               onViewProduct={(product) => setSelectedProductDetail(product)}
               featuredProducts={safeJsonParse(settings.featured_contact_lenses).length > 0 ? safeJsonParse(settings.featured_contact_lenses) : safeJsonParse(settings.full_catalog_data).filter((p: any) => String(p.category || '').toLowerCase().includes('contacto'))}
               contactWhatsapp={settings.contact_whatsapp}
@@ -3141,12 +2947,13 @@ function App() {
               <>
           <section className="hero">
           <picture style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-            <source srcSet="/hero-mobile.webp" media="(max-width: 768px)" width="1080" height="1350" />
+            <source srcSet="/hero-mobile-640.webp 640w, /hero-mobile.webp 1080w" sizes="100vw" type="image/webp" media="(max-width: 768px)" width="640" height="800" />
             <img 
               src="/hero-desktop.webp" 
               alt="Persona probándose lentes en una óptica" 
               className="hero-background-img"
               loading="eager"
+              decoding="sync"
               fetchPriority="high"
               width="1920"
               height="1080"
@@ -3713,13 +3520,13 @@ function App() {
 
         
 
-        <React.Suspense fallback={<div style={{ minHeight: '200px' }} />}>
+        <LazySection minHeight={360}>
           <GoogleReviewsSection />
-        </React.Suspense>
+        </LazySection>
 
-        <React.Suspense fallback={<div style={{ minHeight: '200px' }} />}>
+        <LazySection minHeight={340}>
           <FAQSection limit={4} onOpenAll={() => setSelectedInfoPage(faqData)} />
-        </React.Suspense>
+        </LazySection>
 
         <section id="contacto" className="location-section">
           <div className="location-grid">

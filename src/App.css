@@ -6347,3 +6347,49 @@ body.no-scroll .whatsapp-float {
 .lsq-spin {
   animation: lsq-spin 0.9s linear infinite;
 }
+
+
+@keyframes lsq-skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.lsq-skeleton-pulse {
+  animation: lsq-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes lsq-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lsq-fade-in {
+  animation: lsq-fade-in 0.2s ease-out both;
+}
+
+@keyframes lsq-modal-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.lsq-modal-in {
+  animation: lsq-modal-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lsq-slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.lsq-slide-down {
+  animation: lsq-slide-down 0.2s ease-out both;
+}
+
+/* Defer off-screen rendering work on mobile without affecting CLS */
+.wp-services-section,
+.wp-zeiss-quality-strip,
+.location-section,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}

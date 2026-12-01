@@ -4,7 +4,6 @@ import { getOfficialHdImage, getContactLensCardSpecs } from '../lib/productImage
 import { ImageWithSkeleton } from './ImageWithSkeleton';
 import { getDisplayName, getProductSlug, isInStock, isProvisionalName, getCardDisplayName } from '../lib/format';
 import { resolveImageUrl } from '../App';
-import { motion } from 'framer-motion';
 import { BASE_LENS_PRICE } from '../lib/constants';
 
 const SVG_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d1d5db' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.06 13a2.97 2.97 0 0 1 2.8-2.06h3.58a2 2 0 0 1 1.95 1.57l.82 3.43a2 2 0 0 0 1.95 1.57h1.68a2 2 0 0 0 1.95-1.57l.82-3.43a2 2 0 0 1 1.95-1.57h3.58a2.97 2.97 0 0 1 2.8 2.06'/%3E%3Cpath d='M17.5 10.5V8a5.5 5.5 0 0 0-11 0v2.5'/%3E%3C/svg%3E";
@@ -59,10 +58,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   
   if (isEditorial) {
     return (
-      <motion.div 
-        layout
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+      <div 
         className={`product-card-editorial hover-scale ${isContactLens ? 'contact-lens-card' : ''} ${className}`}
         style={{ cursor: 'pointer', ...(isContactLens ? { background: '#ffffff', backgroundColor: '#ffffff' } : {}), ...style }}
         onClick={handleCardClick}
@@ -151,7 +147,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </div>
           </div>
         </a>
-      </motion.div>
+      </div>
     );
   }
 

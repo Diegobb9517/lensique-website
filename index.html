@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="light">
 
     <!-- Preload Hero Image (LCP Optimization) -->
-    <link rel="preload" as="image" href="/hero-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" imagesrcset="/hero-mobile-640.webp 640w, /hero-mobile.webp 1080w" imagesizes="100vw" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" href="/hero-desktop.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,6 +158,12 @@
         font-family: inherit;
         text-decoration: none;
       }
+      .hero-link { margin-top: 20px; }
+      .hero-link a { color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none; text-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.3); }
+      .perks-bar { display: flex; background-color: #eaf3ec; padding: 16px 24px; justify-content: center; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.08); width: 100%; box-sizing: border-box; }
+      .perks-bar-inner { display: flex; width: 100%; max-width: 1200px; margin: 0 auto; align-items: center; justify-content: space-between; }
+      .perk-item { font-size: 14px; font-weight: 500; color: #1b3a2b; white-space: nowrap; }
+      .perk-separator { width: 1px; height: 16px; background: rgba(27,58,43,0.2); }
       @media (max-width: 768px) {
         .announcement-bar { padding: 9px 16px; font-size: 12.5px; }
         .nav-content { padding: 0 20px; }
@@ -172,6 +178,8 @@
         }
         .hero-content { margin: 0 auto; text-align: center; max-width: 100%; }
         .hero-actions-left { flex-direction: column; }
+        .perks-bar { flex-wrap: nowrap; overflow-x: auto; gap: 14px; padding: 10px 16px; justify-content: flex-start; }
+        .perks-bar-inner { display: contents; }
       }
     </style>
     

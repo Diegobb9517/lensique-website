@@ -8,7 +8,7 @@
  */
 
 import { slugify, getContactLensUsage, getContactLensFormat } from './format';
-import { getContactLensSpecs } from '../components/ContactLensConfiguratorModal';
+import { getContactLensSpecs } from './contactLensUtils';
 
 /**
  * Registro de imágenes oficiales en Alta Resolución.

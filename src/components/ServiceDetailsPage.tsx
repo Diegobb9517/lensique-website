@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { type ServiceInfoData } from './ServiceInfoModal';
+import type { ServiceInfoData } from '../types';
 import './ServiceDetailsPage.css';
 
 interface ServiceDetailsPageProps {

@@ -59,6 +59,7 @@ const injectMetaAndContent = (baseHtml, headTags, bodyContent) => {
   html = html.replace(/<meta\s+name=["']description["']\s+content=["'][^"']*["']\s*\/?>/is, '');
   html = html.replace(/<meta\s+property=["']og:[^"']*["']\s+content=["'][^"']*["']\s*\/?>/gis, '');
   html = html.replace(/<link\s+rel=["']canonical["']\s+href=["'][^"']*["']\s*\/?>/is, '');
+  html = html.replace(/<link\s+rel=["']preload["']\s+as=["']image["'][^>]*hero-[^>]*>/gis, '');
   html = html.replace('</head>', `${headTags}\n</head>`);
   if (bodyContent) {
     html = html.replace('<div id="root"></div>', `<div id="root">${bodyContent}</div>`);
@@ -775,9 +776,80 @@ fs.writeFileSync(path.join(examenDir, 'index.html'), examenHtml, 'utf8');
 console.log('✅ Pre-rendered /examen-de-la-vista/index.html');
 
 // Generate /lentes-de-contacto prerender
-const lentesContactoTitle = "Lentes de Contacto en Zapopan y Guadalajara | Guía y Compra | Lensique";
-const lentesContactoDesc = "Descubre cómo usar, ponerte y cuidar tus lentes de contacto en Zapopan y Guadalajara. Guía paso a paso, validación por optometrista y marcas líderes originales.";
+const lentesContactoTitle = "Lentes de contacto en Zapopan y Guadalajara | Óptica Lensique";
+const lentesContactoDesc = "Lentes de contacto con adaptación por especialista en Zapopan. Marcas originales (Acuvue, Biofinity, Air Optix) para miopía, astigmatismo y presbicia. Agenda tu valoración.";
 const lentesContactoCanonical = "https://www.lensique.com.mx/lentes-de-contacto";
+
+const lentesContactoJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["MedicalBusiness", "Optician"],
+      "@id": "https://www.lensique.com.mx/#optician",
+      "name": "Óptica Lensique",
+      "image": "https://www.lensique.com.mx/hero-desktop.jpg",
+      "url": "https://www.lensique.com.mx/lentes-de-contacto",
+      "telephone": "+523316929111",
+      "priceRange": "$$",
+      "areaServed": ["Zapopan", "Guadalajara", "Zona Metropolitana de Guadalajara"],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Guadalupe 1296, Chapalita / Jardines de San Ignacio",
+        "addressLocality": "Zapopan",
+        "addressRegion": "Jalisco",
+        "postalCode": "45040",
+        "addressCountry": "MX"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 20.6543169,
+        "longitude": -103.4009712
+      },
+      "openingHours": [
+        "Mo-Fr 10:00-20:00",
+        "Sa 10:00-17:00"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Adaptación y venta de lentes de contacto en Zapopan y Guadalajara",
+      "serviceType": "Adaptación de lentes de contacto por especialista",
+      "description": "Valoración y adaptación profesional de lentes de contacto diarios, mensuales, tóricos para astigmatismo y multifocales para presbicia con marcas originales (Acuvue, Biofinity, Air Optix, Bausch + Lomb).",
+      "provider": { "@id": "https://www.lensique.com.mx/#optician" },
+      "areaServed": ["Zapopan", "Guadalajara"],
+      "url": "https://www.lensique.com.mx/lentes-de-contacto"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Con astigmatismo puedo usar lentes de contacto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, con lentes tóricos para astigmatismo. En Óptica Lensique en Zapopan y Guadalajara validamos tu graduación, cilindro y eje para asegurar una visión nítida y estable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué necesito si es mi primera vez usando lentes de contacto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Agenda una valoración de adaptación en Av. Guadalupe 1296, Chapalita, Zapopan. Evaluamos tu graduación, curvatura corneal y película lagrimal, y nuestro especialista te guía paso a paso en colocación, retiro e higiene."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde comprar lentes de contacto originales en Zapopan y en línea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes acudir a Óptica Lensique en Zapopan o cotizar y comprar en línea desde nuestro catálogo. Todas las órdenes son validadas por un optometrista antes de surtir cajas selladas originales."
+          }
+        }
+      ]
+    }
+  ]
+};
 
 const lentesContactoHeadInjection = `
     <title>${lentesContactoTitle}</title>
@@ -787,80 +859,56 @@ const lentesContactoHeadInjection = `
     <meta property="og:description" content="${lentesContactoDesc}" />
     <meta property="og:url" content="${lentesContactoCanonical}" />
     <meta property="og:type" content="website" />
+    <script type="application/ld+json">${JSON.stringify(lentesContactoJsonLd)}</script>
 `;
 
 const lentesContactoBodyInjection = `
   <main style="max-width: 960px; margin: 40px auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
     <h1 style="font-size: 38px; font-weight: 700; margin-bottom: 8px;">Lentes de contacto en Zapopan</h1>
     <p style="font-size: 22px; color: #475569; font-style: italic; margin-bottom: 24px;">Visión libre, cómoda y con validación de especialista</p>
-    <p style="font-size: 18px; line-height: 1.6; color: #334155; margin-bottom: 32px;">
-      Los lentes de contacto te dan libertad: ver bien sin que un armazón se interponga, para el deporte, el trabajo o simplemente para verte distinto. Pero no son «una caja que pides y ya» — cada ojo es diferente. Aquí te explicamos cómo usarlos, cómo cuidarlos y cómo elegirlos bien, con la validación de un optometrista de por medio. La idea es que los uses con seguridad y comodidad, no a prueba y error.
+    <p style="font-size: 18px; line-height: 1.6; color: #334155; margin-bottom: 28px;">
+      Ya sea tu primera vez usando lentes de contacto o busques renovar tus cajas de marcas originales en Zapopan y Guadalajara, en Óptica Lensique combinamos valoración por optometrista y respaldo oftalmológico con marcas certificadas para miopía, hipermetropía, astigmatismo y presbicia, con opción de cotizar y comprar en línea.
     </p>
 
-    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Cómo ponerte los lentes de contacto</h2>
-    <ol style="font-size: 16px; line-height: 1.8; color: #334155; padding-left: 20px;">
-      <li><strong>Lávate y seca bien las manos</strong> con una toalla sin pelusa. Es el paso más importante.</li>
-      <li><strong>Saca el lente</strong> del estuche o blíster y ponlo en la yema del dedo índice. Revisa que no esté roto.</li>
-      <li><strong>Verifica que no esté al revés:</strong> un lente bien puesto parece un tazón con bordes rectos hacia arriba; si los bordes se abren como un plato, está volteado.</li>
-      <li>Con la otra mano, <strong>sujeta el párpado de arriba</strong> para que no parpadees.</li>
-      <li><strong>Baja el párpado de abajo</strong> con el dedo medio de la mano que tiene el lente.</li>
-      <li><strong>Mira hacia arriba o al frente</strong> y acerca el lente despacio hasta tocar el ojo; suéltalo.</li>
-      <li><strong>Cierra el ojo un momento</strong>, mira en varias direcciones para acomodarlo, y suelta los párpados. Parpadea suave. Listo.</li>
-    </ol>
-
-    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Cómo quitártelos</h2>
-    <ol style="font-size: 16px; line-height: 1.8; color: #334155; padding-left: 20px;">
-      <li><strong>Lávate y seca las manos</strong> otra vez.</li>
-      <li><strong>Mira hacia arriba</strong> y baja el párpado inferior con el dedo medio.</li>
-      <li>Con el índice, <strong>desliza el lente suavemente hacia abajo</strong> (a la parte blanca del ojo).</li>
-      <li><strong>Pellízcalo con cuidado</strong> entre el pulgar y el índice para sacarlo.</li>
-      <li>Si es <strong>mensual</strong>, guárdalo en su estuche con solución nueva (no la reuses). Si es <strong>diario</strong>, tíralo.</li>
-    </ol>
-
-    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Higiene y cuidado: lo que sí y lo que no</h2>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
-      <div style="background: #f0fdf4; padding: 20px; border-radius: 16px;">
-        <h3 style="color: #166534; margin-top: 0;">Lo que Sí debes hacer</h3>
-        <ul style="color: #14532d; line-height: 1.6;">
-          <li>Manos limpias y secas siempre.</li>
-          <li>Usa solo la solución recomendada, y cambia el estuche cada ~3 meses.</li>
-          <li>Respeta el tiempo de uso (un diario es de un día).</li>
-          <li>Quítatelos antes de dormir (salvo que sean de uso prolongado).</li>
-        </ul>
-      </div>
-      <div style="background: #fef2f2; padding: 20px; border-radius: 16px;">
-        <h3 style="color: #991b1b; margin-top: 0;">Lo que No debes hacer</h3>
-        <ul style="color: #7f1d1d; line-height: 1.6;">
-          <li>Nunca uses agua de la llave ni saliva.</li>
-          <li>No reutilices un lente diario.</li>
-          <li>No los compartas con nadie.</li>
-          <li>No te bañes ni nades con ellos puestos (salvo indicación).</li>
-        </ul>
-      </div>
+    <div style="margin-bottom: 36px;">
+      <a href="/agendar-cita" style="display: inline-block; padding: 14px 28px; background: #16223f; color: #ffffff; text-decoration: none; border-radius: 50px; font-weight: 600; margin-right: 12px;">Agendar valoración</a>
+      <a href="/catalogo?tipo=contacto" style="display: inline-block; padding: 14px 28px; background: transparent; color: #16223f; border: 1.5px solid #16223f; text-decoration: none; border-radius: 50px; font-weight: 600;">Ver lentes de contacto</a>
     </div>
 
-    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Tipos que manejamos</h2>
+    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">¿Por qué validar y adaptar tus lentes con un especialista?</h2>
+    <p style="font-size: 16px; line-height: 1.7; color: #334155;">
+      Los lentes de contacto son dispositivos médicos que descansan sobre la córnea. Antes de usarlos —especialmente si es tu primera vez— nuestra valoración clínica en Zapopan verifica tu graduación exacta, curva base (BC), diámetro, calidad lagrimal y oxigenación corneal para proteger tu salud ocular.
+    </p>
+
+    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Tipos de lentes de contacto: diarios vs. mensuales, astigmatismo y presbicia</h2>
     <ul style="font-size: 16px; line-height: 1.8; color: #334155;">
-      <li><strong>Diarios:</strong> un par nuevo cada día, lo más higiénico y sin limpieza.</li>
-      <li><strong>Mensuales / quincenales:</strong> más económicos por día; requieren cuidado.</li>
-      <li><strong>Tóricos:</strong> para astigmatismo.</li>
-      <li><strong>Multifocales:</strong> para ver de lejos y cerca (presbicia).</li>
-      <li><strong>De color / cosméticos:</strong> con materiales de grado oftálmico.</li>
+      <li><strong>Diarios:</strong> un par estéril nuevo cada día, lo más higiénico y sin líquidos ni estuche. Ideales para deporte, viajes, ojos sensibles o uso alternado con armazón.</li>
+      <li><strong>Mensuales y quincenales:</strong> fabricados en hidrogel de silicona de alta oxigenación para uso constante todos los días; requieren limpieza y cuidado diario con solución multipropósito.</li>
+      <li><strong>Tóricos (lentes de contacto para astigmatismo en Guadalajara y Zapopan):</strong> diseño de estabilización óptica avanzada que mantiene el eje perfectamente alineado.</li>
+      <li><strong>Multifocales (presbicia):</strong> enfoque claro de lejos, distancia intermedia y lectura de cerca sin depender de anteojos adicionales.</li>
+      <li><strong>De color / cosméticos:</strong> materiales originales de grado oftálmico, con o sin graduación.</li>
     </ul>
 
-    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px; padding: 20px 24px; margin: 32px 0;">
-      <p style="font-size: 16px; line-height: 1.6; color: #166534; margin: 0;">
-        <strong>Garantía Lensique:</strong> Venta de cajas selladas originales, validación de receta por optometrista antes de surtir y devolución de cajas selladas hasta 15 días.
-      </p>
-    </div>
-
-    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Marcas</h2>
+    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Marcas originales que manejamos</h2>
     <p style="font-size: 16px; line-height: 1.7; color: #334155;">
-      Acuvue, Biofinity (CooperVision), Bausch + Lomb, Biotrue, Air Optix y más.
+      Acuvue (Johnson &amp; Johnson), Biofinity (CooperVision), Air Optix (Alcon), Bausch + Lomb, Biotrue, Clariti 1 Day y Dailies Total. Cajas 100% selladas originales con validación de receta por optometrista antes de surtir.
+    </p>
+
+    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Cotiza y compra tus lentes de contacto en línea</h2>
+    <p style="font-size: 16px; line-height: 1.7; color: #334155;">
+      Si ya cuentas con tu receta o graduación validada, puedes cotizar y comprar tus cajas directamente en línea desde nuestro catálogo de lentes de contacto con envío en Zapopan, Guadalajara y todo México.
+    </p>
+
+    <h2 style="font-size: 28px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Ubicación y horarios en Zapopan</h2>
+    <p style="font-size: 16px; line-height: 1.7; color: #334155;">
+      <strong>Dirección:</strong> Av. Guadalupe 1296, Chapalita / Jardines de San Ignacio, 45040 Zapopan, Jal.<br />
+      <strong>Horarios:</strong> Lunes a Viernes 10:00 AM – 8:00 PM · Sábados 10:00 AM – 5:00 PM<br />
+      <strong>Teléfono / WhatsApp:</strong> 33 1692 9111
     </p>
 
     <div style="margin-top: 32px;">
-      <a href="/catalogo?tipo=contacto" style="display: inline-block; padding: 14px 28px; background: #0f172a; color: #ffffff; text-decoration: none; border-radius: 50px; font-weight: 600; margin-right: 12px;">Ver lentes de contacto</a>
+      <a href="/agendar-cita" style="display: inline-block; padding: 14px 28px; background: #16223f; color: #ffffff; text-decoration: none; border-radius: 50px; font-weight: 600; margin-right: 12px;">Agendar valoración</a>
+      <a href="/catalogo?tipo=contacto" style="display: inline-block; padding: 14px 28px; background: transparent; color: #16223f; border: 1.5px solid #16223f; text-decoration: none; border-radius: 50px; font-weight: 600;">Ver lentes de contacto</a>
     </div>
   </main>
 `;
@@ -1661,13 +1709,18 @@ fs.writeFileSync(path.join(distDir, '404.html'), fourOhFourHtml, 'utf8');
 fs.writeFileSync(path.join(rootDir, 'public', '404.html'), fourOhFourHtml, 'utf8');
 console.log('✅ Generated /404.html page.');
 
-// 5. Prerender Hero into dist/index.html for immediate mobile LCP paint (CLS = 0)
+// 5. Prerender Hero into dist/index.html for immediate mobile LCP paint (CLS = 0) & defer non-critical CSS
 if (fs.existsSync(templatePath)) {
   let homeHtml = fs.readFileSync(templatePath, 'utf8');
-  const heroPrerender = `<div class="app-container"><nav class="navbar"><div class="announcement-bar">Agenda tu examen de vista hoy. <strong>Atención personalizada en Zapopan.</strong></div><div class="nav-content"><div class="nav-left"><a href="/" class="logo" aria-label="Ir al inicio - Óptica Lensique"><img src="/logo.png" alt="Lensique" class="logo-img" width="160" height="40" /></a></div><div class="nav-links d-none-mobile"><a href="/catalogo" class="nav-link">Catálogo</a><a href="/examen-de-la-vista" class="nav-link">Examen</a><a href="/micas" class="nav-link">Micas</a><a href="/blog" class="nav-link">Blog</a><a href="/nosotros" class="nav-link">Nosotros</a></div><div class="nav-right"><button class="nav-icon-btn" aria-label="Ver carrito de compras" style="position: relative;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button><button class="nav-icon-btn mobile-menu-btn" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button></div></div></nav><main class="main-content"><section class="hero"><picture style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"><source srcset="/hero-mobile.webp" media="(max-width: 768px)" width="1080" height="1350" /><img src="/hero-desktop.webp" alt="Persona probándose lentes en una óptica" class="hero-background-img" loading="eager" fetchpriority="high" width="1920" height="1080" style="position: relative;" /></picture><div class="hero-content"><span class="hero-eyebrow">Lensique Premium</span><h1 class="hero-title">La perfección en tu mirada.</h1><h2 class="hero-subheading">Óptica en Zapopan con examen por especialista. Armazones de diseñador y micas de precisión ZEISS.</h2><div class="hero-actions-left"><button class="btn btn-wp-primary" style="display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Agenda tu examen</span></button><button class="btn btn-wp-secondary">Ver Armazones</button></div></div></section></main></div>`;
+  // Defer Vite-injected stylesheets so they never block FCP/LCP (critical hero CSS is already inlined in <head>)
+  homeHtml = homeHtml.replace(
+    /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/g,
+    '<link rel="stylesheet" crossorigin href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="$1"></noscript>'
+  );
+  const heroPrerender = `<div class="app-container"><nav class="navbar"><div class="announcement-bar">Agenda tu examen de vista hoy. <strong>Atención personalizada en Zapopan.</strong></div><div class="nav-content"><div class="nav-left"><a href="/" class="logo" aria-label="Ir al inicio - Óptica Lensique"><img src="/logo.webp" alt="Lensique" class="logo-img" width="126" height="24" decoding="async" /></a></div><div class="nav-links d-none-mobile"><a href="/catalogo" class="nav-link">Catálogo</a><a href="/examen-de-la-vista" class="nav-link">Examen</a><a href="/micas" class="nav-link">Micas</a><a href="/lentes-de-contacto" class="nav-link">Lentes de contacto</a><a href="/blog" class="nav-link">Blog</a><a href="/nosotros" class="nav-link">Nosotros</a></div><div class="nav-right"><button class="nav-icon-btn" aria-label="Ver carrito de compras" style="position: relative;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button><button class="nav-icon-btn mobile-menu-btn" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button></div></div></nav><main class="main-content"><section class="hero"><picture style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"><source srcset="/hero-mobile-640.webp 640w, /hero-mobile.webp 1080w" sizes="100vw" type="image/webp" media="(max-width: 768px)" width="640" height="800" /><img src="/hero-desktop.webp" alt="Persona probándose lentes en una óptica" class="hero-background-img" loading="eager" decoding="sync" fetchpriority="high" width="1920" height="1080" style="position: relative;" /></picture><div class="hero-content"><span class="hero-eyebrow">Lensique Premium</span><h1 class="hero-title">La perfección en tu mirada.</h1><h2 class="hero-subheading">Óptica en Zapopan con examen por especialista. Armazones de diseñador y micas de precisión ZEISS.</h2><div class="hero-actions-left"><button class="btn btn-wp-primary" style="display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Agenda tu examen</span></button><button class="btn btn-wp-secondary">Ver Catálogo</button></div><div class="hero-link"><a href="#populares">Descubre nuestra colección &gt;</a></div></div></section><section class="perks-bar"><div class="perks-bar-inner"><div class="perk-item">Examen de vista</div><div class="perk-separator"></div><div class="perk-item">Micas de alta calidad</div><div class="perk-separator"></div><div class="perk-item">Envíos a todo México</div><div class="perk-separator"></div><div class="perk-item">Garantía de adaptación</div></div></section></main></div>`;
   homeHtml = homeHtml.replace('<div id="root"></div>', `<div id="root">${heroPrerender}</div>`);
   fs.writeFileSync(templatePath, homeHtml, 'utf8');
-  console.log('✅ Injected Prerendered Hero into dist/index.html for near-instant LCP.');
+  console.log('✅ Injected Prerendered Hero & deferred non-critical CSS in dist/index.html for near-instant LCP.');
 }
 
 

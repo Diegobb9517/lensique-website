@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 
 interface ImageWithSkeletonProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   containerClassName?: string;
@@ -40,11 +39,8 @@ export const ImageWithSkeleton: React.FC<ImageWithSkeletonProps> = ({
     >
       {/* Skeleton loader */}
       {!isLoaded && !hasError && (
-        <motion.div
-          className={`skeleton-loader ${skeletonClassName}`}
-          initial={{ opacity: 0.5 }}
-          animate={{ opacity: 1 }}
-          transition={{ repeat: Infinity, duration: 1, repeatType: 'reverse' }}
+        <div
+          className={`skeleton-loader lsq-skeleton-pulse ${skeletonClassName}`}
           style={{
             position: 'absolute',
             top: 0,

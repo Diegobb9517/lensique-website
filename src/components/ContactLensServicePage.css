@@ -1107,3 +1107,224 @@
     display: none;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Specialist Adaptation & Validation Grid
+   -------------------------------------------------------------------------- */
+.cl-specialist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.cl-specialist-card {
+  background: #ffffff;
+  border: 1px solid rgba(22, 34, 63, 0.08);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cl-specialist-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #16223f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cl-specialist-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.cl-specialist-card p {
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Diarios vs Mensuales Comparison
+   -------------------------------------------------------------------------- */
+.cl-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.cl-compare-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cl-compare-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #16223f;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cl-compare-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #16223f;
+  background: #f7f3ec;
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.cl-compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cl-compare-list li {
+  font-size: 14.5px;
+  color: #334155;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Online Purchase Highlight Box
+   -------------------------------------------------------------------------- */
+.cl-online-box {
+  background: linear-gradient(135deg, #f8fafc 0%, #f7f3ec 100%);
+  border: 1px solid rgba(22, 34, 63, 0.1);
+  border-radius: 22px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.cl-online-text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.cl-online-text h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #16223f;
+  margin: 0 0 8px;
+}
+
+.cl-online-text p {
+  font-size: 15.5px;
+  color: #334155;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Location & Map Section (matching /examen-de-la-vista)
+   -------------------------------------------------------------------------- */
+.cl-location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: stretch;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 32px;
+}
+
+.cl-location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+
+.cl-location-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cl-location-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #16223f;
+  color: #f7f3ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cl-location-item h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.cl-location-item p {
+  font-size: 14.5px;
+  color: #475569;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cl-map-wrap {
+  min-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #e2e8f0;
+}
+
+.cl-map-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .cl-specialist-grid {
+    grid-template-columns: 1fr;
+  }
+  .cl-compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .cl-location-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}

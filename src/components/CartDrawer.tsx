@@ -4,7 +4,7 @@ import { X, Trash2, CreditCard, ShoppingBag, MapPin, Clock, Check, ChevronLeft, 
 import { useCart, isKitItem, isContactLensItem } from '../context/CartContext';
 import { resolveImageUrl } from '../App';
 import { parseCartItemDisplay } from '../lib/format';
-import { priceWithMP } from './ContactLensConfiguratorModal';
+import { priceWithMP } from '../lib/contactLensUtils';
 import logo from '../assets/logo.png';
 import solutionImg from '../assets/contact_lens/solution.jpg';
 

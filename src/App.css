@@ -3420,13 +3420,17 @@ body.no-scroll {
 .wp-card-btn {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
   letter-spacing: 0.02em;
   cursor: pointer;
-  transition: all 0.2s ease;
+  background: transparent;
+  border: 1.5px solid #16223f;
+  color: #16223f !important;
+  box-shadow: none;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3435,36 +3439,24 @@ body.no-scroll {
   line-height: 1.35;
 }
 
-.wp-card-btn-primary {
-  background: #16223f;
-  color: #ffffff !important;
-  border: 1.5px solid #16223f;
-  box-shadow: 0 2px 6px rgba(22, 34, 63, 0.12);
-}
-
-.wp-card-btn-primary:hover,
-.wp-product-card:hover .wp-card-btn-primary,
-.product-card-editorial:hover .wp-card-btn-primary {
-  background: #0b3d91;
-  border-color: #0b3d91;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(11, 61, 145, 0.22);
-  transform: translateY(-1px);
-}
-
+.wp-card-btn-primary,
 .wp-card-btn-secondary {
-  background: #f8fafc;
-  color: #1e293b !important;
-  border: 1.5px solid #cbd5e1;
+  background: transparent;
+  border: 1.5px solid #16223f;
+  color: #16223f !important;
+  box-shadow: none;
 }
 
+.wp-card-btn:hover,
+.wp-card-btn-primary:hover,
 .wp-card-btn-secondary:hover,
-.wp-product-card:hover .wp-card-btn-secondary,
-.product-card-editorial:hover .wp-card-btn-secondary {
-  background: #16223f;
-  border-color: #16223f;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(22, 34, 63, 0.15);
+.wp-product-card:hover .wp-card-btn,
+.product-card-editorial:hover .wp-card-btn,
+.home-collection-card-item .wp-product-card:hover .wp-card-btn {
+  background: #16223f !important;
+  border-color: #16223f !important;
+  color: #f7f3ec !important;
+  box-shadow: 0 3px 8px rgba(22, 34, 63, 0.16);
   transform: translateY(-1px);
 }
 
@@ -3473,8 +3465,9 @@ body.no-scroll {
     padding-top: 10px;
   }
   .wp-card-btn {
-    font-size: 12px;
-    padding: 7px 10px;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 4px;
   }
 }
 
@@ -3482,8 +3475,9 @@ body.no-scroll {
   padding-top: 8px;
 }
 .home-collection-card-item .wp-card-btn {
-  font-size: 11.5px;
-  padding: 6px 10px;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 4px;
 }
 
 @media (max-width: 768px) {

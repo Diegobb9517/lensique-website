@@ -142,7 +142,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             )}
 
             
-            <div className="wp-card-btn-wrap" style={{ marginTop: 'auto', paddingTop: '12px', width: '100%' }}>
+            <div className="wp-card-btn-wrap" style={{ marginTop: 'auto', width: '100%' }}>
               <span 
                 className={`wp-card-btn ${outOfStock ? 'wp-card-btn-secondary' : 'wp-card-btn-primary'}`}
               >
@@ -245,7 +245,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           )}
 
           
-          <div className="wp-card-btn-wrap" style={{ marginTop: 'auto', paddingTop: '12px', width: '100%' }}>
+          <div className="wp-card-btn-wrap" style={{ marginTop: 'auto', width: '100%' }}>
             <span 
               className={`wp-card-btn ${outOfStock ? 'wp-card-btn-secondary' : 'wp-card-btn-primary'}`}
             >

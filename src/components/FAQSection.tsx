@@ -121,26 +121,29 @@ const FAQS: FaqItem[] = [
     keywords: 'envio envios entrega cuanto tarda dias habiles rastreo seguimiento mexico guadalajara zapopan',
     question: '¿Cuánto tarda en llegar mi pedido y cómo lo rastreo?',
     schemaAnswer:
-      'Micas ZEISS: 5 a 7 días hábiles; micas de laboratorio nacional: 3 a 8 días hábiles; armazón sobre pedido: 10 a 14 días hábiles; lentes de contacto: 3 días esféricos y 8 a 15 días tóricos o multifocales. Envíos asegurados a todo México ($150 MXN ZMG, $250 MXN nacional, sin cargo adicional en pedidos desde $2,500 MXN) con rastreo en línea.',
+      'Los tiempos de fabricación y entrega son estimados y están sujetos a cambios según disponibilidad de laboratorio, graduación o paquetería. Referencia aproximada: micas ZEISS de 5 a 7 días hábiles; micas de laboratorio nacional de 3 a 8 días hábiles; armazón sobre pedido de 10 a 14 días hábiles; lentes de contacto alrededor de 3 días esféricos y 8 a 15 días tóricos o multifocales. Envíos a todo México ($150 MXN ZMG, $250 MXN nacional, sin cargo adicional desde $2,500 MXN) con rastreo en línea.',
     renderAnswer: ({ goPath }) => (
       <>
         <p>
-          Enviamos con empaque protegido a <strong>todo México</strong> y puedes consultar el avance de fabricación y envío en tiempo real:
+          Enviamos con empaque protegido a <strong>todo México</strong> con rastreo en tiempo real. Estos son los <strong>tiempos estimados de referencia</strong>:
         </p>
         <ul className="lsq-faq-bullets">
           <li>
-            <strong>Micas ZEISS:</strong> 5 a 7 días hábiles.
+            <strong>Micas ZEISS:</strong> aprox. 5 a 7 días hábiles.
           </li>
           <li>
-            <strong>Micas de laboratorio nacional:</strong> 3 a 8 días hábiles según graduación.
+            <strong>Micas de laboratorio nacional:</strong> aprox. 3 a 8 días hábiles según graduación.
           </li>
           <li>
-            <strong>Armazón sobre pedido:</strong> 10 a 14 días hábiles.
+            <strong>Armazón sobre pedido:</strong> aprox. 10 a 14 días hábiles.
           </li>
           <li>
-            <strong>Lentes de contacto:</strong> 3 días esféricos · 8 a 15 días tóricos o multifocales (8 a 16 semanas tóricos multifocales).
+            <strong>Lentes de contacto:</strong> aprox. 3 días esféricos · 8 a 15 días tóricos o multifocales (8 a 16 semanas tóricos multifocales).
           </li>
         </ul>
+        <p style={{ fontSize: '13.5px', color: '#475569' }}>
+          <em>Nota:</em> Todos los plazos son aproximados y están <strong>sujetos a cambios</strong> según disponibilidad de laboratorio, marca, complejidad de tu graduación o logística de paquetería. Siempre te mantenemos al tanto del avance de tu pedido.
+        </p>
         <p>
           <strong>Envío:</strong> $150 MXN en ZMG · $250 MXN nacional · <strong>sin cargo adicional en pedidos desde $2,500 MXN</strong> (o recolección en clínica Zapopan).
         </p>

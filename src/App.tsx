@@ -3524,8 +3524,26 @@ function App() {
           <GoogleReviewsSection />
         </LazySection>
 
-        <LazySection minHeight={340}>
-          <FAQSection limit={4} onOpenAll={() => setSelectedInfoPage(faqData)} />
+        <LazySection minHeight={620}>
+          <FAQSection
+            onOpenCatalog={() => {
+              setCatalogInitialFilter('Todas');
+              setIsCatalogOpen(true);
+              setCurrentPath('/catalogo');
+              window.history.pushState(null, '', '/catalogo');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onNavigate={(path) => {
+              setIsCatalogOpen(false);
+              setCurrentPath(path);
+              window.history.pushState(null, '', path);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenReturns={() => {
+              setSelectedInfoPage(returnsData);
+              window.history.pushState({}, '', '/devoluciones');
+            }}
+          />
         </LazySection>
 
         <section id="contacto" className="location-section">

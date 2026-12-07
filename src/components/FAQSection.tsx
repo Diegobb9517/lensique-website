@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, ShieldCheck, CheckCircle2, Truck, Plus, X, ArrowRight } from 'lucide-react';
+import { Search, ShieldCheck, CheckCircle2, Truck, Plus, Minus, X, ArrowRight } from 'lucide-react';
 import './FAQSection.css';
 
 type FaqCategory = 'all' | 'receta' | 'micas' | 'envios' | 'pagos';
@@ -60,10 +60,10 @@ const FAQS: FaqItem[] = [
     id: 'garantia',
     category: 'pagos',
     categoryLabel: 'Pagos y garantía',
-    keywords: 'garantia adaptacion devolucion progresivos ajuste cambio seguridad riesgo',
+    keywords: 'garantia adaptacion devolucion progresivos ajuste cambio seguridad riesgo fabrica danos',
     question: '¿Y si no me adapto o algo no queda perfecto?',
     schemaAnswer:
-      'Tus micas ZEISS y armazones cuentan con garantía de graduación exacta, 30 días de garantía de adaptación para ajustes de graduación y progresivos con validación por optometrista, y 1 año contra defectos de fabricación en armazones y tratamientos.',
+      'Tus micas ZEISS y armazones cuentan con garantía de graduación exacta, 30 días de garantía de adaptación para ajustes de graduación y progresivos con validación por optometrista, y 1 año de garantía contra daños por fábrica en armazones y micas.',
     renderAnswer: ({ goReturns }) => (
       <>
         <p>Compras en línea con respaldo total y sin incertidumbre:</p>
@@ -75,7 +75,7 @@ const FAQS: FaqItem[] = [
             <strong>30 días de garantía de adaptación</strong> para ajustes de graduación y adaptación en progresivos con validación por optometrista.
           </li>
           <li>
-            <strong>1 año de garantía</strong> contra defectos de fabricación en armazones y tratamientos ZEISS.
+            <strong>1 año de garantía contra daños por fábrica</strong> en armazones y micas.
           </li>
         </ul>
         <a href="/devoluciones" onClick={goReturns} className="lsq-faq-inline-link">
@@ -89,16 +89,16 @@ const FAQS: FaqItem[] = [
     id: 'micas',
     category: 'micas',
     categoryLabel: 'Micas ZEISS',
-    keywords: 'micas zeiss monofocales progresivos filtro azul fotocromatico delgadas indice graduacion alta',
+    keywords: 'micas zeiss monofocales bifocales progresivos filtro azul fotocromatico delgadas indice graduacion alta',
     question: '¿Cómo sé qué micas ZEISS elegir para mi graduación?',
     schemaAnswer:
-      'En nuestro configurador y cotizador en línea te guiamos según tu uso y graduación: monofocales, progresivos SmartLife, filtro azul BlueGuard, fotocromático PhotoFusion X y recomendación automática de índice de delgadez hasta 1.74.',
+      'En nuestro configurador y cotizador en línea te guiamos según tu uso y graduación: monofocales, bifocales y progresivos, filtro azul BlueGuard, fotocromático PhotoFusion X y recomendación automática de índice de delgadez hasta 1.74.',
     renderAnswer: ({ goPath }) => (
       <>
         <p>En nuestro configurador en línea te guiamos paso a paso según tu uso y graduación:</p>
         <ul className="lsq-faq-bullets">
           <li>
-            <strong>Monofocales y Progresivos SmartLife:</strong> visión nítida a una o todas las distancias.
+            <strong>Monofocales, bifocales y progresivos:</strong> visión nítida adaptada a una o todas las distancias.
           </li>
           <li>
             <strong>BlueGuard y PhotoFusion X:</strong> filtro de luz azul para pantallas o fotocromático inteligente para sol.
@@ -306,8 +306,8 @@ export function FAQSection({ onOpenCatalog, onNavigate, onOpenReturns }: FAQSect
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
       <div className="lsq-faq-container">
-        {/* Left Column: Online Platform Confidence & Quick Actions */}
-        <div className="lsq-faq-sidebar">
+        {/* Header */}
+        <div className="lsq-faq-header">
           <span className="lsq-faq-eyebrow">Compra en línea sin complicaciones</span>
           <h2 id="faq-section-heading" className="lsq-faq-title">
             Preguntas Frecuentes
@@ -315,65 +315,10 @@ export function FAQSection({ onOpenCatalog, onNavigate, onOpenReturns }: FAQSect
           <p className="lsq-faq-subtitle">
             Resuelve tus dudas en segundos y pide tus lentes graduados ZEISS o lentes de contacto 100% en línea con respaldo clínico real.
           </p>
-
-          <div className="lsq-faq-trust-card">
-            <div className="lsq-faq-pillar">
-              <span className="lsq-faq-pillar-icon" aria-hidden="true">
-                <ShieldCheck size={16} />
-              </span>
-              <div>
-                <div className="lsq-faq-pillar-title">Optometrista valida tu receta</div>
-                <div className="lsq-faq-pillar-desc">Revisamos cada graduación antes de fabricar tus micas.</div>
-              </div>
-            </div>
-
-            <div className="lsq-faq-pillar">
-              <span className="lsq-faq-pillar-icon" aria-hidden="true">
-                <CheckCircle2 size={16} />
-              </span>
-              <div>
-                <div className="lsq-faq-pillar-title">30 días de garantía de adaptación</div>
-                <div className="lsq-faq-pillar-desc">Respaldo en monofocales, progresivos y 1 año en tratamientos.</div>
-              </div>
-            </div>
-
-            <div className="lsq-faq-pillar">
-              <span className="lsq-faq-pillar-icon" aria-hidden="true">
-                <Truck size={16} />
-              </span>
-              <div>
-                <div className="lsq-faq-pillar-title">Envíos asegurados a todo México</div>
-                <div className="lsq-faq-pillar-desc">Sin cargo adicional desde $2,500 MXN con rastreo en línea.</div>
-              </div>
-            </div>
-
-            <div className="lsq-faq-divider" />
-
-            <div className="lsq-faq-actions">
-              <a href="/catalogo" onClick={goCatalog} className="lsq-faq-btn-solid">
-                Explorar catálogo en línea
-              </a>
-              <a href="/cotizador" onClick={goPath('/cotizador')} className="lsq-faq-btn-outline">
-                Cotizar mis micas ZEISS
-              </a>
-            </div>
-
-            <div className="lsq-faq-wa-note">
-              ¿Graduación especial o duda puntual?
-              <a
-                href={`https://wa.me/523316929111?text=${encodeURIComponent('Hola, tengo una duda antes de comprar mis lentes en línea.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lsq-faq-wa-link"
-              >
-                WhatsApp 33 1692 9111
-              </a>
-            </div>
-          </div>
         </div>
 
-        {/* Right Column: Self-Service Search, Topic Filters & Editorial Accordion */}
-        <div>
+        {/* Main Column: Search, Clean Underline Tabs & Borderless Accordion */}
+        <div className="lsq-faq-main">
           <div className="lsq-faq-search-wrap">
             <label htmlFor="faq-search-input" className="lsq-sr-only">
               Buscar en preguntas frecuentes
@@ -386,7 +331,7 @@ export function FAQSection({ onOpenCatalog, onNavigate, onOpenReturns }: FAQSect
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Busca tu duda (ej. receta, envíos, 6 MSI, garantía, progresivos...)"
+              placeholder="Busca tu duda (ej. receta, envíos, 6 MSI, garantía...)"
               aria-label="Buscar en preguntas frecuentes"
               className="lsq-faq-search-input"
             />
@@ -433,7 +378,7 @@ export function FAQSection({ onOpenCatalog, onNavigate, onOpenReturns }: FAQSect
               <button
                 type="button"
                 className="lsq-faq-btn-outline"
-                style={{ width: 'auto', padding: '8px 18px' }}
+                style={{ width: 'auto', padding: '9px 20px' }}
                 onClick={() => {
                   setSearchQuery('');
                   setActiveCategory('all');
@@ -456,12 +401,9 @@ export function FAQSection({ onOpenCatalog, onNavigate, onOpenReturns }: FAQSect
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${faq.id}`}
                     >
-                      <span>
-                        <span className="lsq-faq-item-cat">{faq.categoryLabel}</span>
-                        <span className="lsq-faq-item-q">{faq.question}</span>
-                      </span>
-                      <span className="lsq-faq-plus" aria-hidden="true">
-                        <Plus size={16} strokeWidth={2} />
+                      <span className="lsq-faq-item-q">{faq.question}</span>
+                      <span className="lsq-faq-toggle-icon" aria-hidden="true">
+                        {isOpen ? <Minus size={18} strokeWidth={1.8} /> : <Plus size={18} strokeWidth={1.8} />}
                       </span>
                     </button>
 
@@ -477,6 +419,62 @@ export function FAQSection({ onOpenCatalog, onNavigate, onOpenReturns }: FAQSect
               })}
             </div>
           )}
+        </div>
+
+        {/* Clean Borderless Trust Pillars & Actions (Left below header on desktop, bottom on mobile) */}
+        <div className="lsq-faq-trust">
+          <div className="lsq-faq-pillar">
+            <span className="lsq-faq-pillar-icon" aria-hidden="true">
+              <ShieldCheck size={18} strokeWidth={1.8} />
+            </span>
+            <div>
+              <div className="lsq-faq-pillar-title">Optometrista valida tu receta</div>
+              <div className="lsq-faq-pillar-desc">Revisamos cada graduación antes de fabricar tus micas.</div>
+            </div>
+          </div>
+
+          <div className="lsq-faq-pillar">
+            <span className="lsq-faq-pillar-icon" aria-hidden="true">
+              <CheckCircle2 size={18} strokeWidth={1.8} />
+            </span>
+            <div>
+              <div className="lsq-faq-pillar-title">30 días de adaptación · 1 año de garantía</div>
+              <div className="lsq-faq-pillar-desc">Ajustes de graduación y 1 año contra daños por fábrica.</div>
+            </div>
+          </div>
+
+          <div className="lsq-faq-pillar">
+            <span className="lsq-faq-pillar-icon" aria-hidden="true">
+              <Truck size={18} strokeWidth={1.8} />
+            </span>
+            <div>
+              <div className="lsq-faq-pillar-title">Envíos asegurados a todo México</div>
+              <div className="lsq-faq-pillar-desc">Sin cargo adicional desde $2,500 MXN con rastreo en línea.</div>
+            </div>
+          </div>
+
+          <div className="lsq-faq-actions">
+            <a href="/catalogo" onClick={goCatalog} className="lsq-faq-btn-outline">
+              Explorar catálogo en línea
+            </a>
+            <div className="lsq-faq-secondary-links">
+              <a href="/cotizador" onClick={goPath('/cotizador')} className="lsq-faq-text-link">
+                <span>Cotizar mis micas ZEISS</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+              <div className="lsq-faq-wa-note">
+                ¿Duda puntual?
+                <a
+                  href={`https://wa.me/523316929111?text=${encodeURIComponent('Hola, tengo una duda antes de comprar mis lentes en línea.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lsq-faq-wa-link"
+                >
+                  WhatsApp 33 1692 9111
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

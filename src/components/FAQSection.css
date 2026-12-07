@@ -1,26 +1,29 @@
 /* ==========================================================================
-   FAQSection — Online Eyewear Platform Self-Service Help Center
+   FAQSection — Clean Editorial Online Eyewear Help Center
    ========================================================================== */
 
 .lsq-faq-section {
-  padding: 76px 24px;
+  padding: 80px 24px;
   background-color: #ffffff;
-  border-top: 1px solid rgba(22, 34, 63, 0.06);
+  border-top: 1px solid rgba(22, 34, 63, 0.08);
 }
 
 .lsq-faq-container {
   max-width: 1120px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 350px 1fr;
-  gap: 56px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-areas:
+    "header main"
+    "trust main";
+  column-gap: 64px;
+  row-gap: 28px;
   align-items: start;
 }
 
-/* Left Column: Confidence & Self-Service Actions */
-.lsq-faq-sidebar {
-  position: sticky;
-  top: 110px;
+/* Header Block */
+.lsq-faq-header {
+  grid-area: header;
 }
 
 .lsq-faq-eyebrow {
@@ -29,7 +32,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #475569;
+  color: #64748b;
   margin-bottom: 10px;
 }
 
@@ -46,17 +49,17 @@
   font-size: 15px;
   line-height: 1.6;
   color: #475569;
-  margin: 0 0 24px;
+  margin: 0;
 }
 
-.lsq-faq-trust-card {
-  background: #f7f3ec;
-  border: 1px solid rgba(22, 34, 63, 0.09);
-  border-radius: 8px;
-  padding: 22px 20px;
+/* Trust Pillars & Actions (clean, borderless editorial layout) */
+.lsq-faq-trust {
+  grid-area: trust;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .lsq-faq-pillar {
@@ -66,76 +69,41 @@
 }
 
 .lsq-faq-pillar-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 4px;
-  background: #16223f;
-  color: #f7f3ec;
+  color: #16223f;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .lsq-faq-pillar-title {
-  font-size: 13.5px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   color: #16223f;
   line-height: 1.3;
   margin-bottom: 2px;
 }
 
 .lsq-faq-pillar-desc {
-  font-size: 12.5px;
+  font-size: 13px;
   color: #475569;
   line-height: 1.45;
-}
-
-.lsq-faq-divider {
-  height: 1px;
-  background: rgba(22, 34, 63, 0.1);
-  margin: 2px 0;
 }
 
 .lsq-faq-actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.lsq-faq-btn-solid {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 14px;
-  border-radius: 4px;
-  font-size: 13.5px;
-  font-weight: 500;
-  background: #16223f;
-  border: 1.5px solid #16223f;
-  color: #f7f3ec;
-  text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
-}
-
-.lsq-faq-btn-solid:hover {
-  background: #0f172a;
-  border-color: #0f172a;
-  color: #f7f3ec;
-  transform: translateY(-1px);
+  gap: 10px;
+  padding-top: 10px;
 }
 
 .lsq-faq-btn-outline {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 14px;
+  padding: 11px 16px;
   border-radius: 4px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   background: transparent;
   border: 1.5px solid #16223f;
@@ -155,30 +123,56 @@
   transform: translateY(-1px);
 }
 
+.lsq-faq-secondary-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.lsq-faq-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #16223f;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.lsq-faq-text-link:hover {
+  opacity: 0.75;
+}
+
 .lsq-faq-wa-note {
-  font-size: 12.5px;
+  font-size: 13px;
   color: #475569;
-  text-align: center;
-  padding-top: 2px;
   line-height: 1.5;
+  margin-top: 2px;
 }
 
 .lsq-faq-wa-link {
   color: #16223f;
   font-weight: 600;
   text-decoration: underline;
+  text-underline-offset: 3px;
   margin-left: 4px;
-  display: inline-block;
 }
 
 .lsq-faq-wa-link:hover {
   color: #0b3d91;
 }
 
-/* Right Column: Search, Filters & Editorial Accordion */
+/* Right Column: Search, Clean Underline Tabs & Minimal Accordion */
+.lsq-faq-main {
+  grid-area: main;
+  min-width: 0;
+}
+
 .lsq-faq-search-wrap {
   position: relative;
-  margin-bottom: 14px;
+  margin-bottom: 20px;
 }
 
 .lsq-faq-search-icon {
@@ -186,22 +180,22 @@
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #475569;
+  color: #64748b;
   pointer-events: none;
   display: inline-flex;
 }
 
 .lsq-faq-search-input {
   width: 100%;
-  padding: 11px 38px 11px 40px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 4px;
-  font-size: 14px;
+  padding: 12px 40px 12px 42px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 15px;
   color: #16223f;
-  background: #ffffff;
+  background: #f8fafc;
   box-sizing: border-box;
   font-family: inherit;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 150ms ease, background 150ms ease;
 }
 
 .lsq-faq-search-input::placeholder {
@@ -210,8 +204,8 @@
 
 .lsq-faq-search-input:focus {
   outline: none;
+  background: #ffffff;
   border-color: #16223f;
-  box-shadow: 0 0 0 3px rgba(22, 34, 63, 0.08);
 }
 
 .lsq-faq-search-clear {
@@ -223,55 +217,62 @@
   border: none;
   color: #475569;
   cursor: pointer;
-  padding: 4px;
+  padding: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
+/* Underline Tabs — zero boxes, single scrollable row on mobile */
 .lsq-faq-filters {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
+  flex-wrap: nowrap;
+  gap: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.lsq-faq-filters::-webkit-scrollbar {
+  display: none;
 }
 
 .lsq-faq-filter-btn {
-  padding: 7px 13px;
-  border-radius: 4px;
-  font-size: 12.5px;
+  padding: 10px 2px 12px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: #64748b;
+  font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
-  border: 1.5px solid #cbd5e1;
-  background: #ffffff;
-  color: #334155;
   font-family: inherit;
-  transition: all 150ms ease;
+  transition: color 150ms ease, border-color 150ms ease;
+  flex-shrink: 0;
 }
 
 .lsq-faq-filter-btn:hover {
-  border-color: #16223f;
   color: #16223f;
 }
 
 .lsq-faq-filter-btn.active {
-  border-color: #16223f;
-  background: #16223f;
-  color: #f7f3ec;
+  color: #16223f;
+  font-weight: 600;
+  border-bottom-color: #16223f;
 }
 
+/* Minimalist Borderless Divider Accordion */
 .lsq-faq-list {
-  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
 }
 
 .lsq-faq-item {
-  border-bottom: 1px solid #e2e8f0;
-  transition: background-color 0.2s ease;
-  background-color: transparent;
-}
-
-.lsq-faq-item.open {
-  background-color: rgba(247, 243, 236, 0.52);
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .lsq-faq-trigger {
@@ -279,8 +280,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 22px 16px;
+  gap: 20px;
+  padding: 22px 0;
   background: none;
   border: none;
   cursor: pointer;
@@ -288,49 +289,34 @@
   font-family: inherit;
 }
 
-.lsq-faq-item-cat {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #475569;
-  margin-bottom: 4px;
-}
-
 .lsq-faq-item-q {
   display: block;
   font-size: 16.5px;
   font-weight: 600;
   color: #16223f;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-.lsq-faq-plus {
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
-  border: 1.5px solid #cbd5e1;
-  background: transparent;
+/* Clean, boxless +/- icon */
+.lsq-faq-toggle-icon {
   color: #16223f;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.22s ease, background 150ms ease, color 150ms ease, border-color 150ms ease;
+  opacity: 0.75;
+  transition: opacity 150ms ease;
 }
 
-.lsq-faq-item.open .lsq-faq-plus {
-  border-color: #16223f;
-  background: #16223f;
-  color: #f7f3ec;
-  transform: rotate(45deg);
+.lsq-faq-trigger:hover .lsq-faq-toggle-icon,
+.lsq-faq-item.open .lsq-faq-toggle-icon {
+  opacity: 1;
 }
 
 .lsq-faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.25s ease;
+  transition: grid-template-rows 0.24s ease;
 }
 
 .lsq-faq-item.open .lsq-faq-panel {
@@ -342,8 +328,8 @@
 }
 
 .lsq-faq-answer {
-  padding: 0 48px 22px 16px;
-  font-size: 14.5px;
+  padding: 0 36px 24px 0;
+  font-size: 15px;
   line-height: 1.65;
   color: #334155;
 }
@@ -382,8 +368,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 12px;
-  font-size: 13.5px;
+  margin-top: 14px;
+  font-size: 14px;
   font-weight: 600;
   color: #16223f;
   text-decoration: none;
@@ -398,11 +384,9 @@
 }
 
 .lsq-faq-empty {
-  padding: 36px 20px;
+  padding: 36px 0;
   text-align: center;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-  background: #faf8f4;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .lsq-faq-empty-title {
@@ -415,7 +399,7 @@
 .lsq-faq-empty-desc {
   font-size: 13.5px;
   color: #475569;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 
 .lsq-sr-only {
@@ -430,27 +414,50 @@
   border: 0;
 }
 
+/* Mobile Layout: Questions first right below header, trust pillars & CTAs cleanly below */
 @media (max-width: 900px) {
   .lsq-faq-section {
-    padding: 52px 18px;
+    padding: 52px 20px;
   }
   .lsq-faq-container {
     grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .lsq-faq-sidebar {
-    position: static;
+    grid-template-areas:
+      "header"
+      "main"
+      "trust";
+    row-gap: 24px;
   }
   .lsq-faq-title {
     font-size: 30px;
   }
+  .lsq-faq-subtitle {
+    font-size: 14.5px;
+  }
+  .lsq-faq-search-input {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    padding: 12px 38px 12px 40px;
+  }
+  .lsq-faq-filters {
+    gap: 18px;
+    margin-bottom: 4px;
+  }
+  .lsq-faq-filter-btn {
+    font-size: 13.5px;
+    padding: 10px 2px 11px;
+  }
   .lsq-faq-trigger {
-    padding: 18px 10px;
+    padding: 18px 0;
+    gap: 14px;
   }
   .lsq-faq-item-q {
     font-size: 15.5px;
   }
   .lsq-faq-answer {
-    padding: 0 10px 20px;
+    padding: 0 4px 20px 0;
+    font-size: 14.5px;
+  }
+  .lsq-faq-trust {
+    padding-top: 24px;
+    gap: 16px;
   }
 }

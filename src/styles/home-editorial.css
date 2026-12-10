@@ -19,7 +19,8 @@
   color: var(--ed-navy);
 }
 
-/* Refine announcement bar & navbar strictly on Home when editorial pilot is active */
+/* Refine announcement bar & navbar across the entire editorial site */
+.app-container.is-editorial-site .announcement-bar,
 .app-container.is-home-editorial .announcement-bar {
   background: #16223f !important;
   color: #f7f3ec !important;
@@ -28,12 +29,14 @@
   border-bottom: 1px solid rgba(154, 123, 62, 0.35);
 }
 
+.app-container.is-editorial-site .navbar,
 .app-container.is-home-editorial .navbar {
   background: #ffffff !important;
   border-bottom: 1px solid rgba(22, 34, 63, 0.1) !important;
   box-shadow: none !important;
 }
 
+.app-container.is-editorial-site .nav-link,
 .app-container.is-home-editorial .nav-link {
   color: #16223f !important;
   font-weight: 500;
@@ -41,9 +44,29 @@
   transition: opacity 160ms ease, color 160ms ease;
 }
 
+.app-container.is-editorial-site .nav-link:hover,
 .app-container.is-home-editorial .nav-link:hover {
   opacity: 1;
   color: #7b602d !important;
+}
+
+.app-container.is-editorial-site .btn-header-agenda {
+  border: 1px solid #16223f;
+  background: transparent;
+  color: #16223f;
+  border-radius: 3px;
+  font-weight: 500;
+  padding: 8px 18px;
+  box-shadow: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.app-container.is-editorial-site .btn-header-agenda:hover {
+  background: #16223f;
+  color: #f7f3ec;
+  border-color: #16223f;
+  transform: none;
+  box-shadow: none;
 }
 
 /* Shared Editorial Typography Helpers */
@@ -1015,5 +1038,263 @@
   }
   .home-ed-map-frame-wrap {
     height: 250px;
+  }
+}
+
+/* ==========================================================================
+   Site-Wide Editorial Footer (Navy · Cream · Gold · Hairlines · Zero Gradient)
+   ========================================================================== */
+.app-container.is-editorial-site .footer {
+  background-color: #f7f3ec;
+  border-top: 1px solid rgba(22, 34, 63, 0.14);
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .footer-col h3,
+.app-container.is-editorial-site .footer-col h4 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7b602d;
+  margin-bottom: 20px;
+}
+
+.app-container.is-editorial-site .footer-col a {
+  color: #2c374b;
+  transition: color 160ms ease;
+}
+
+.app-container.is-editorial-site .footer-col a:hover {
+  color: #16223f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.app-container.is-editorial-site .footer-support-block {
+  border-left: 1px solid rgba(22, 34, 63, 0.14);
+}
+
+.app-container.is-editorial-site .support-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .support-text {
+  color: #475569;
+}
+
+.app-container.is-editorial-site .support-action-item {
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .support-icon-circle {
+  border-radius: 3px;
+  border: 1px solid rgba(22, 34, 63, 0.22);
+  background-color: #ffffff;
+  color: #16223f;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.app-container.is-editorial-site .support-action-item:hover .support-icon-circle {
+  background-color: #16223f;
+  color: #f7f3ec;
+  border-color: #16223f;
+}
+
+.app-container.is-editorial-site .social-icons a {
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .social-icons a:hover {
+  color: #7b602d;
+  opacity: 1;
+}
+
+.app-container.is-editorial-site .footer-bottom {
+  border-top: 1px solid rgba(22, 34, 63, 0.14);
+  color: #475569;
+}
+
+.app-container.is-editorial-site .footer-bottom a {
+  color: #2c374b;
+}
+
+.app-container.is-editorial-site .footer-bottom a:hover {
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .footer-region {
+  color: #16223f;
+}
+
+/* ==========================================================================
+   Site-Wide Editorial Catalog (/catalogo, /armazones, /marca/*)
+   Strictly visual layer — zero changes to filters, search, or product actions
+   ========================================================================== */
+.app-container.is-editorial-site .catalog-standalone-wrapper {
+  background-color: #ffffff;
+  padding-top: 108px;
+}
+
+.app-container.is-editorial-site .catalog-standalone-title {
+  background-color: #f7f3ec;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.12);
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #16223f;
+  margin: 0;
+  padding: 52px 24px 44px;
+  text-align: center;
+  line-height: 1.12;
+}
+
+.app-container.is-editorial-site .full-catalog-view.standalone,
+.app-container.is-editorial-site .full-catalog-view.is-page {
+  background-color: #ffffff;
+}
+
+.app-container.is-editorial-site .catalog-toolbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.12);
+  box-shadow: none;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .filter-pill {
+  color: #475569;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .filter-pill:hover {
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .filter-pill.active {
+  color: #16223f;
+  border-bottom: 2px solid #9a7b3e;
+  font-weight: 600;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .custom-select-trigger {
+  border-radius: 3px;
+  border: 1px solid rgba(22, 34, 63, 0.18);
+  background-color: #ffffff;
+  color: #16223f;
+  box-shadow: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .custom-select-trigger:hover {
+  border-color: #16223f;
+  background-color: #f7f3ec;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .custom-select-dropdown {
+  border-radius: 3px;
+  border: 1px solid rgba(22, 34, 63, 0.16);
+  box-shadow: 0 10px 24px rgba(22, 34, 63, 0.08);
+}
+
+.app-container.is-editorial-site .catalog-search-input,
+.app-container.is-editorial-site .catalog-search-box input {
+  border-radius: 3px;
+  border-color: rgba(22, 34, 63, 0.18);
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .catalog-search-input:focus,
+.app-container.is-editorial-site .catalog-search-box input:focus {
+  border-color: #16223f;
+}
+
+.app-container.is-editorial-site .catalog-products .wp-product-card {
+  border-radius: 3px;
+  border: 1px solid rgba(22, 34, 63, 0.1);
+  box-shadow: none;
+  background-color: #ffffff;
+  transition: border-color 180ms ease;
+}
+
+.app-container.is-editorial-site .catalog-products .wp-product-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: rgba(22, 34, 63, 0.3);
+}
+
+.app-container.is-editorial-site .catalog-products .wp-card-brand {
+  color: #7b602d;
+  letter-spacing: 0.08em;
+}
+
+.app-container.is-editorial-site .catalog-products .wp-card-name,
+.app-container.is-editorial-site .catalog-products .wp-card-price {
+  color: #16223f;
+}
+
+/* Editorial bottom guarantee section inside Catalog */
+.app-container.is-editorial-site .catalog-standalone-wrapper .statement-banner-section {
+  background-color: #f7f3ec;
+  border-top: 1px solid rgba(22, 34, 63, 0.12);
+  padding: 72px 24px;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .statement-eyebrow {
+  color: #7b602d;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .statement-headline {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .statement-block h4 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  color: #16223f;
+  font-size: 18px;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .btn-wp-primary {
+  background-color: #16223f;
+  color: #f7f3ec;
+  border: 1px solid #16223f;
+  border-radius: 3px;
+  box-shadow: none;
+  padding: 14px 28px;
+  font-weight: 500;
+  transition: background-color 180ms ease;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .btn-wp-primary:hover {
+  background-color: #0e172c;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .app-container.is-editorial-site .catalog-standalone-wrapper {
+    padding-top: 96px !important;
+  }
+  .app-container.is-editorial-site .catalog-standalone-title {
+    padding: 36px 20px 30px;
+    font-size: 30px;
+  }
+  .app-container.is-editorial-site .footer-support-block {
+    border-left: none;
+    border-top: 1px solid rgba(22, 34, 63, 0.14);
+    padding-top: 32px;
+    padding-left: 0;
   }
 }

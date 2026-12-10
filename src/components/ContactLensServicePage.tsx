@@ -159,7 +159,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
       <section className="cl-hero">
         <div className="cl-container">
           <div className="cl-badge">
-            <Sparkles size={14} color="#2563eb" />
+            <Sparkles size={14} color="#9a7b3e" />
             <span>Adaptación por especialista · Zapopan y Guadalajara</span>
           </div>
 
@@ -335,7 +335,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
           {/* Complete 7 Steps Timeline Card */}
           <div className="cl-steps-accordion-box">
             <h3 className="cl-steps-list-title">
-              <Compass size={22} color="#2563eb" />
+              <Compass size={22} color="#9a7b3e" />
               <span>Los 7 pasos en detalle</span>
             </h3>
 
@@ -618,7 +618,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
             <div className="cl-types-list">
               <div className="cl-type-card">
                 <h3 className="cl-type-title">
-                  <Eye size={18} color="#2563eb" />
+                  <Eye size={18} color="#9a7b3e" />
                   <span>Esféricos (Miopía e Hipermetropía)</span>
                 </h3>
                 <p className="cl-type-desc">
@@ -628,7 +628,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
 
               <div className="cl-type-card">
                 <h3 className="cl-type-title">
-                  <Layers size={18} color="#2563eb" />
+                  <Layers size={18} color="#9a7b3e" />
                   <span>Tóricos (Lentes de contacto para astigmatismo)</span>
                 </h3>
                 <p className="cl-type-desc">
@@ -638,7 +638,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
 
               <div className="cl-type-card">
                 <h3 className="cl-type-title">
-                  <Compass size={18} color="#2563eb" />
+                  <Compass size={18} color="#9a7b3e" />
                   <span>Multifocales (Presbicia / Vista cansada)</span>
                 </h3>
                 <p className="cl-type-desc">
@@ -648,7 +648,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
 
               <div className="cl-type-card">
                 <h3 className="cl-type-title">
-                  <Smile size={18} color="#2563eb" />
+                  <Smile size={18} color="#9a7b3e" />
                   <span>De color / cosméticos de grado oftálmico</span>
                 </h3>
                 <p className="cl-type-desc">
@@ -686,7 +686,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
       <section className="cl-section" style={{ padding: '32px 0 40px' }}>
         <div className="cl-container">
           <div className="cl-guarantee-banner">
-            <ShieldCheck size={26} color="#16a34a" />
+            <ShieldCheck size={26} color="#9a7b3e" />
             <p className="cl-guarantee-text">
               <strong>Garantía Lensique:</strong> Venta de cajas selladas originales, validación de receta por optometrista antes de surtir y devolución de cajas selladas hasta 15 días.
             </p>

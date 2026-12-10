@@ -1789,7 +1789,7 @@ function App() {
   }
 
   return (
-    <div className={`app-container ${currentPath === '/' ? 'is-home-editorial' : ''}`}>
+    <div className={`app-container ${currentPath !== '/cotiza-tus-lentes' ? 'is-editorial-site' : ''} ${currentPath === '/' ? 'is-home-editorial' : ''}`}>
       {selectedTech && (
         <React.Suspense fallback={null}>
           <TechnologyInfoPage 
@@ -2809,7 +2809,7 @@ function App() {
                 <p className="statement-headline">Tu visión perfecta, garantizada.</p>
                 <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '20px' }}>
                     <div style={{ textAlign: 'center', maxWidth: '200px' }}>
-                        <Shield size={32} color="#0066cc" style={{ margin: '0 auto 10px' }} />
+                        <Shield size={32} color="#9a7b3e" style={{ margin: '0 auto 10px' }} />
                         <h4 style={{ fontWeight: 600 }}>Garantía de adaptación</h4>
                         <p style={{ fontSize: '14px', color: '#515154' }}>30 días para adaptarte a tu graduación.</p>
                     </div>

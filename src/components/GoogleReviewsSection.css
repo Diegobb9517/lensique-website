@@ -79,14 +79,15 @@
 .reviews-track-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 44px;
   align-items: stretch;
 }
 
 .resena-card-uniform {
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 24px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   text-align: left;

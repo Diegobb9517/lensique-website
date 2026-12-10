@@ -1,22 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  ArrowRight,
-  ShieldCheck,
-  Eye,
-  Calendar,
-  MessageCircle,
   ChevronDown,
   ChevronLeft,
-  ChevronRight,
-  Clock,
-  RefreshCw,
-  Compass,
-  Layers,
-  Smile,
-  MapPin,
-  Phone,
-  Stethoscope,
-  ShoppingBag
+  ChevronRight
 } from 'lucide-react';
 import './ContactLensServicePage.css';
 import { ProductCard } from './ProductCard';
@@ -171,8 +157,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 className="cl-btn cl-btn-primary"
                 onClick={handleBookClick}
               >
-                <Calendar size={16} aria-hidden="true" />
-                <span>Agendar valoración</span>
+                Agendar valoración
               </a>
 
               <a
@@ -180,8 +165,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 className="cl-btn cl-btn-outline"
                 onClick={handleCatalogClick}
               >
-                <span>Ver lentes de contacto</span>
-                <ArrowRight size={16} aria-hidden="true" />
+                Ver lentes de contacto
               </a>
 
               <button
@@ -189,8 +173,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 className="cl-btn cl-btn-secondary"
                 onClick={() => handleWhatsApp('Hola, quiero información sobre lentes de contacto en Zapopan')}
               >
-                <MessageCircle size={16} aria-hidden="true" />
-                <span>WhatsApp 33 1692 9111</span>
+                WhatsApp 33 1692 9111
               </button>
             </div>
           </div>
@@ -223,9 +206,6 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
 
           <div className="cl-specialist-grid">
             <div className="cl-specialist-card">
-              <div className="cl-specialist-icon">
-                <Stethoscope size={20} aria-hidden="true" />
-              </div>
               <h3>Medición clínica precisa</h3>
               <p>
                 Validamos potencia, curva base, diámetro y eje de astigmatismo.
@@ -233,9 +213,6 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
             </div>
 
             <div className="cl-specialist-card">
-              <div className="cl-specialist-icon">
-                <Eye size={20} aria-hidden="true" />
-              </div>
               <h3>Salud corneal y lágrima</h3>
               <p>
                 Elegimos hidrogel de silicona con la oxigenación ideal para tu ojo.
@@ -243,9 +220,6 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
             </div>
 
             <div className="cl-specialist-card">
-              <div className="cl-specialist-icon">
-                <ShieldCheck size={20} aria-hidden="true" />
-              </div>
               <h3>Guía para primera vez</h3>
               <p>
                 Te enseñamos colocación, retiro e higiene en consultorio paso a paso.
@@ -473,8 +447,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 className="cl-btn cl-btn-outline"
                 onClick={() => handleWhatsApp('Hola, tengo molestias con mis lentes de contacto y requiero asesoría')}
               >
-                <MessageCircle size={16} aria-hidden="true" />
-                <span>Consultar por WhatsApp</span>
+                Consultar por WhatsApp
               </button>
             </div>
           </div>
@@ -482,7 +455,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
       </section>
 
       {/* ------------------------------------------------------------------
-          6. Tipos que manejamos (Uniform Grids + Large Photo)
+          6. Tipos que manejamos (Large Photo | Editorial List · Zero Icons)
           ------------------------------------------------------------------ */}
       <section className="cl-section cl-section-alt" id="tipos">
         <div className="cl-container">
@@ -497,10 +470,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
           <div className="cl-compare-grid">
             <div className="cl-compare-card">
               <span className="cl-compare-tag">Máxima frescura</span>
-              <h3>
-                <Clock size={18} color="#16223f" aria-hidden="true" />
-                <span>Lentes diarios</span>
-              </h3>
+              <h3>Lentes diarios</h3>
               <p className="cl-compare-desc">
                 Un par estéril cada mañana, sin líquidos ni estuches; ideal para deporte, viajes o primera experiencia.
               </p>
@@ -508,10 +478,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
 
             <div className="cl-compare-card">
               <span className="cl-compare-tag">Uso constante</span>
-              <h3>
-                <RefreshCw size={18} color="#16223f" aria-hidden="true" />
-                <span>Lentes mensuales y quincenales</span>
-              </h3>
+              <h3>Lentes mensuales y quincenales</h3>
               <p className="cl-compare-desc">
                 Hidrogel de silicona de alta oxigenación para uso diario habitual con amplio rango de graduaciones.
               </p>
@@ -531,40 +498,28 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
 
             <div className="cl-types-list">
               <div className="cl-type-card">
-                <h3 className="cl-type-title">
-                  <Eye size={17} color="#8f7a55" aria-hidden="true" />
-                  <span>Esféricos</span>
-                </h3>
+                <h3 className="cl-type-title">Esféricos</h3>
                 <p className="cl-type-desc">
                   Corrección precisa para miopía e hipermetropía con alta hidratación.
                 </p>
               </div>
 
               <div className="cl-type-card">
-                <h3 className="cl-type-title">
-                  <Layers size={17} color="#8f7a55" aria-hidden="true" />
-                  <span>Tóricos (astigmatismo)</span>
-                </h3>
+                <h3 className="cl-type-title">Tóricos (astigmatismo)</h3>
                 <p className="cl-type-desc">
                   Estabilización óptica que mantiene tu eje alineado en cada parpadeo.
                 </p>
               </div>
 
               <div className="cl-type-card">
-                <h3 className="cl-type-title">
-                  <Compass size={17} color="#8f7a55" aria-hidden="true" />
-                  <span>Multifocales (presbicia)</span>
-                </h3>
+                <h3 className="cl-type-title">Multifocales (presbicia)</h3>
                 <p className="cl-type-desc">
                   Enfoque continuo de lejos, computadora y lectura sin anteojos extra.
                 </p>
               </div>
 
               <div className="cl-type-card">
-                <h3 className="cl-type-title">
-                  <Smile size={17} color="#8f7a55" aria-hidden="true" />
-                  <span>De color oftálmicos</span>
-                </h3>
+                <h3 className="cl-type-title">De color oftálmicos</h3>
                 <p className="cl-type-desc">
                   Realzan el tono natural con materiales certificados, con o sin graduación.
                 </p>
@@ -585,9 +540,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 className="cl-btn cl-btn-primary"
                 onClick={handleCatalogClick}
               >
-                <ShoppingBag size={16} aria-hidden="true" />
-                <span>Ver lentes de contacto</span>
-                <ArrowRight size={16} aria-hidden="true" />
+                Ver lentes de contacto
               </a>
             </div>
           </div>
@@ -748,8 +701,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 className="cl-btn cl-btn-primary"
                 onClick={handleCatalogClick}
               >
-                <span>Ver lentes de contacto</span>
-                <ArrowRight size={16} />
+                Ver lentes de contacto
               </a>
             </div>
           </div>
@@ -757,7 +709,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
       )}
 
       {/* ------------------------------------------------------------------
-          11B. Ubicación, Horarios y Mapa en Zapopan
+          11B. Ubicación, Horarios y Mapa en Zapopan (Pure Typography + Map)
           ------------------------------------------------------------------ */}
       <section className="cl-section cl-section-alt" id="ubicacion">
         <div className="cl-container">
@@ -765,50 +717,32 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
             <span className="cl-eyebrow">Visítanos en Chapalita</span>
             <h2 className="cl-section-title">Adaptación de lentes de contacto en Zapopan</h2>
             <p className="cl-section-desc">
-              Te atendemos en consultorio clínico con respaldo de optometrista y oftalmólogo, a unos minutos de Guadalajara.
+              Consultorio clínico con respaldo de optometrista y oftalmólogo, a minutos de Guadalajara.
             </p>
           </div>
 
           <div className="cl-location-grid">
             <div className="cl-location-info">
               <div className="cl-location-item">
-                <div className="cl-location-icon">
-                  <MapPin size={20} />
-                </div>
-                <div>
-                  <h3>Dirección</h3>
-                  <p>Av. Guadalupe 1296, Chapalita / Jardines de San Ignacio, 45040 Zapopan, Jalisco.</p>
-                </div>
+                <h3>Dirección</h3>
+                <p>Av. Guadalupe 1296, Chapalita / Jardines de San Ignacio, 45040 Zapopan, Jalisco.</p>
               </div>
 
               <div className="cl-location-item">
-                <div className="cl-location-icon">
-                  <Clock size={20} />
-                </div>
-                <div>
-                  <h3>Horarios de atención</h3>
-                  <p>
-                    Lunes a Viernes: 10:00 AM – 8:00 PM<br />
-                    Sábados: 10:00 AM – 5:00 PM
-                  </p>
-                </div>
+                <h3>Horarios de atención</h3>
+                <p>Lunes a viernes: 10:00 AM – 8:00 PM · Sábados: 10:00 AM – 5:00 PM</p>
               </div>
 
               <div className="cl-location-item">
-                <div className="cl-location-icon">
-                  <Phone size={20} />
-                </div>
-                <div>
-                  <h3>Teléfono y WhatsApp</h3>
-                  <p>
-                    <a
-                      href="tel:+523316929111"
-                      style={{ color: '#16223f', fontWeight: 600, textDecoration: 'none' }}
-                    >
-                      33 1692 9111
-                    </a>
-                  </p>
-                </div>
+                <h3>Teléfono y WhatsApp</h3>
+                <p>
+                  <a
+                    href="tel:+523316929111"
+                    style={{ color: '#16223f', fontWeight: 500, textDecoration: 'none' }}
+                  >
+                    33 1692 9111
+                  </a>
+                </p>
               </div>
 
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '8px' }}>
@@ -817,15 +751,14 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                   className="cl-btn cl-btn-primary"
                   onClick={handleBookClick}
                 >
-                  <Calendar size={16} />
-                  <span>Agendar valoración</span>
+                  Agendar valoración
                 </a>
                 <a
                   href="/catalogo?tipo=contacto"
                   className="cl-btn cl-btn-outline"
                   onClick={handleCatalogClick}
                 >
-                  <span>Ver lentes de contacto</span>
+                  Ver lentes de contacto
                 </a>
               </div>
             </div>
@@ -848,14 +781,14 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
       </section>
 
       {/* ------------------------------------------------------------------
-          12. CTA Final (Apple Style Banner)
+          12. CTA Final (Single Centered Statement · Zero Icons)
           ------------------------------------------------------------------ */}
       <section className="cl-cta-final">
         <div className="cl-container">
           <div className="cl-cta-final-box">
             <h2 className="cl-cta-final-title">Visión libre y cómoda todos los días</h2>
             <p className="cl-cta-final-desc">
-              Agenda tu valoración de adaptación con especialista en Zapopan o explora nuestras cajas originales disponibles para cotizar y comprar en línea.
+              Agenda tu valoración con especialista en Zapopan o compra cajas originales en línea.
             </p>
 
             <div className="cl-cta-final-actions">
@@ -864,8 +797,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 className="cl-btn cl-btn-white"
                 onClick={handleBookClick}
               >
-                <Calendar size={16} />
-                <span>Agendar valoración</span>
+                Agendar valoración
               </a>
 
               <a
@@ -874,8 +806,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 style={{ color: '#ffffff', borderColor: 'rgba(255,255,255,0.4)' }}
                 onClick={handleCatalogClick}
               >
-                <span>Ver lentes de contacto</span>
-                <ArrowRight size={16} />
+                Ver lentes de contacto
               </a>
 
               <button
@@ -883,8 +814,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 className="cl-btn cl-btn-secondary"
                 onClick={() => handleWhatsApp('Hola, tengo dudas sobre lentes de contacto')}
               >
-                <MessageCircle size={16} />
-                <span>WhatsApp 33 1692 9111</span>
+                WhatsApp 33 1692 9111
               </button>
             </div>
           </div>

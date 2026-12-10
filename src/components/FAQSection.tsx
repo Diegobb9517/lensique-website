@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, ShieldCheck, CheckCircle2, Truck, Plus, Minus, X, ArrowRight } from 'lucide-react';
+import { Search, Plus, Minus, X, ArrowRight } from 'lucide-react';
 import './FAQSection.css';
 
 type FaqCategory = 'all' | 'receta' | 'micas' | 'envios' | 'pagos';
@@ -424,36 +424,21 @@ export function FAQSection({ onOpenCatalog, onNavigate, onOpenReturns }: FAQSect
           )}
         </div>
 
-        {/* Clean Borderless Trust Pillars & Actions (Left below header on desktop, bottom on mobile) */}
+        {/* Simple Editorial List — ZERO decorative icons, ZERO boxes */}
         <div className="lsq-faq-trust">
           <div className="lsq-faq-pillar">
-            <span className="lsq-faq-pillar-icon" aria-hidden="true">
-              <ShieldCheck size={18} strokeWidth={1.8} />
-            </span>
-            <div>
-              <div className="lsq-faq-pillar-title">Optometrista valida tu receta</div>
-              <div className="lsq-faq-pillar-desc">Revisamos cada graduación antes de fabricar tus micas.</div>
-            </div>
+            <div className="lsq-faq-pillar-title">Optometrista valida tu receta</div>
+            <div className="lsq-faq-pillar-desc">Revisamos cada graduación antes de fabricar tus micas.</div>
           </div>
 
           <div className="lsq-faq-pillar">
-            <span className="lsq-faq-pillar-icon" aria-hidden="true">
-              <CheckCircle2 size={18} strokeWidth={1.8} />
-            </span>
-            <div>
-              <div className="lsq-faq-pillar-title">30 días de adaptación · 1 año de garantía</div>
-              <div className="lsq-faq-pillar-desc">Ajustes de graduación y 1 año contra daños por fábrica.</div>
-            </div>
+            <div className="lsq-faq-pillar-title">30 días de adaptación · 1 año de garantía</div>
+            <div className="lsq-faq-pillar-desc">Ajustes de graduación y 1 año contra daños por fábrica.</div>
           </div>
 
           <div className="lsq-faq-pillar">
-            <span className="lsq-faq-pillar-icon" aria-hidden="true">
-              <Truck size={18} strokeWidth={1.8} />
-            </span>
-            <div>
-              <div className="lsq-faq-pillar-title">Envíos asegurados a todo México</div>
-              <div className="lsq-faq-pillar-desc">Sin cargo adicional desde $2,500 MXN con rastreo en línea.</div>
-            </div>
+            <div className="lsq-faq-pillar-title">Envíos asegurados a todo México</div>
+            <div className="lsq-faq-pillar-desc">Sin cargo adicional desde $2,500 MXN con rastreo en línea.</div>
           </div>
 
           <div className="lsq-faq-actions">

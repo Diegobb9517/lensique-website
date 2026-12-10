@@ -434,10 +434,10 @@
   box-shadow: none !important;
 }
 
-/* Contact Lens Quiz — Disciplined 50/50 Photo Split */
+/* Contact Lens Quiz — Open Photo | Short Text Split (Zero Card Box) */
 .home-ed-quiz-split {
   max-width: 1200px;
-  margin: 56px auto 0;
+  margin: 64px auto 0;
   padding: 0 24px;
   box-sizing: border-box;
 }
@@ -445,11 +445,10 @@
 .home-ed-quiz-inner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  align-items: stretch;
-  background-color: #ffffff;
-  border-radius: 4px;
-  overflow: hidden;
+  gap: 48px;
+  align-items: center;
+  background: transparent;
+  border: none;
 }
 
 .home-ed-quiz-media {
@@ -467,7 +466,7 @@
 }
 
 .home-ed-quiz-body {
-  padding: 40px 48px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;

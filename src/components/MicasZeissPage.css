@@ -1,15 +1,13 @@
 /* ==========================================================================
-   Micas ZEISS — Warby Parker Disciplined Photo-First Grid System
-   - Playfair Display ONLY on H1
-   - Clean geometric sans-serif (Inter) everywhere else
-   - Uniform 1200px container · 24px gutter · even 72px rhythm
+   Micas ZEISS — Pure Warby Parker (Photos · Typography · Whitespace)
+   ZERO decorative icons · ZERO text boxes/cards · ZERO colored callouts
    ========================================================================== */
 
 .micas-zeiss-page {
   --navy: #16223f;
   --navy-hover: #0e172c;
   --cream: #f7f3ec;
-  --neutral: #f5f4f0;
+  --neutral: #eae7e0;
   --gold: #8f7a55;
   --body: #475569;
   box-sizing: border-box;
@@ -25,15 +23,14 @@
   box-sizing: border-box;
 }
 
-/* Hero (ONLY Playfair Serif H1 on page) */
 .micas-zeiss-page .mz-hero {
   background-color: var(--cream);
-  padding: 148px 24px 64px;
+  padding: 152px 24px 72px;
   text-align: center;
 }
 
 .micas-zeiss-page .mz-hero-inner {
-  max-width: 640px;
+  max-width: 620px;
   margin: 0 auto;
 }
 
@@ -73,24 +70,22 @@
   font-size: 14.5px;
   padding: 13px 28px;
   border-radius: 4px;
-  transition: background-color 150ms ease;
 }
 
 .micas-zeiss-page .mz-hero-cta a:hover {
   background: var(--navy-hover);
 }
 
-/* Main Content Container */
 .micas-zeiss-page .mz-wrap {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 72px 24px;
+  padding: 80px 24px;
 }
 
 .micas-zeiss-page .mz-lead {
   text-align: center;
   max-width: 560px;
-  margin: 0 auto 36px;
+  margin: 0 auto 44px;
 }
 
 .micas-zeiss-page .mz-lead .mz-k {
@@ -113,22 +108,23 @@
   font-weight: 600;
 }
 
-/* Uniform 3-Column Photo Grid (Identical 4:3 Aspect) */
+/* Uniform 3-Column Photo Grid (Zero Boxes) */
 .micas-zeiss-page .mz-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 32px 24px;
 }
 
 .micas-zeiss-page .mz-card {
   display: flex;
   flex-direction: column;
+  background: transparent;
+  border: none;
 }
 
 .micas-zeiss-page .mz-imgwrap {
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 4px;
   background: var(--neutral);
   margin-bottom: 14px;
 }
@@ -140,15 +136,10 @@
   display: block;
 }
 
-.micas-zeiss-page .mz-cbody {
-  padding: 0;
-}
-
 .micas-zeiss-page .mz-ct {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 600;
   font-size: 17px;
-  line-height: 1.25;
   color: var(--navy);
   margin: 0 0 4px;
 }
@@ -160,34 +151,35 @@
   line-height: 1.5;
 }
 
-/* Selection Guide 3-Column Grid */
+/* Simple Editorial List — Serif Titles + 1 Line · ZERO Boxes · ZERO Dividers */
 .micas-zeiss-page .mz-guide-section {
-  margin-top: 72px;
+  margin-top: 88px;
 }
 
 .micas-zeiss-page .mz-guide-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 44px;
 }
 
 .micas-zeiss-page .mz-guide-item {
-  background-color: var(--neutral);
-  border-radius: 4px;
-  padding: 24px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .micas-zeiss-page .mz-guide-item h3 {
-  font-size: 17px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
   color: var(--navy);
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .micas-zeiss-page .mz-guide-item p {
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--body);
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
 }
 
@@ -195,21 +187,21 @@
   text-align: center;
   color: #64748b;
   font-size: 12.5px;
-  margin: 48px auto 0;
+  margin: 56px auto 0;
   line-height: 1.5;
   max-width: 600px;
 }
 
-/* Cotizador Interactivo (Preserved Functionality) */
+/* Cotizador Interactivo */
 .micas-zeiss-page .mz-cotizador-section {
-  padding: 72px 24px;
+  padding: 80px 24px;
   background-color: var(--cream);
 }
 
 .micas-zeiss-page .mz-cotizador-header {
   text-align: center;
   max-width: 600px;
-  margin: 0 auto 36px;
+  margin: 0 auto 40px;
 }
 
 .micas-zeiss-page .mz-cotizador-header .mz-k {
@@ -245,7 +237,6 @@
   background: var(--cream);
   transition: height 200ms ease;
   min-height: 580px;
-  border-radius: 4px;
   overflow: hidden;
 }
 
@@ -265,21 +256,21 @@
 
 @media (max-width: 768px) {
   .micas-zeiss-page .mz-hero {
-    padding: 128px 16px 44px;
+    padding: 128px 16px 48px;
   }
   .micas-zeiss-page .mz-wrap {
-    padding: 48px 16px;
+    padding: 52px 16px;
   }
   .micas-zeiss-page .mz-grid,
   .micas-zeiss-page .mz-guide-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 28px;
   }
   .micas-zeiss-page .mz-guide-section {
-    margin-top: 48px;
+    margin-top: 56px;
   }
   .micas-zeiss-page .mz-cotizador-section {
-    padding: 48px 12px;
+    padding: 52px 12px;
     overflow-x: hidden;
     width: 100%;
     max-width: 100%;

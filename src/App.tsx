@@ -2807,14 +2807,10 @@ function App() {
               <div className="statement-block">
                 <span className="statement-eyebrow">Garantía Lensique</span>
                 <p className="statement-headline">Tu visión perfecta, garantizada.</p>
-                <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '20px' }}>
-                    <div style={{ textAlign: 'center', maxWidth: '200px' }}>
-                        <Shield size={32} color="#9a7b3e" style={{ margin: '0 auto 10px' }} />
-                        <h4 style={{ fontWeight: 600 }}>Garantía de adaptación</h4>
-                        <p style={{ fontSize: '14px', color: '#515154' }}>30 días para adaptarte a tu graduación.</p>
-                    </div>
-                </div>
-                <button className="btn btn-wp-primary" onClick={() => handleOpenBooking()} style={{ marginTop: '30px' }}>Agendar cita</button>
+                <p style={{ fontSize: '15px', color: '#475569', margin: '12px auto 0', maxWidth: '480px' }}>
+                  30 días de garantía de adaptación en tu graduación y 1 año contra daños por fábrica.
+                </p>
+                <button className="btn btn-wp-primary" onClick={() => handleOpenBooking()} style={{ marginTop: '28px' }}>Agendar cita</button>
               </div>
             </section>
           </div>

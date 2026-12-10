@@ -1,8 +1,6 @@
 /* ==========================================================================
-   Nosotros — Warby Parker Disciplined Photo-First Grid System
-   - Playfair Display ONLY on H1
-   - Clean geometric sans-serif (Inter) everywhere else
-   - Uniform 1200px container · 24px gutter · identical 4:3 photo grid
+   Nosotros — Pure Warby Parker (Photos · Typography · Whitespace)
+   ZERO decorative icons · ZERO text boxes/cards · ZERO colored callouts
    ========================================================================== */
 
 .about-page-wrapper {
@@ -21,15 +19,11 @@
 .about-hero-split {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 56px 24px;
+  padding: 64px 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 48px;
   align-items: center;
-}
-
-.about-hero-copy {
-  text-align: left;
 }
 
 .about-hero-badge {
@@ -42,7 +36,6 @@
   margin-bottom: 14px;
 }
 
-/* ONLY Playfair Display serif headline on Nosotros page */
 .about-hero-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: clamp(36px, 4.2vw, 54px);
@@ -58,7 +51,7 @@
   line-height: 1.55;
   color: #475569;
   margin: 0 0 28px;
-  max-width: 460px;
+  max-width: 440px;
 }
 
 .about-hero-actions {
@@ -72,7 +65,6 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 4px;
   background-color: #eae7e0;
 }
 
@@ -87,8 +79,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 13px 24px;
+  padding: 13px 26px;
   background-color: #16223f;
   color: #ffffff;
   border: 1.5px solid #16223f;
@@ -97,7 +88,6 @@
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 150ms ease;
 }
 
 .about-btn-primary:hover {
@@ -108,8 +98,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 13px 22px;
+  padding: 13px 24px;
   background-color: transparent;
   color: #16223f;
   border: 1.5px solid rgba(22, 34, 63, 0.28);
@@ -118,7 +107,6 @@
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .about-btn-secondary:hover {
@@ -127,9 +115,9 @@
   color: #ffffff;
 }
 
-/* 2. Uniform 3-Column Spaces Gallery (Identical 4:3 Aspect) */
+/* 2. Uniform 3-Column Photo Grid (Zero Boxes) */
 .about-gallery-section {
-  padding: 72px 24px;
+  padding: 80px 24px;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -137,7 +125,7 @@
 .about-section-header {
   text-align: center;
   max-width: 600px;
-  margin: 0 auto 36px;
+  margin: 0 auto 44px;
 }
 
 .about-section-badge {
@@ -170,19 +158,20 @@
 .about-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 32px 24px;
 }
 
 .about-space-card {
   display: flex;
   flex-direction: column;
+  background: transparent;
+  border: none;
 }
 
 .about-space-img-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 4px;
   background-color: #eae7e0;
   margin-bottom: 14px;
 }
@@ -211,16 +200,16 @@
 }
 
 .about-space-desc {
-  font-size: 14px;
+  font-size: 14.5px;
   color: #475569;
   line-height: 1.5;
   margin: 0;
 }
 
-/* 3. Disciplined 3-Column Pillars */
+/* 3. Simple Editorial List (Serif Titles + 1 Line · ZERO Icons · ZERO Boxes) */
 .about-pillars-section {
-  padding: 72px 24px;
-  background-color: #f5f4f0;
+  padding: 80px 24px;
+  background-color: #f7f3ec;
 }
 
 .about-pillars-container {
@@ -231,37 +220,33 @@
 .about-pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 44px;
 }
 
-.about-pillar-card {
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 24px;
-}
-
-.about-pillar-icon {
-  color: #8f7a55;
-  margin-bottom: 12px;
+.about-pillar-item {
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .about-pillar-title {
-  font-size: 17px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .about-pillar-text {
-  font-size: 14.5px;
+  font-size: 15px;
   color: #475569;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
 }
 
 /* 4. Location 50/50 Split */
 .about-location-section {
-  padding: 72px 24px;
+  padding: 80px 24px;
   background-color: #16223f;
 }
 
@@ -271,7 +256,7 @@
   color: #ffffff;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 48px;
   align-items: center;
 }
 
@@ -294,31 +279,24 @@
 .about-location-items {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   margin-bottom: 28px;
 }
 
 .about-loc-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 14.5px;
   line-height: 1.5;
 }
 
-.about-loc-item svg {
-  color: #c8b694;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
 .about-loc-item strong {
-  color: #ffffff;
+  color: #c8b694;
   display: block;
-  font-size: 13.5px;
+  font-size: 11.5px;
   font-weight: 600;
-  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
 }
 
 .about-location-actions {
@@ -331,8 +309,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 22px;
+  padding: 12px 24px;
   background-color: #ffffff;
   color: #16223f;
   border: 1.5px solid #ffffff;
@@ -351,8 +328,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 20px;
+  padding: 12px 22px;
   background-color: transparent;
   color: #ffffff;
   border: 1.5px solid rgba(255, 255, 255, 0.36);
@@ -375,7 +351,6 @@
 }
 
 .about-location-facade {
-  border-radius: 4px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   background-color: #0e172c;
@@ -389,7 +364,6 @@
 }
 
 .about-location-map {
-  border-radius: 4px;
   overflow: hidden;
   height: 220px;
   background-color: #ffffff;
@@ -429,12 +403,12 @@
   .about-gallery-section,
   .about-pillars-section,
   .about-location-section {
-    padding: 48px 16px;
+    padding: 52px 16px;
   }
   .about-gallery-grid,
   .about-pillars-grid,
   .about-location-card {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 28px;
   }
 }

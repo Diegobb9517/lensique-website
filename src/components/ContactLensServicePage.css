@@ -1,8 +1,6 @@
 /* ==========================================================================
-   Lentes de Contacto — Warby Parker Disciplined Photo-First Grid System
-   - Playfair Display ONLY on H1
-   - Clean geometric sans-serif (Inter) everywhere else
-   - Uniform 1200px container · 24px gutter · even 72px vertical rhythm
+   Lentes de Contacto — Pure Warby Parker (Photos · Typography · Whitespace)
+   ZERO decorative icons · ZERO text boxes/cards · ZERO colored callouts
    ========================================================================== */
 
 .cl-page {
@@ -21,12 +19,12 @@
 }
 
 .cl-container-sm {
-  max-width: 780px;
+  max-width: 720px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* 1. Photo-First 50/50 Hero */
+/* 1. Photo-First 50/50 Hero (Image | Short Text) */
 .cl-hero {
   background-color: #f7f3ec;
 }
@@ -34,19 +32,15 @@
 .cl-hero-split {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 56px 24px;
+  padding: 64px 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 48px;
   align-items: center;
 }
 
-.cl-hero-copy {
-  text-align: left;
-}
-
 .cl-badge {
-  display: inline-block;
+  display: block;
   color: #8f7a55;
   font-size: 12px;
   font-weight: 600;
@@ -55,7 +49,6 @@
   margin-bottom: 14px;
 }
 
-/* ONLY Playfair Display serif headline on Lentes de Contacto page */
 .cl-hero-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: clamp(36px, 4.2vw, 54px);
@@ -69,7 +62,7 @@
 .cl-hero-intro {
   font-size: 16px;
   color: #475569;
-  max-width: 460px;
+  max-width: 440px;
   margin: 0 0 28px;
   line-height: 1.55;
 }
@@ -85,8 +78,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 22px;
+  padding: 13px 24px;
   border-radius: 4px;
   font-size: 14px;
   font-weight: 500;
@@ -104,7 +96,6 @@
 
 .cl-btn-primary:hover {
   background-color: #0e172c;
-  border-color: #0e172c;
   color: #ffffff;
 }
 
@@ -125,7 +116,6 @@
 .cl-hero-image-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 4px;
   overflow: hidden;
   background-color: #eae7e0;
 }
@@ -137,24 +127,24 @@
   object-fit: cover;
 }
 
-/* 2. Shared Section Rhythm & Sans-Serif Headers */
+/* 2. Shared Section Rhythm */
 .cl-section {
-  padding: 72px 0;
+  padding: 80px 0;
   background-color: #ffffff;
 }
 
 .cl-section-compact {
-  padding: 40px 0;
+  padding: 56px 0;
 }
 
 .cl-section-alt {
-  background-color: #f5f4f0;
+  background-color: #f7f3ec;
 }
 
 .cl-section-header {
   text-align: center;
   max-width: 600px;
-  margin: 0 auto 36px;
+  margin: 0 auto 48px;
 }
 
 .cl-eyebrow {
@@ -184,61 +174,55 @@
   line-height: 1.55;
 }
 
-/* 3. Specialist Grid (3-Col Uniform) */
+/* 3. Specialist Simple Editorial List (ZERO Boxes · ZERO Icons) */
 .cl-specialist-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 44px;
 }
 
 .cl-specialist-card {
-  background-color: #f5f4f0;
-  border-radius: 4px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cl-specialist-icon {
-  color: #8f7a55;
-  margin-bottom: 4px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .cl-specialist-card h3 {
-  font-size: 17px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0;
+  margin: 0 0 8px;
 }
 
 .cl-specialist-card p {
-  font-size: 14.5px;
+  font-size: 15px;
   color: #475569;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
 }
 
-/* 4. Visual 3-Step Photo Grid + 2-Column Detailed Steps */
+/* 4. Visual 3-Step Photo Grid + Open Typographic Sequence (ZERO Boxes) */
 .cl-visual-steps-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 48px;
+  gap: 28px;
+  margin-bottom: 64px;
 }
 
 .cl-visual-step-card {
   display: flex;
   flex-direction: column;
+  background: transparent;
+  border: none;
 }
 
 .cl-visual-step-img-box {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 4px;
   background-color: #eae7e0;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .cl-visual-step-img {
@@ -249,11 +233,12 @@
 }
 
 .cl-visual-step-num {
-  font-size: 12px;
-  font-weight: 600;
-  color: #8f7a55;
-  letter-spacing: 0.08em;
-  margin-bottom: 4px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #b8a484;
+  line-height: 1;
+  margin-bottom: 8px;
 }
 
 .cl-visual-step-heading {
@@ -264,100 +249,107 @@
 }
 
 .cl-visual-step-text {
-  font-size: 14px;
+  font-size: 14.5px;
   color: #475569;
   line-height: 1.5;
   margin: 0;
 }
 
 .cl-steps-accordion-box {
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 32px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: 920px;
+  margin: 0 auto;
 }
 
 .cl-steps-list-title {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 24px;
+  margin: 0 0 28px;
 }
 
 .cl-steps-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 32px;
+  gap: 24px 48px;
 }
 
 .cl-step-item {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: baseline;
+  gap: 16px;
 }
 
 .cl-step-badge {
-  font-size: 13px;
-  font-weight: 600;
-  color: #8f7a55;
-  min-width: 24px;
-  padding-top: 1px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #b8a484;
+  line-height: 1;
+  min-width: 32px;
 }
 
 .cl-step-content {
-  font-size: 14.5px;
+  font-size: 15px;
   color: #334155;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-/* 5. Removal 5-Column Uniform Grid */
+/* 5. Removal Simple Editorial List (ZERO Boxes) */
 .cl-remove-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px;
+  gap: 32px;
 }
 
 .cl-remove-card {
-  background-color: #f5f4f0;
-  border-radius: 4px;
-  padding: 20px;
+  background: transparent;
+  border: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .cl-remove-num {
-  font-size: 13px;
-  font-weight: 600;
-  color: #8f7a55;
-  letter-spacing: 0.08em;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: #b8a484;
+  line-height: 1;
 }
 
 .cl-remove-text {
-  font-size: 14px;
+  font-size: 14.5px;
   color: #334155;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
 }
 
-/* 6. Hygiene 50/50 + Photo */
+/* 6. Hygiene Open Editorial Columns + Large Real Photo (ZERO Boxes) */
 .cl-hygiene-split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 32px;
+  gap: 56px;
+  max-width: 960px;
+  margin: 0 auto 48px;
 }
 
 .cl-hygiene-card {
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 28px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .cl-hygiene-title {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 16px;
+  margin: 0 0 20px;
 }
 
 .cl-hygiene-list {
@@ -366,20 +358,20 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .cl-hygiene-list li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  font-size: 14.5px;
-  line-height: 1.5;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.55;
   color: #475569;
 }
 
 .cl-hygiene-bullet {
-  color: #8f7a55;
+  color: #b8a484;
   flex-shrink: 0;
 }
 
@@ -391,78 +383,80 @@
   width: 100%;
   aspect-ratio: 16 / 7;
   object-fit: cover;
-  border-radius: 4px;
   display: block;
 }
 
 .cl-hygiene-caption {
-  margin: 12px 0 0;
-  font-size: 13.5px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-style: italic;
   color: #475569;
   text-align: center;
 }
 
-/* 7. Alert Bar */
+/* 7. Single Centered Statement Alert (ZERO Colored Box) */
 .cl-alert-card {
-  background-color: #f7f3ec;
-  border-radius: 4px;
-  padding: 28px 32px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .cl-alert-title {
-  font-size: 18px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 4px;
+  margin: 0 0 8px;
 }
 
 .cl-alert-text {
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: #475569;
   margin: 0;
 }
 
-/* 8. Diarios vs Mensuales & Types */
+/* 8. Diarios vs Mensuales & Photo | Editorial Types List (ZERO Boxes · ZERO Icons) */
 .cl-compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 32px;
+  gap: 56px;
+  max-width: 960px;
+  margin: 0 auto 64px;
 }
 
 .cl-compare-card {
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 28px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .cl-compare-tag {
   display: block;
   font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #8f7a55;
   margin-bottom: 8px;
 }
 
 .cl-compare-card h3 {
-  font-size: 19px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 400;
   color: #16223f;
   margin: 0 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .cl-compare-desc {
-  font-size: 14.5px;
+  font-size: 15px;
   color: #475569;
   line-height: 1.55;
   margin: 0;
@@ -471,14 +465,14 @@
 .cl-types-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
-  margin-bottom: 32px;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 64px;
 }
 
 .cl-types-visual-wrap {
-  border-radius: 4px;
   overflow: hidden;
+  aspect-ratio: 4 / 3;
   background-color: #eae7e0;
 }
 
@@ -490,108 +484,116 @@
 }
 
 .cl-types-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
 .cl-type-card {
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 20px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .cl-type-title {
-  font-size: 16px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 21px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  margin: 0 0 4px;
 }
 
 .cl-type-desc {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: #475569;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-/* Online Purchase Callout */
+/* Single Centered Statement Online Purchase (ZERO Box) */
 .cl-online-box {
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 28px 32px;
+  background: transparent;
+  border: none;
+  padding: 16px 0 0;
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 20px;
 }
 
 .cl-online-text h3 {
-  font-size: 19px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .cl-online-text p {
-  font-size: 14.5px;
+  font-size: 15px;
   color: #475569;
   margin: 0;
-  max-width: 600px;
 }
 
-/* Guarantee Note */
+/* Single Centered Statement Guarantee (ZERO Colored Box) */
 .cl-guarantee-banner {
-  background-color: #f7f3ec;
-  border-radius: 4px;
-  padding: 20px 28px;
+  background: transparent;
+  border: none;
+  padding: 0;
   text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
 }
 
 .cl-guarantee-text {
-  font-size: 14.5px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 19px;
   color: #16223f;
+  line-height: 1.6;
   margin: 0;
 }
 
-/* Brands Uniform Row */
+/* Brands Open Typographic Row (ZERO Pill/Box Chips) */
 .cl-brands-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 18px 36px;
   flex-wrap: wrap;
+  max-width: 780px;
+  margin: 0 auto;
 }
 
 .cl-brand-chip {
-  padding: 10px 18px;
-  background-color: #f5f4f0;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 500;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: 400;
   color: #16223f;
 }
 
-/* FAQ Accordion (Clean Sans-Serif) */
+/* FAQ Accordion (Directly on Canvas · ZERO Boxes) */
 .cl-faq-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
 }
 
 .cl-faq-item {
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 0 24px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .cl-faq-btn {
   width: 100%;
-  padding: 18px 0;
+  padding: 8px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -600,9 +602,9 @@
   border: none;
   text-align: left;
   cursor: pointer;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 400;
   color: #16223f;
 }
 
@@ -617,13 +619,13 @@
 }
 
 .cl-faq-body {
-  padding: 0 0 18px;
-  font-size: 14.5px;
+  padding: 8px 0 6px;
+  font-size: 15px;
   color: #475569;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
-/* Product Carousel Arrows */
+/* Carousel Arrows */
 .cl-slider-container {
   position: relative;
   width: 100%;
@@ -649,7 +651,6 @@
 .cl-floating-arrow:hover {
   background: #16223f;
   color: #ffffff;
-  border-color: #16223f;
 }
 
 .cl-floating-arrow.prev {
@@ -664,46 +665,33 @@
 .cl-location-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 48px;
   align-items: center;
 }
 
 .cl-location-info {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-.cl-location-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.cl-location-icon {
-  color: #8f7a55;
-  padding-top: 2px;
-  flex-shrink: 0;
+  gap: 20px;
 }
 
 .cl-location-item h3 {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: #8f7a55;
-  margin: 0 0 2px;
+  margin: 0 0 4px;
 }
 
 .cl-location-item p {
-  font-size: 14.5px;
+  font-size: 15px;
   color: #16223f;
   margin: 0;
 }
 
 .cl-map-wrap {
   min-height: 340px;
-  border-radius: 4px;
   overflow: hidden;
   background-color: #e8e3d9;
 }
@@ -715,10 +703,10 @@
   display: block;
 }
 
-/* CTA Final Banner */
+/* CTA Final Single Centered Statement */
 .cl-cta-final {
   background-color: #16223f;
-  padding: 64px 24px;
+  padding: 72px 24px;
   text-align: center;
 }
 
@@ -729,10 +717,9 @@
 }
 
 .cl-cta-final-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 400;
   color: #ffffff;
   margin: 0 0 12px;
 }
@@ -771,7 +758,6 @@
   border-color: #ffffff;
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
   .cl-remove-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -802,7 +788,7 @@
     align-items: stretch;
   }
   .cl-section {
-    padding: 48px 0;
+    padding: 52px 0;
   }
   .cl-specialist-grid,
   .cl-visual-steps-grid,
@@ -810,13 +796,9 @@
   .cl-remove-grid,
   .cl-hygiene-split,
   .cl-compare-grid,
-  .cl-types-list,
   .cl-location-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .cl-steps-accordion-box {
-    padding: 24px 20px;
+    gap: 28px;
   }
   .cl-hygiene-image {
     aspect-ratio: 4 / 3;
@@ -825,7 +807,7 @@
     display: none;
   }
   .cl-cta-final {
-    padding: 48px 16px;
+    padding: 52px 16px;
   }
   .cl-cta-final-actions {
     flex-direction: column;

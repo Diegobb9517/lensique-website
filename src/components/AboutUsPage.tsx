@@ -1,5 +1,4 @@
 import React from 'react';
-import { MapPin, Clock, ShieldCheck, Eye, Sparkles, ArrowRight, Calendar, MessageCircle } from 'lucide-react';
 import './AboutUsPage.css';
 
 import clinicWideImg from '../assets/DSC00118.jpg';
@@ -85,7 +84,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
 
   return (
     <div className="about-page-wrapper">
-      {/* 1. Photo-First 50/50 Hero (ONLY Playfair Serif H1 on page) */}
+      {/* 1. Photo-First 50/50 Hero (Image | Short Text · Zero Icons) */}
       <section className="about-hero">
         <div className="about-hero-split">
           <div className="about-hero-copy">
@@ -98,7 +97,6 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                 className="about-btn-primary"
                 onClick={() => onOpenBooking('Examen de la Vista')}
               >
-                <Calendar size={16} aria-hidden="true" />
                 Agendar examen de vista
               </button>
               <button
@@ -107,7 +105,6 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                 onClick={() => onOpenCatalog('Todas')}
               >
                 Explorar armazones
-                <ArrowRight size={16} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -123,7 +120,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
         </div>
       </section>
 
-      {/* 2. Uniform 3-Column Architectural Photo Grid (All 4:3) */}
+      {/* 2. Uniform 3-Column Photo Grid (All 4:3 · Zero Boxes) */}
       <section className="about-gallery-section">
         <div className="about-section-header">
           <span className="about-section-badge">Nuestros espacios</span>
@@ -153,7 +150,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
         </div>
       </section>
 
-      {/* 3. Disciplined 3-Column Pillars */}
+      {/* 3. Simple Editorial List (Serif Titles + 1 Line · Zero Icons · Zero Boxes) */}
       <section className="about-pillars-section">
         <div className="about-pillars-container">
           <div className="about-section-header">
@@ -162,24 +159,21 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
           </div>
 
           <div className="about-pillars-grid">
-            <div className="about-pillar-card">
-              <div className="about-pillar-icon"><Eye size={20} aria-hidden="true" /></div>
+            <div className="about-pillar-item">
               <h3 className="about-pillar-title">Examen clínico preciso</h3>
               <p className="about-pillar-text">
                 Evaluación digital completa respaldada por oftalmólogo.
               </p>
             </div>
 
-            <div className="about-pillar-card">
-              <div className="about-pillar-icon"><ShieldCheck size={20} aria-hidden="true" /></div>
+            <div className="about-pillar-item">
               <h3 className="about-pillar-title">Garantía de adaptación</h3>
               <p className="about-pillar-text">
                 Ajustamos tu graduación hasta lograr total comodidad.
               </p>
             </div>
 
-            <div className="about-pillar-card">
-              <div className="about-pillar-icon"><Sparkles size={20} aria-hidden="true" /></div>
+            <div className="about-pillar-item">
               <h3 className="about-pillar-title">Asesoría de estilo</h3>
               <p className="about-pillar-text">
                 Elegimos montura y mica ideales para tu rostro y rutina.
@@ -189,7 +183,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
         </div>
       </section>
 
-      {/* 4. Location 50/50 Split */}
+      {/* 4. Location 50/50 Split (Pure Typography + Photo/Map · Zero Icons) */}
       <section className="about-location-section">
         <div className="about-location-card">
           <div className="about-location-info">
@@ -200,18 +194,12 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
 
             <div className="about-location-items">
               <div className="about-loc-item">
-                <MapPin size={18} aria-hidden="true" />
-                <div>
-                  <strong>Ubicación</strong>
-                  {contactLocation}
-                </div>
+                <strong>Ubicación</strong>
+                <span>{contactLocation}</span>
               </div>
               <div className="about-loc-item">
-                <Clock size={18} aria-hidden="true" />
-                <div>
-                  <strong>Horario de atención</strong>
-                  Lunes a viernes: 10:00 a 20:00 · Sábados: 10:00 a 18:00
-                </div>
+                <strong>Horario de atención</strong>
+                <span>Lunes a viernes: 10:00 a 20:00 · Sábados: 10:00 a 18:00</span>
               </div>
             </div>
 
@@ -221,7 +209,6 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                 className="about-btn-white"
                 onClick={() => onOpenBooking('Examen de la Vista')}
               >
-                <Calendar size={16} aria-hidden="true" />
                 Agendar cita
               </button>
               <a
@@ -230,7 +217,6 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                 rel="noopener noreferrer"
                 className="about-btn-wa"
               >
-                <MessageCircle size={16} aria-hidden="true" />
                 Escribir por WhatsApp
               </a>
               <a
@@ -239,7 +225,6 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                 rel="noopener noreferrer"
                 className="about-btn-wa"
               >
-                <MapPin size={16} aria-hidden="true" />
                 Ver en Google Maps
               </a>
             </div>

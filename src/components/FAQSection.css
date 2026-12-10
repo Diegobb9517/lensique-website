@@ -61,28 +61,22 @@
 
 .lsq-faq-pillar {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.lsq-faq-pillar-icon {
-  color: #8f7a55;
-  display: inline-flex;
-  margin-top: 2px;
-  flex-shrink: 0;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .lsq-faq-pillar-title {
-  font-size: 14px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 400;
   color: #16223f;
   margin-bottom: 2px;
 }
 
 .lsq-faq-pillar-desc {
-  font-size: 13px;
+  font-size: 13.5px;
   color: #475569;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .lsq-faq-actions {
@@ -238,13 +232,13 @@
 .lsq-faq-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
 
 .lsq-faq-item {
-  background-color: #f5f4f0;
-  border-radius: 4px;
-  padding: 0 20px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .lsq-faq-trigger {
@@ -253,7 +247,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 0;
+  padding: 10px 0;
   background: none;
   border: none;
   cursor: pointer;
@@ -262,9 +256,9 @@
 }
 
 .lsq-faq-item-q {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15.5px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: 400;
   color: #16223f;
   line-height: 1.35;
 }

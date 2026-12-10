@@ -1,0 +1,202 @@
+/* ==========================================================================
+   CotizaWhatsAppPage (/cotiza-tus-lentes)
+   Focused mobile-first Google Ads -> WhatsApp landing page (zero scroll)
+   ========================================================================== */
+
+.cotiza-wa-page {
+  min-height: 100dvh;
+  background-color: #ffffff;
+  color: #16223f;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cotiza-wa-header {
+  width: 100%;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.08);
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.cotiza-wa-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.cotiza-wa-logo {
+  height: 22px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.cotiza-wa-main {
+  flex: 1;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 28px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.cotiza-wa-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 7.5vw, 38px);
+  font-weight: 600;
+  line-height: 1.14;
+  color: #16223f;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.cotiza-wa-subtitle {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #334155;
+  margin: 0 0 24px;
+  max-width: 360px;
+}
+
+.cotiza-wa-cta {
+  width: 100%;
+  max-width: 380px;
+  min-height: 58px;
+  padding: 16px 24px;
+  background-color: #1fa855;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 22px rgba(31, 168, 85, 0.28);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.cotiza-wa-cta:hover,
+.cotiza-wa-cta:focus-visible {
+  background-color: #188f47;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(24, 143, 71, 0.34);
+  outline: none;
+}
+
+.cotiza-wa-cta:active {
+  transform: translateY(0);
+}
+
+.cotiza-wa-signals {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 22px;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+}
+
+.cotiza-wa-signals li {
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #1e293b;
+  padding-left: 20px;
+  position: relative;
+}
+
+.cotiza-wa-signals li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #16223f;
+  font-weight: 700;
+}
+
+.cotiza-wa-location {
+  width: 100%;
+  max-width: 380px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cotiza-wa-address {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #475569;
+  margin: 0;
+}
+
+.cotiza-wa-maps-link {
+  color: #16223f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cotiza-wa-maps-link:hover {
+  color: #0b3d91;
+}
+
+.cotiza-wa-hours {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #475569;
+  margin: 0;
+}
+
+@media (max-height: 680px) and (max-width: 768px) {
+  .cotiza-wa-header {
+    padding: 12px 16px;
+  }
+  .cotiza-wa-main {
+    padding: 18px 18px 20px;
+    justify-content: flex-start;
+  }
+  .cotiza-wa-title {
+    font-size: 27px;
+    margin-bottom: 8px;
+  }
+  .cotiza-wa-subtitle {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .cotiza-wa-cta {
+    min-height: 54px;
+    padding: 14px 20px;
+    font-size: 16.5px;
+  }
+  .cotiza-wa-signals {
+    margin: 18px 0 16px;
+    gap: 7px;
+  }
+  .cotiza-wa-signals li {
+    font-size: 14px;
+  }
+  .cotiza-wa-location {
+    padding-top: 14px;
+  }
+}

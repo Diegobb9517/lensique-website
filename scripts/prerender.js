@@ -922,6 +922,79 @@ if (!fs.existsSync(lentesContactoDir)) {
 fs.writeFileSync(path.join(lentesContactoDir, 'index.html'), lentesContactoHtml, 'utf8');
 console.log('✅ Pre-rendered /lentes-de-contacto/index.html');
 
+// Generate /cotiza-tus-lentes prerender (Google Ads -> WhatsApp landing page)
+const cotizaWaTitle = "Cotiza tus lentes por WhatsApp | Óptica Lensique";
+const cotizaWaDesc = "Cotiza tus lentes por WhatsApp en Óptica Lensique Zapopan. Mándanos tu receta y te decimos el precio el mismo día.";
+const cotizaWaCanonical = "https://www.lensique.com.mx/cotiza-tus-lentes";
+const cotizaWaUrl = "https://wa.me/523316929111?text=Hola%2C%20quiero%20cotizar%20mis%20lentes";
+const cotizaMapsUrl = "https://www.google.com/maps/place/%C3%93ptica+Lensique/@20.6662272,-103.4069055,981m/data=!3m1!1e3!4m6!3m5!1s0x8428af9d3c6568e9:0x7110d24fa99f3680!8m2!3d20.6662272!4d-103.4043306!16s%2Fg%2F11yg0p0y92";
+
+const cotizaWaHeadInjection = `
+    <title>${cotizaWaTitle}</title>
+    <meta name="description" content="${cotizaWaDesc}" />
+    <link rel="canonical" href="${cotizaWaCanonical}" />
+    <meta property="og:title" content="${cotizaWaTitle}" />
+    <meta property="og:description" content="${cotizaWaDesc}" />
+    <meta property="og:url" content="${cotizaWaCanonical}" />
+    <meta property="og:type" content="website" />
+    <script>if(typeof loadDeferredAnalytics==='function'){loadDeferredAnalytics();}</script>
+    <style id="cotiza-wa-critical-css">
+      .cotiza-wa-page{min-height:100dvh;background:#ffffff;color:#16223f;display:flex;flex-direction:column;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
+      .cotiza-wa-header{width:100%;padding:16px 20px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(22,34,63,0.08);background:#ffffff;box-sizing:border-box;}
+      .cotiza-wa-logo-link{display:inline-flex;align-items:center;text-decoration:none;}
+      .cotiza-wa-logo{height:22px;width:auto;display:block;object-fit:contain;}
+      .cotiza-wa-main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:28px 20px 32px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;}
+      .cotiza-wa-title{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:clamp(28px,7.5vw,38px);font-weight:600;line-height:1.14;color:#16223f;margin:0 0 12px;}
+      .cotiza-wa-subtitle{font-size:16px;line-height:1.45;color:#334155;margin:0 0 24px;max-width:360px;}
+      .cotiza-wa-cta{width:100%;max-width:380px;min-height:58px;padding:16px 24px;background:#1fa855;color:#ffffff;border-radius:8px;font-size:17px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 22px rgba(31,168,85,0.28);box-sizing:border-box;}
+      .cotiza-wa-signals{list-style:none;padding:0;margin:24px 0 22px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:9px;text-align:left;}
+      .cotiza-wa-signals li{font-size:14.5px;line-height:1.4;color:#1e293b;padding-left:20px;position:relative;}
+      .cotiza-wa-signals li::before{content:'✓';position:absolute;left:0;top:0;color:#16223f;font-weight:700;}
+      .cotiza-wa-location{width:100%;max-width:380px;padding-top:16px;border-top:1px solid #e5e7eb;display:flex;flex-direction:column;gap:6px;}
+      .cotiza-wa-address,.cotiza-wa-hours{font-size:13px;line-height:1.45;color:#475569;margin:0;}
+      .cotiza-wa-maps-link{color:#16223f;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+    </style>
+`;
+
+const cotizaWaBodyInjection = `
+  <div class="cotiza-wa-page">
+    <header class="cotiza-wa-header">
+      <a href="/" class="cotiza-wa-logo-link" aria-label="Ir al inicio - Óptica Lensique">
+        <img src="/logo.webp" alt="Óptica Lensique" class="cotiza-wa-logo" width="126" height="24" decoding="async" />
+      </a>
+    </header>
+    <main class="cotiza-wa-main">
+      <h1 class="cotiza-wa-title">Cotiza tus lentes por WhatsApp</h1>
+      <p class="cotiza-wa-subtitle">Mándanos tu receta y te decimos el precio el mismo día.</p>
+      <a href="${cotizaWaUrl}" target="_blank" rel="noopener noreferrer" class="cotiza-wa-cta" data-wa-tracked="true" data-wa-origen="landing_cotiza" onclick="if(typeof gtag==='function'){gtag('event','contacto_whatsapp',{origen:'landing_cotiza',pagina:window.location.pathname});}">
+        <svg viewBox="0 0 448 512" width="22" height="22" aria-hidden="true" style="flex-shrink:0"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.7 17.4 69.4 26.5 106.3 26.5h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.3-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.4-8.6-44.6-27.4-16.4-14.7-27.5-32.8-30.7-38.4-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.2 3.7-5.5 5.5-9.2 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.6 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+        <span>Escribir por WhatsApp</span>
+      </a>
+      <ul class="cotiza-wa-signals">
+        <li>Examen de vista sin costo al comprar tus lentes</li>
+        <li>Lo realiza un oftalmólogo certificado</li>
+        <li>Óptica en Chapalita, Zapopan — con estacionamiento</li>
+      </ul>
+      <div class="cotiza-wa-location">
+        <p class="cotiza-wa-address">¿Prefieres venir? <a href="${cotizaMapsUrl}" target="_blank" rel="noopener noreferrer" class="cotiza-wa-maps-link">Av. Guadalupe 1296, Jardines de San Ignacio</a></p>
+        <p class="cotiza-wa-hours">Lunes a viernes 10:00 a 20:00 · Sábados 10:00 a 18:00</p>
+      </div>
+    </main>
+  </div>
+`;
+
+let cotizaWaHtml = injectMetaAndContent(indexTemplate, cotizaWaHeadInjection, cotizaWaBodyInjection);
+cotizaWaHtml = cotizaWaHtml.replace(
+  /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/g,
+  '<link rel="stylesheet" crossorigin href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="$1"></noscript>'
+);
+const cotizaWaDir = path.join(distDir, 'cotiza-tus-lentes');
+if (!fs.existsSync(cotizaWaDir)) {
+  fs.mkdirSync(cotizaWaDir, { recursive: true });
+}
+fs.writeFileSync(path.join(cotizaWaDir, 'index.html'), cotizaWaHtml, 'utf8');
+console.log('✅ Pre-rendered /cotiza-tus-lentes/index.html');
+
 // Generate /nosotros prerender
 const nosotrosTitle = "Nosotros | Óptica Lensique Zapopan";
 const nosotrosDesc = "Nuestra Pasión es tu Visión. Conoce la historia de Óptica Lensique y nuestro compromiso con tu salud visual y tu estilo.";

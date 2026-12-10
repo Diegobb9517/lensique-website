@@ -29,10 +29,9 @@ export const GoogleReviewsSection: React.FC = () => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Contador dinámico al entrar en pantalla
-  const [rating, setRating] = useState('0.0');
-  const [count, setCount] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
+  // Valores reales directos (sin animación de conteo decorativa)
+  const rating = GOOGLE_REVIEWS_STATS.rating.toFixed(1);
+  const count = GOOGLE_REVIEWS_STATS.totalOpiniones;
   const sectionRef = useRef<HTMLElement>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -47,51 +46,6 @@ export const GoogleReviewsSection: React.FC = () => {
 
   const perView = isMobile ? 1 : 3;
   const totalPages = Math.ceil(GOOGLE_REVIEWS.length / perView);
-
-  // Animación de conteo con IntersectionObserver
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || hasAnimated) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            setHasAnimated(true);
-
-            const targetRating = GOOGLE_REVIEWS_STATS.rating; // 4.9
-            const targetCount = GOOGLE_REVIEWS_STATS.totalOpiniones; // 63
-            const duration = 1300;
-            const start = performance.now();
-
-            const animate = (now: number) => {
-              const p = Math.min((now - start) / duration, 1);
-              const ease = 1 - Math.pow(1 - p, 3); // Ease-out cubic
-
-              const currentR = targetRating * ease;
-              const currentC = Math.round(targetCount * ease);
-
-              setRating(currentR.toFixed(1));
-              setCount(currentC);
-
-              if (p < 1) {
-                requestAnimationFrame(animate);
-              } else {
-                setRating(targetRating.toFixed(1));
-                setCount(targetCount);
-              }
-            };
-
-            requestAnimationFrame(animate);
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasAnimated]);
 
   // Transición suave entre páginas
   const changePage = useCallback((newPageGetter: (prev: number) => number) => {

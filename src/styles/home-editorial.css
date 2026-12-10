@@ -1,0 +1,1019 @@
+/* ==========================================================================
+   Lensique Home — Editorial Pilot Redesign (preview/rediseno)
+   Palette: Navy #16223f · Cream #f7f3ec · Gold Accent #9a7b3e (Zero Gradients)
+   ========================================================================== */
+
+.home-ed-wrapper {
+  --ed-navy: #16223f;
+  --ed-navy-hover: #0e172c;
+  --ed-cream: #f7f3ec;
+  --ed-white: #ffffff;
+  --ed-gold: #9a7b3e;
+  --ed-gold-text: #7b602d; /* WCAG AA >= 5.5:1 on light cream/white */
+  --ed-gold-on-dark: #d2b476; /* WCAG AA >= 7:1 on #16223f */
+  --ed-muted: #475569;
+  --ed-body: #2c374b;
+  --ed-rule: rgba(22, 34, 63, 0.14);
+  --ed-rule-dark: rgba(247, 243, 236, 0.18);
+  background-color: var(--ed-white);
+  color: var(--ed-navy);
+}
+
+/* Refine announcement bar & navbar strictly on Home when editorial pilot is active */
+.app-container.is-home-editorial .announcement-bar {
+  background: #16223f !important;
+  color: #f7f3ec !important;
+  font-size: 13px !important;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid rgba(154, 123, 62, 0.35);
+}
+
+.app-container.is-home-editorial .navbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.1) !important;
+  box-shadow: none !important;
+}
+
+.app-container.is-home-editorial .nav-link {
+  color: #16223f !important;
+  font-weight: 500;
+  opacity: 0.85;
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.app-container.is-home-editorial .nav-link:hover {
+  opacity: 1;
+  color: #7b602d !important;
+}
+
+/* Shared Editorial Typography Helpers */
+.home-ed-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ed-gold-text);
+  margin-bottom: 14px;
+}
+
+.home-ed-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background-color: var(--ed-gold);
+  flex-shrink: 0;
+}
+
+.home-ed-eyebrow--dark {
+  color: var(--ed-gold-on-dark);
+}
+
+.home-ed-eyebrow--dark::before {
+  background-color: var(--ed-gold);
+}
+
+.home-ed-serif-h2 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ed-navy);
+  margin: 0;
+}
+
+.home-ed-serif-h2--dark {
+  color: var(--ed-cream);
+}
+
+/* Editorial Primary CTA & Fine Secondary Link */
+.home-ed-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  background-color: var(--ed-navy);
+  color: var(--ed-cream);
+  border: 1px solid var(--ed-navy);
+  border-radius: 3px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+.home-ed-btn-primary:hover {
+  background-color: var(--ed-navy-hover);
+  border-color: var(--ed-navy-hover);
+  color: var(--ed-cream);
+}
+
+.home-ed-btn-primary--light {
+  background-color: var(--ed-cream);
+  color: var(--ed-navy);
+  border: 1px solid var(--ed-cream);
+}
+
+.home-ed-btn-primary--light:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--ed-navy);
+}
+
+.home-ed-link-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.38);
+  color: var(--ed-navy);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.home-ed-link-secondary:hover {
+  border-bottom-color: var(--ed-gold);
+  color: var(--ed-gold-text);
+}
+
+/* ==========================================================================
+   1. Editorial Split Hero (Asymmetric · Full-Bleed Photography · Zero Gradient)
+   ========================================================================== */
+.home-ed-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
+  min-height: min(calc(100vh - 98px), 780px);
+  margin-top: 98px;
+  background-color: var(--ed-cream);
+  border-bottom: 1px solid var(--ed-rule);
+  width: 100%;
+  overflow: hidden;
+}
+
+.home-ed-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px clamp(32px, 5vw, 84px) 64px clamp(32px, 6vw, 96px);
+  background-color: var(--ed-cream);
+}
+
+.home-ed-hero-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(40px, 4.4vw, 64px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ed-navy);
+  margin: 0 0 22px;
+  text-shadow: none;
+}
+
+.home-ed-hero-subtitle {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ed-body);
+  max-width: 440px;
+  margin: 0 0 34px;
+}
+
+.home-ed-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.home-ed-hero-scroll-link {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ed-rule);
+  max-width: 400px;
+}
+
+.home-ed-hero-scroll-link a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ed-muted);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color 160ms ease;
+}
+
+.home-ed-hero-scroll-link a:hover {
+  color: var(--ed-navy);
+}
+
+.home-ed-hero-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  background-color: #ebe4d8;
+  overflow: hidden;
+}
+
+.home-ed-hero-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.home-ed-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ==========================================================================
+   2. Clinical Specification Strip (Replaces Mint Perks Bar)
+   ========================================================================== */
+.home-ed-specs-bar {
+  background-color: var(--ed-white);
+  border-bottom: 1px solid var(--ed-rule);
+  padding: 18px 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.home-ed-specs-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-ed-spec-item {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ed-navy);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.home-ed-spec-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--ed-gold);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. Featured Collections & Contact Lens Editorial Framing
+   ========================================================================== */
+.home-ed-wrapper .wp-carousel-section {
+  padding: 88px 0 80px;
+  background-color: var(--ed-white);
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.home-ed-wrapper #lentes-contacto.wp-carousel-section {
+  background-color: var(--ed-cream);
+}
+
+.home-ed-wrapper .wp-section-header {
+  max-width: 1240px;
+  margin: 0 auto 38px;
+  padding: 0 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.home-ed-wrapper .wp-section-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(30px, 3.2vw, 42px) !important;
+  font-weight: 400 !important;
+  color: var(--ed-navy) !important;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.home-ed-wrapper .slider-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 3px !important;
+  border: 1px solid var(--ed-rule) !important;
+  background: transparent !important;
+  color: var(--ed-navy) !important;
+  box-shadow: none !important;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease !important;
+}
+
+.home-ed-wrapper .slider-arrow-btn:hover {
+  border-color: var(--ed-navy) !important;
+  background-color: var(--ed-navy) !important;
+  color: var(--ed-cream) !important;
+  transform: none !important;
+}
+
+.home-ed-wrapper .wp-slider {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px 12px;
+  gap: 24px;
+}
+
+.home-ed-wrapper .wp-product-card {
+  border-radius: 3px !important;
+  border: 1px solid rgba(22, 34, 63, 0.08) !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  padding: 18px !important;
+  transition: border-color 180ms ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-ed-wrapper .wp-product-card:hover {
+    box-shadow: none !important;
+    transform: none !important;
+    border-color: rgba(22, 34, 63, 0.28) !important;
+  }
+  .home-ed-wrapper .wp-product-card:hover .wp-card-img {
+    transform: none !important;
+  }
+}
+
+.home-ed-wrapper .wp-card-img-area {
+  border-radius: 2px !important;
+  background: #ffffff !important;
+}
+
+/* Mobile 2-row collection editorial polish */
+.home-ed-wrapper .home-collections-section {
+  background-color: var(--ed-white);
+  padding: 48px 0 24px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.home-ed-wrapper .home-collection-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-weight: 400 !important;
+  color: var(--ed-navy) !important;
+  font-size: 26px !important;
+}
+
+.home-ed-wrapper .home-collection-see-all {
+  color: var(--ed-navy) !important;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.35);
+  padding-bottom: 2px;
+}
+
+.home-ed-wrapper .home-collection-nav-btn {
+  border-radius: 3px !important;
+  border: 1px solid var(--ed-rule) !important;
+  background: transparent !important;
+}
+
+.home-ed-wrapper .home-collection-card-item .wp-product-card {
+  border-radius: 3px !important;
+  border: 1px solid rgba(22, 34, 63, 0.09) !important;
+  box-shadow: none !important;
+}
+
+.home-ed-wrapper .home-collection-card-item .wp-product-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Contact Lens Interactive Guide — Editorial Asymmetric Split (NO gradient card) */
+.home-ed-quiz-split {
+  max-width: 1160px;
+  margin: 64px auto 0;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.home-ed-quiz-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+  background-color: var(--ed-white);
+  border: 1px solid var(--ed-rule);
+  overflow: hidden;
+}
+
+.home-ed-quiz-media {
+  position: relative;
+  background-color: #eae4d9;
+  min-height: 280px;
+}
+
+.home-ed-quiz-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-ed-quiz-body {
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.home-ed-quiz-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ed-navy);
+  margin: 0 0 14px;
+}
+
+.home-ed-quiz-desc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ed-muted);
+  margin: 0 0 28px;
+  max-width: 480px;
+}
+
+/* ==========================================================================
+   4. Editorial Asymmetric Services Gallery ("Lo que encuentras en Lensique")
+   ========================================================================== */
+.home-ed-services {
+  padding: 104px 40px;
+  background-color: var(--ed-white);
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.home-ed-services-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.home-ed-services-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 40px;
+  margin-bottom: 52px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.home-ed-services-lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ed-muted);
+  margin: 0;
+  max-width: 440px;
+  justify-self: end;
+}
+
+.home-ed-gallery-row {
+  display: grid;
+  gap: 44px;
+  align-items: start;
+}
+
+.home-ed-gallery-row--wide-left {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  margin-bottom: 64px;
+}
+
+.home-ed-gallery-row--wide-right {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.home-ed-service-feature {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+}
+
+.home-ed-service-photo {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--ed-cream);
+  margin-bottom: 18px;
+}
+
+.home-ed-service-photo--landscape {
+  aspect-ratio: 16 / 10;
+}
+
+.home-ed-service-photo--portrait {
+  aspect-ratio: 5 / 6;
+}
+
+.home-ed-service-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 200ms ease;
+}
+
+.home-ed-service-feature:hover .home-ed-service-photo img {
+  opacity: 0.92;
+}
+
+.home-ed-service-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.home-ed-service-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.home-ed-service-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ed-gold-text);
+  letter-spacing: 0.06em;
+}
+
+.home-ed-service-name {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(22px, 2vw, 27px);
+  font-weight: 400;
+  color: var(--ed-navy);
+  line-height: 1.2;
+}
+
+.home-ed-service-caption {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ed-muted);
+  margin: 8px 0 0 30px;
+  max-width: 440px;
+}
+
+.home-ed-service-arrow {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ed-navy);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  white-space: nowrap;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.home-ed-service-feature:hover .home-ed-service-arrow {
+  border-bottom-color: var(--ed-gold);
+  color: var(--ed-gold-text);
+}
+
+/* ==========================================================================
+   5. ZEISS Editorial Chapter (Deep Solid Navy #16223f · Zero Gradients)
+   ========================================================================== */
+.home-ed-zeiss {
+  background-color: var(--ed-navy);
+  color: var(--ed-cream);
+  padding: 108px 40px;
+}
+
+.home-ed-zeiss-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.home-ed-zeiss-sticky {
+  position: sticky;
+  top: 120px;
+}
+
+.home-ed-zeiss-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #e6e0d5;
+  margin: 22px 0 16px;
+}
+
+.home-ed-zeiss-backing {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #cdc5b8;
+  margin: 0 0 34px;
+}
+
+.home-ed-zeiss-backing strong {
+  color: var(--ed-cream);
+  font-weight: 600;
+}
+
+.home-ed-zeiss-credit {
+  font-size: 12px;
+  color: #b4ab9c;
+  margin: 24px 0 0;
+  line-height: 1.5;
+}
+
+.home-ed-zeiss-index {
+  border-top: 1px solid var(--ed-rule-dark);
+}
+
+.home-ed-zeiss-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 132px;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--ed-rule-dark);
+}
+
+.home-ed-zeiss-num {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ed-gold-on-dark);
+  letter-spacing: 0.06em;
+}
+
+.home-ed-zeiss-row-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--ed-cream);
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.home-ed-zeiss-row-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #d6cfc3;
+  margin: 0;
+}
+
+.home-ed-zeiss-thumb {
+  width: 132px;
+  height: 86px;
+  overflow: hidden;
+  background-color: #1f2e52;
+  border: 1px solid rgba(247, 243, 236, 0.12);
+}
+
+.home-ed-zeiss-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   6. Editorial Reviews Override (Flat, Warm Cream #f7f3ec, Hairlines)
+   ========================================================================== */
+.home-ed-wrapper .reviews-section {
+  background-color: var(--ed-cream) !important;
+  padding: 96px 24px !important;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.home-ed-wrapper .reviews-eyebrow {
+  color: var(--ed-gold-text) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: none !important;
+  font-size: 12.5px !important;
+}
+
+.home-ed-wrapper .reviews-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(30px, 3.4vw, 44px) !important;
+  font-weight: 400 !important;
+  color: var(--ed-navy) !important;
+}
+
+.home-ed-wrapper .reviews-stat-bar {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--ed-rule) !important;
+  border-bottom: 1px solid var(--ed-rule) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 24px !important;
+}
+
+.home-ed-wrapper .reviews-rating-num,
+.home-ed-wrapper .reviews-count-text {
+  color: var(--ed-navy) !important;
+}
+
+.home-ed-wrapper .reviews-stars,
+.home-ed-wrapper .review-stars {
+  color: var(--ed-gold) !important;
+}
+
+.home-ed-wrapper .review-card {
+  background: var(--ed-white) !important;
+  border: 1px solid var(--ed-rule) !important;
+  border-top: 2px solid var(--ed-navy) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  padding: 28px 26px !important;
+}
+
+.home-ed-wrapper .review-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-top-color: var(--ed-gold) !important;
+}
+
+.home-ed-wrapper .review-avatar {
+  background: var(--ed-cream) !important;
+  color: var(--ed-navy) !important;
+  border: 1px solid var(--ed-rule) !important;
+  border-radius: 2px !important;
+}
+
+.home-ed-wrapper .reviews-nav-btn {
+  border-radius: 3px !important;
+  border: 1px solid var(--ed-rule) !important;
+  background: var(--ed-white) !important;
+  color: var(--ed-navy) !important;
+  box-shadow: none !important;
+}
+
+.home-ed-wrapper .reviews-nav-btn:hover {
+  background: var(--ed-navy) !important;
+  color: var(--ed-cream) !important;
+  border-color: var(--ed-navy) !important;
+}
+
+/* ==========================================================================
+   7. Editorial Location & Real Clinic Showcase ("Visítanos hoy mismo")
+   ========================================================================== */
+.home-ed-location {
+  background-color: var(--ed-cream);
+  padding: 104px 40px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.home-ed-location-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.home-ed-location-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-ed-location-list {
+  margin: 32px 0 36px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.home-ed-location-row {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.home-ed-location-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ed-gold-text);
+  margin-bottom: 6px;
+}
+
+.home-ed-location-value {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ed-navy);
+  margin: 0;
+}
+
+.home-ed-location-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.home-ed-location-visuals {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-ed-showroom-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #e6dfd2;
+}
+
+.home-ed-showroom-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-ed-map-frame-wrap {
+  width: 100%;
+  height: 290px;
+  border: 1px solid var(--ed-rule);
+  background-color: #e8e3d9;
+  overflow: hidden;
+}
+
+.home-ed-map-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================================
+   Responsive (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .home-ed-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .home-ed-hero-media {
+    order: -1;
+    min-height: 360px;
+    aspect-ratio: 16 / 10;
+  }
+  .home-ed-hero-copy {
+    padding: 44px 28px 48px;
+  }
+  .home-ed-services-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .home-ed-services-lead {
+    justify-self: start;
+  }
+  .home-ed-zeiss-container {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .home-ed-zeiss-sticky {
+    position: static;
+  }
+  .home-ed-location-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-ed-hero {
+    margin-top: 90px;
+  }
+  .home-ed-hero-media {
+    min-height: 290px;
+    aspect-ratio: 4 / 3;
+  }
+  .home-ed-hero-copy {
+    padding: 32px 20px 36px;
+  }
+  .home-ed-hero-title {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+  .home-ed-hero-subtitle {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+  .home-ed-hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+  }
+  .home-ed-hero-actions .home-ed-btn-primary {
+    width: 100%;
+  }
+  .home-ed-hero-scroll-link {
+    margin-top: 26px;
+    padding-top: 16px;
+  }
+
+  .home-ed-specs-bar {
+    padding: 12px 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .home-ed-specs-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .home-ed-specs-inner {
+    width: max-content;
+    gap: 14px;
+  }
+
+  .home-ed-quiz-split {
+    padding: 0 20px;
+    margin-top: 36px;
+  }
+  .home-ed-quiz-inner {
+    grid-template-columns: 1fr;
+  }
+  .home-ed-quiz-media {
+    min-height: 200px;
+    aspect-ratio: 16 / 10;
+  }
+  .home-ed-quiz-body {
+    padding: 28px 22px;
+  }
+  .home-ed-quiz-body .home-ed-btn-primary {
+    width: 100%;
+  }
+
+  .home-ed-services {
+    padding: 64px 20px;
+  }
+  .home-ed-services-head {
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  .home-ed-gallery-row--wide-left,
+  .home-ed-gallery-row--wide-right {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-bottom: 36px;
+  }
+  .home-ed-service-photo--portrait {
+    aspect-ratio: 4 / 3;
+  }
+  .home-ed-service-caption {
+    margin-left: 0;
+  }
+
+  .home-ed-zeiss {
+    padding: 68px 20px;
+  }
+  .home-ed-zeiss-row {
+    grid-template-columns: 28px minmax(0, 1fr) 92px;
+    gap: 14px;
+    padding: 18px 0;
+  }
+  .home-ed-zeiss-row-title {
+    font-size: 18px;
+  }
+  .home-ed-zeiss-thumb {
+    width: 92px;
+    height: 64px;
+  }
+
+  .home-ed-location {
+    padding: 68px 20px;
+  }
+  .home-ed-location-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .home-ed-location-actions .home-ed-btn-primary {
+    width: 100%;
+  }
+  .home-ed-map-frame-wrap {
+    height: 250px;
+  }
+}

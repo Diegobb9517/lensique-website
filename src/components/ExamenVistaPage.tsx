@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import './ExamenVistaPage.css';
-import { 
-  Calendar, ShieldCheck, Eye, Clock, MapPin, 
-  MessageCircle, CheckCircle2, Award, Stethoscope, 
-  Layers, ArrowRight, Glasses, Sparkles 
+import {
+  Calendar, ShieldCheck, Eye, Clock, MapPin,
+  MessageCircle, Award, Stethoscope,
+  Layers, ArrowRight, Glasses, Sparkles
 } from 'lucide-react';
 
 import cv7600Img from '../assets/cv-7600.jpg';
@@ -21,7 +21,6 @@ interface ExamenVistaPageProps {
 export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
   onOpenBooking,
   onOpenCatalog,
-  onOpenCotizador,
   contactWhatsapp = '+52 33 1692 9111',
   contactLocation = 'Av. Guadalupe 1296, Jardines de San Ignacio, 45040 Zapopan, Jal.'
 }) => {
@@ -34,364 +33,363 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
 
   return (
     <div className="examen-page-wrapper">
-      {/* 1. Hero Editorial */}
+      {/* 1. Photo-First 50/50 Hero (ONLY Playfair Serif H1 on page) */}
       <section className="examen-hero">
-        <div className="examen-hero-container">
-          <div className="examen-hero-badge">
-            <Stethoscope size={16} />
-            <span>Salud Visual · Zapopan y Guadalajara</span>
+        <div className="examen-hero-split">
+          <div className="examen-hero-copy">
+            <div className="examen-hero-badge">
+              <Stethoscope size={15} aria-hidden="true" />
+              <span>Salud visual · Zapopan y Guadalajara</span>
+            </div>
+            <h1 className="examen-hero-title">Examen de la vista en Zapopan</h1>
+            <p className="examen-hero-text">
+              Evaluación clínica con tecnología digital y respaldo de oftalmólogo en Chapalita.
+            </p>
+            <div className="examen-hero-actions">
+              <button
+                className="examen-btn-primary"
+                onClick={() => onOpenBooking('Examen de la Vista')}
+              >
+                <Calendar size={17} aria-hidden="true" />
+                <span>Agendar mi examen</span>
+              </button>
+              <a
+                href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent('Hola, me gustaría agendar un examen de la vista en Óptica Lensique')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="examen-btn-secondary"
+              >
+                <MessageCircle size={17} aria-hidden="true" />
+                <span>Consultar por WhatsApp</span>
+              </a>
+            </div>
           </div>
-          <h1 className="examen-hero-title">Examen de la vista en Zapopan</h1>
-          <p className="examen-hero-text">
-            Evaluación clínica integral realizada por especialista y con respaldo de oftalmólogo en Chapalita. 
-            Tecnología diagnóstica digital para determinar tu graduación exacta con absoluta precisión y comodidad.
-          </p>
-          <div className="examen-hero-actions">
-            <button 
-              className="examen-btn-primary"
-              onClick={() => onOpenBooking('Examen de la Vista')}
-            >
-              <Calendar size={18} />
-              <span>Agendar mi examen</span>
-            </button>
-            <a 
-              href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent('Hola, me gustaría agendar un examen de la vista en Óptica Lensique')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="examen-btn-secondary"
-            >
-              <MessageCircle size={18} />
-              <span>Consultar por WhatsApp</span>
-            </a>
+
+          <div className="examen-hero-media" data-photo-slot="examen-hero">
+            <img
+              src={clinicRoomImg}
+              alt="Consultorio clínico de examen de la vista en Óptica Lensique Zapopan"
+              width="960"
+              height="720"
+              loading="eager"
+              decoding="async"
+            />
           </div>
         </div>
       </section>
 
-      {/* 2. Key Pillars Bar */}
+      {/* 2. Disciplined 4-Column Pillars Bar */}
       <div className="examen-pillars-bar">
         <div className="examen-pillars-grid">
           <div className="examen-pillar-item">
-            <div className="examen-pillar-icon"><Award size={22} /></div>
-            <div>
-              <div className="examen-pillar-title">Atención por especialista</div>
-              <div className="examen-pillar-desc">Consulta personalizada respaldada por oftalmólogo.</div>
-            </div>
+            <div className="examen-pillar-icon"><Award size={20} aria-hidden="true" /></div>
+            <div className="examen-pillar-title">Respaldo oftalmológico</div>
+            <div className="examen-pillar-desc">Valoración personalizada por especialista.</div>
           </div>
           <div className="examen-pillar-item">
-            <div className="examen-pillar-icon"><Sparkles size={22} /></div>
-            <div>
-              <div className="examen-pillar-title">Tecnología CV-7600</div>
-              <div className="examen-pillar-desc">Foróptero digital para graduaciones exactas sin fatiga.</div>
-            </div>
+            <div className="examen-pillar-icon"><Sparkles size={20} aria-hidden="true" /></div>
+            <div className="examen-pillar-title">Tecnología CV-7600</div>
+            <div className="examen-pillar-desc">Graduación digital exacta sin fatiga visual.</div>
           </div>
           <div className="examen-pillar-item">
-            <div className="examen-pillar-icon"><ShieldCheck size={22} /></div>
-            <div>
-              <div className="examen-pillar-title">Garantía de adaptación</div>
-              <div className="examen-pillar-desc">Ajuste fino garantizado para tus nuevas micas o pupilentes.</div>
-            </div>
+            <div className="examen-pillar-icon"><ShieldCheck size={20} aria-hidden="true" /></div>
+            <div className="examen-pillar-title">Garantía de adaptación</div>
+            <div className="examen-pillar-desc">Ajuste preciso en micas y lentes de contacto.</div>
           </div>
           <div className="examen-pillar-item">
-            <div className="examen-pillar-icon"><Clock size={22} /></div>
-            <div>
-              <div className="examen-pillar-title">Rápido y preciso (10-15 min)</div>
-              <div className="examen-pillar-desc">Evaluación ágil y exacta con tecnología digital, sin esperas.</div>
-            </div>
+            <div className="examen-pillar-icon"><Clock size={20} aria-hidden="true" /></div>
+            <div className="examen-pillar-title">En 10 a 15 minutos</div>
+            <div className="examen-pillar-desc">Evaluación ágil y puntual, sin esperas.</div>
           </div>
         </div>
       </div>
 
-      {/* 3. What includes */}
+      {/* 3. Disciplined 4-Column Process Grid */}
       <section className="examen-section">
         <div className="examen-section-header">
           <span className="examen-section-eyebrow">Diagnóstico integral</span>
-          <h2 className="examen-section-title">¿Qué incluye tu examen de la vista en Lensique?</h2>
+          <h2 className="examen-section-title">¿Qué incluye tu examen en Lensique?</h2>
           <p className="examen-section-subtitle">
-            Un examen visual profesional va mucho más allá de leer letras en una cartilla. 
-            Realizamos una valoración clínica completa para cuidar tu salud visual y tu rendimiento diario.
+            Cuatro etapas clínicas precisas en 10 a 15 minutos.
           </p>
         </div>
 
         <div className="examen-steps-grid">
           <div className="examen-step-card">
             <span className="examen-step-number">01</span>
-            <h3 className="examen-step-title">Refracción digital computarizada</h3>
+            <h3 className="examen-step-title">Refracción computarizada</h3>
             <p className="examen-step-desc">
-              Medición automatizada de tu sistema óptico para detectar con precisión milimétrica miopía, astigmatismo, hipermetropía o presbicia.
+              Medición digital de miopía, astigmatismo, hipermetropía y presbicia.
             </p>
           </div>
 
           <div className="examen-step-card">
             <span className="examen-step-number">02</span>
-            <h3 className="examen-step-title">Graduación con foróptero digital</h3>
+            <h3 className="examen-step-title">Foróptero digital CV-7600</h3>
             <p className="examen-step-desc">
-              Utilizamos el foróptero computarizado CV-7600 para alternar lentes al instante, evitando el cansancio visual y logrando la graduación más nítida.
+              Cambio instantáneo de graduaciones para máxima nitidez sin cansancio.
             </p>
           </div>
 
           <div className="examen-step-card">
             <span className="examen-step-number">03</span>
-            <h3 className="examen-step-title">Agudeza y balance binocular</h3>
+            <h3 className="examen-step-title">Balance binocular</h3>
             <p className="examen-step-desc">
-              Evaluación de visión lejana, intermedia (computadora) y cercana (lectura/celular), asegurando que ambos ojos trabajen en perfecta armonía.
+              Ajuste de visión lejana, intermedia y lectura en perfecta armonía.
             </p>
           </div>
 
           <div className="examen-step-card">
             <span className="examen-step-number">04</span>
-            <h3 className="examen-step-title">Asesoría óptica personalizada</h3>
+            <h3 className="examen-step-title">Asesoría óptica</h3>
             <p className="examen-step-desc">
-              Te explicamos con honestidad qué tipo de micas (monofocales, progresivos, filtro azul ZEISS BlueGuard o fotocromáticos) se adaptan mejor a tu estilo de vida.
+              Recomendación clara de micas ZEISS o lentes de contacto para tu rutina.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 4. Frequency by Age */}
+      {/* 4. Equipment & Clinic Uniform 3-Column Photo Grid */}
       <section className="examen-freq-bg">
         <div className="examen-section">
           <div className="examen-section-header">
-            <span className="examen-section-eyebrow">Prevención y cuidado</span>
-            <h2 className="examen-section-title">¿Cada cuánto debes realizarte un examen de la vista?</h2>
+            <span className="examen-section-eyebrow">Consultorio y tecnología</span>
+            <h2 className="examen-section-title">Equipo de alta precisión</h2>
             <p className="examen-section-subtitle">
-              La visión cambia de manera gradual. Un chequeo oportuno previene dolores de cabeza, fatiga visual y deterioro no detectado.
+              Tecnología diagnóstica moderna en un espacio privado en Chapalita.
             </p>
           </div>
 
-          <div className="examen-freq-grid">
-            <div className="examen-freq-card">
-              <span className="examen-freq-tag">Niños y Jóvenes (hasta 17 años)</span>
-              <h3 className="examen-freq-title">Desarrollo visual y aprendizaje</h3>
-              <div className="examen-freq-cadence">Revisión recomendada: Cada año</div>
-              <p className="examen-freq-text">
-                El 80% de lo que aprende un niño entra por la vista. Un examen anual descarta miopía progresiva, astigmatismo y problemas de enfoque escolar.
-              </p>
+          <div className="examen-tech-grid">
+            <div className="examen-tech-card" data-photo-slot="examen-equipo-01">
+              <div className="examen-tech-imgwrap">
+                <img src={cv7600Img} alt="Foróptero digital CV-7600 en Óptica Lensique" loading="lazy" decoding="async" width="480" height="360" />
+              </div>
+              <div className="examen-tech-body">
+                <h3 className="examen-tech-name">Foróptero digital CV-7600</h3>
+                <p className="examen-tech-desc">
+                  Comparación digital milimétrica para definir tu graduación exacta.
+                </p>
+              </div>
             </div>
 
-            <div className="examen-freq-card">
-              <span className="examen-freq-tag">Adultos (18 a 39 años)</span>
-              <h3 className="examen-freq-title">Trabajo digital y pantallas</h3>
-              <div className="examen-freq-cadence">Revisión recomendada: Cada 1 a 2 años</div>
-              <p className="examen-freq-text">
-                Indispensable si trabajas más de 6 horas diarias frente a computadora o celular. Monitoreamos fatiga visual, resequedad y ligeros cambios de graduación.
-              </p>
+            <div className="examen-tech-card" data-photo-slot="examen-equipo-02">
+              <div className="examen-tech-imgwrap">
+                <img src={clinicRoomImg} alt="Consultorio optométrico en Zapopan Lensique" loading="lazy" decoding="async" width="480" height="360" />
+              </div>
+              <div className="examen-tech-body">
+                <h3 className="examen-tech-name">Consultorio clínico privado</h3>
+                <p className="examen-tech-desc">
+                  Espacio tranquilo en Zapopan para revisarte sin prisas.
+                </p>
+              </div>
             </div>
 
-            <div className="examen-freq-card">
-              <span className="examen-freq-tag">A partir de los 40 años</span>
-              <h3 className="examen-freq-title">Presbicia y salud preventiva</h3>
-              <div className="examen-freq-cadence">Revisión recomendada: Cada año</div>
-              <p className="examen-freq-text">
-                A partir de los 40 años disminuye la elasticidad natural del cristalino (dificultad para leer de cerca). Valoramos soluciones progresivas personalizadas.
-              </p>
+            <div className="examen-tech-card" data-photo-slot="examen-equipo-03">
+              <div className="examen-tech-imgwrap">
+                <img src={slitLampImg} alt="Examen con lámpara de hendidura en Lensique" loading="lazy" decoding="async" width="480" height="360" />
+              </div>
+              <div className="examen-tech-body">
+                <h3 className="examen-tech-name">Biomicroscopía ocular</h3>
+                <p className="examen-tech-desc">
+                  Lámpara de hendidura para evaluar salud corneal y lágrima.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Technology & Clinic */}
+      {/* 5. Frequency by Age — Disciplined 3-Column Grid */}
       <section className="examen-section">
         <div className="examen-section-header">
-          <span className="examen-section-eyebrow">Precisión e Innovación</span>
-          <h2 className="examen-section-title">Equipo de alta precisión en nuestro consultorio</h2>
+          <span className="examen-section-eyebrow">Prevención visual</span>
+          <h2 className="examen-section-title">¿Cada cuánto revisar tu vista?</h2>
           <p className="examen-section-subtitle">
-            Combinamos tecnología óptica avanzada con un trato cercano y profesional para garantizar que tu graduación sea exacta desde el primer día.
+            Una revisión periódica previene fatiga visual y cambios no detectados.
           </p>
         </div>
 
-        <div className="examen-tech-grid">
-          <div className="examen-tech-card">
-            <div className="examen-tech-imgwrap">
-              <img src={cv7600Img} alt="Foróptero digital CV-7600 en Óptica Lensique" loading="lazy" decoding="async" width="400" height="220" />
-            </div>
-            <div className="examen-tech-body">
-              <h3 className="examen-tech-name">Foróptero digital CV-7600</h3>
-              <p className="examen-tech-desc">
-                Sistema computarizado de cambio de lentes que permite comparar opciones de graduación en milisegundos, eliminando dudas y fatiga.
-              </p>
-            </div>
+        <div className="examen-freq-grid">
+          <div className="examen-freq-card">
+            <span className="examen-freq-tag">Hasta 17 años</span>
+            <h3 className="examen-freq-title">Cada año</h3>
+            <p className="examen-freq-text">
+              Monitoreo de desarrollo visual, miopía y enfoque escolar.
+            </p>
           </div>
 
-          <div className="examen-tech-card">
-            <div className="examen-tech-imgwrap">
-              <img src={clinicRoomImg} alt="Consultorio optométrico en Zapopan Lensique" loading="lazy" decoding="async" width="400" height="220" />
-            </div>
-            <div className="examen-tech-body">
-              <h3 className="examen-tech-name">Consultorio clínico privado</h3>
-              <p className="examen-tech-desc">
-                Espacio acogedor y tranquilo en Zapopan, diseñado para que tu consulta sea relajada, sin prisas ni interrupciones.
-              </p>
-            </div>
+          <div className="examen-freq-card">
+            <span className="examen-freq-tag">18 a 39 años</span>
+            <h3 className="examen-freq-title">Cada 1 a 2 años</h3>
+            <p className="examen-freq-text">
+              Control de fatiga digital, resequedad y ajustes de graduación.
+            </p>
           </div>
 
-          <div className="examen-tech-card">
-            <div className="examen-tech-imgwrap">
-              <img src={slitLampImg} alt="Examen con lámpara de hendidura en Lensique" loading="lazy" decoding="async" width="400" height="220" />
-            </div>
-            <div className="examen-tech-body">
-              <h3 className="examen-tech-name">Biomicroscopía ocular</h3>
-              <p className="examen-tech-desc">
-                Lámpara de hendidura para inspeccionar con detalle la salud de la córnea, la superficie ocular y la adaptación para lentes de contacto.
-              </p>
-            </div>
+          <div className="examen-freq-card">
+            <span className="examen-freq-tag">40 años en adelante</span>
+            <h3 className="examen-freq-title">Cada año</h3>
+            <p className="examen-freq-text">
+              Detección oportuna de presbicia y salud ocular preventiva.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* 6. Location & Map */}
-      <section className="examen-section" style={{ paddingTop: 0 }}>
-        <div className="examen-location-card">
-          <div className="examen-location-info">
-            <span className="examen-section-eyebrow">Ubicación</span>
-            <h2 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '30px', color: '#15223e', margin: '0 0 16px' }}>
-              Visítanos en Chapalita, Zapopan
-            </h2>
-            <p style={{ color: '#64748b', fontSize: '15px', lineHeight: 1.6, marginBottom: '24px' }}>
-              Nuestro consultorio está ubicado en una zona céntrica y accesible de Zapopan, con estacionamiento cercano y fácil acceso.
-            </p>
+      {/* 6. Location & Map 50/50 Split */}
+      <section className="examen-freq-bg">
+        <div className="examen-section">
+          <div className="examen-location-card">
+            <div className="examen-location-info">
+              <span className="examen-section-eyebrow">Ubicación</span>
+              <h2 className="examen-section-title" style={{ textAlign: 'left', marginBottom: '12px' }}>
+                Visítanos en Chapalita, Zapopan
+              </h2>
+              <p className="examen-section-subtitle" style={{ textAlign: 'left', marginBottom: '28px' }}>
+                Fácil acceso y estacionamiento cercano en Jardines de San Ignacio.
+              </p>
 
-            <div className="examen-loc-item">
-              <div className="examen-loc-icon"><MapPin size={20} /></div>
-              <div>
-                <div className="examen-loc-title">Dirección</div>
-                <div className="examen-loc-desc">{contactLocation}</div>
-              </div>
-            </div>
-
-            <div className="examen-loc-item">
-              <div className="examen-loc-icon"><Clock size={20} /></div>
-              <div>
-                <div className="examen-loc-title">Horarios de atención</div>
-                <div className="examen-loc-desc">
-                  Lunes a Viernes: 10:00 AM – 8:00 PM<br />
-                  Sábados: 10:00 AM – 5:00 PM
+              <div className="examen-loc-item">
+                <div className="examen-loc-icon"><MapPin size={18} aria-hidden="true" /></div>
+                <div>
+                  <div className="examen-loc-title">Dirección</div>
+                  <div className="examen-loc-desc">{contactLocation}</div>
                 </div>
               </div>
-            </div>
 
-            <div className="examen-loc-item">
-              <div className="examen-loc-icon"><MessageCircle size={20} /></div>
-              <div>
-                <div className="examen-loc-title">WhatsApp y Citas</div>
-                <div className="examen-loc-desc">{contactWhatsapp}</div>
+              <div className="examen-loc-item">
+                <div className="examen-loc-icon"><Clock size={18} aria-hidden="true" /></div>
+                <div>
+                  <div className="examen-loc-title">Horarios</div>
+                  <div className="examen-loc-desc">
+                    Lunes a viernes: 10:00 AM – 8:00 PM · Sábados: 10:00 AM – 5:00 PM
+                  </div>
+                </div>
               </div>
+
+              <div className="examen-loc-item">
+                <div className="examen-loc-icon"><MessageCircle size={18} aria-hidden="true" /></div>
+                <div>
+                  <div className="examen-loc-title">WhatsApp y citas</div>
+                  <div className="examen-loc-desc">{contactWhatsapp}</div>
+                </div>
+              </div>
+
+              <button
+                className="examen-btn-primary"
+                onClick={() => onOpenBooking('Examen de la Vista')}
+                style={{ marginTop: '8px', alignSelf: 'flex-start' }}
+              >
+                <Calendar size={17} aria-hidden="true" />
+                <span>Agendar cita ahora</span>
+              </button>
             </div>
 
-            <button 
-              className="examen-btn-primary" 
-              onClick={() => onOpenBooking('Examen de la Vista')}
-              style={{ marginTop: '10px', alignSelf: 'flex-start' }}
-            >
-              <Calendar size={18} />
-              <span>Agendar cita ahora</span>
-            </button>
-          </div>
-
-          <div className="examen-map-wrap">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.3776262453664!2d-103.4009712850734!3d20.65431698620248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428ae7d4a46a489%3A0x6b8f75c6c06b29f!2sAv.%20Guadalupe%201296%2C%20Chapalita%2C%2044500%20Guadalajara%2C%20Jal.%2C%20Mexico!5e0!3m2!1sen!2sus!4v1711949100000!5m2!1sen!2sus"
-              width="100%" 
-              height="100%" 
-              style={{ border: 0 }} 
-              allowFullScreen={true} 
-              loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade"
-              className="examen-map-frame"
-              title="Ubicación de Óptica Lensique en Zapopan"
-            />
+            <div className="examen-map-wrap">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.3776262453664!2d-103.4009712850734!3d20.65431698620248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428ae7d4a46a489%3A0x6b8f75c6c06b29f!2sAv.%20Guadalupe%201296%2C%20Chapalita%2C%2044500%20Guadalajara%2C%20Jal.%2C%20Mexico!5e0!3m2!1sen!2sus!4v1711949100000!5m2!1sen!2sus"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={true}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="examen-map-frame"
+                title="Ubicación de Óptica Lensique en Zapopan"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. Cross-linking / Next steps */}
-      <section className="examen-section" style={{ paddingTop: 0 }}>
-        <div className="examen-section-header" style={{ marginBottom: '32px' }}>
+      {/* 7. Cross-linking — Disciplined 3-Column Grid */}
+      <section className="examen-section">
+        <div className="examen-section-header">
           <span className="examen-section-eyebrow">Complementa tu visita</span>
-          <h2 className="examen-section-title">Elige la mejor opción para tu visión</h2>
+          <h2 className="examen-section-title">Elige tu siguiente paso</h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '48px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <Glasses size={22} strokeWidth={1.5} style={{ color: '#9a7b3e', marginBottom: '18px' }} />
-            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 400, color: '#16223f', margin: '0 0 12px', lineHeight: 1.2 }}>Armazones de diseñador</h3>
-            <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.72, flex: 1, margin: '0 0 22px' }}>
-              Encuentra armazones que armonicen con tus facciones y reflejen tu estilo personal.
+        <div className="examen-cross-grid">
+          <div className="examen-cross-item">
+            <Glasses size={22} className="examen-cross-icon" aria-hidden="true" />
+            <h3 className="examen-cross-title">Armazones de diseñador</h3>
+            <p className="examen-cross-desc">
+              Modelos ligeros seleccionados para equilibrar tus facciones.
             </p>
-            <a 
-              href="/catalogo" 
+            <a
+              href="/catalogo"
+              className="examen-cross-link"
               onClick={(e) => {
                 if (onOpenCatalog) {
                   e.preventDefault();
                   onOpenCatalog();
                 }
               }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.3)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
             >
               <span>Explorar catálogo</span>
-              <ArrowRight size={15} />
+              <ArrowRight size={15} aria-hidden="true" />
             </a>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <Layers size={22} strokeWidth={1.5} style={{ color: '#9a7b3e', marginBottom: '18px' }} />
-            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 400, color: '#16223f', margin: '0 0 12px', lineHeight: 1.2 }}>Micas ZEISS</h3>
-            <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.72, flex: 1, margin: '0 0 22px' }}>
-              Tecnología óptica alemana: antirreflejante DuraVision, filtro azul BlueGuard y progresivos de alta gama.
+          <div className="examen-cross-item">
+            <Layers size={22} className="examen-cross-icon" aria-hidden="true" />
+            <h3 className="examen-cross-title">Micas ZEISS</h3>
+            <p className="examen-cross-desc">
+              Tecnología óptica alemana con antirreflejante y filtro azul.
             </p>
-            <a 
-              href="/micas" 
+            <a
+              href="/micas"
+              className="examen-cross-link"
               onClick={(e) => {
                 e.preventDefault();
                 window.history.pushState(null, '', '/micas');
                 window.dispatchEvent(new PopStateEvent('popstate'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.3)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
             >
               <span>Conocer micas ZEISS</span>
-              <ArrowRight size={15} />
+              <ArrowRight size={15} aria-hidden="true" />
             </a>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <Eye size={22} strokeWidth={1.5} style={{ color: '#9a7b3e', marginBottom: '18px' }} />
-            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 400, color: '#16223f', margin: '0 0 12px', lineHeight: 1.2 }}>Lentes de contacto</h3>
-            <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.72, flex: 1, margin: '0 0 22px' }}>
-              Marcas líderes originales (Acuvue, Biofinity, Air Optix) con asesoría de adaptación por especialista.
+          <div className="examen-cross-item">
+            <Eye size={22} className="examen-cross-icon" aria-hidden="true" />
+            <h3 className="examen-cross-title">Lentes de contacto</h3>
+            <p className="examen-cross-desc">
+              Marcas originales con adaptación validada por especialista.
             </p>
-            <a 
-              href="/lentes-de-contacto" 
+            <a
+              href="/lentes-de-contacto"
+              className="examen-cross-link"
               onClick={(e) => {
                 e.preventDefault();
                 window.history.pushState(null, '', '/lentes-de-contacto');
                 window.dispatchEvent(new PopStateEvent('popstate'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.3)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
             >
               <span>Ver lentes de contacto</span>
-              <ArrowRight size={15} />
+              <ArrowRight size={15} aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
 
       {/* 8. Final CTA Banner */}
-      <div className="examen-cta-banner">
-        <h2 className="examen-cta-title">Tu salud visual merece la mejor atención</h2>
+      <section className="examen-cta-banner">
+        <h2 className="examen-cta-title">¿Listo para ver con total nitidez?</h2>
         <p className="examen-cta-text">
-          Agenda tu examen de la vista hoy mismo en Zapopan. Vive una experiencia clínica confortable y obtén una graduación respaldada por especialistas.
+          Agenda tu examen de la vista en Chapalita, Zapopan con tecnología digital.
         </p>
-        <button 
+        <button
           className="examen-cta-btn"
           onClick={() => onOpenBooking('Examen de la Vista')}
         >
-          <Calendar size={20} />
-          <span>Agendar mi cita en Lensique</span>
+          <Calendar size={18} aria-hidden="true" />
+          <span>Agendar mi examen</span>
         </button>
-      </div>
+      </section>
     </div>
   );
 };
-
-export default ExamenVistaPage;

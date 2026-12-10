@@ -8,7 +8,6 @@ import slitLampExamImg from '../assets/slit_lamp_exam.jpg';
 import waitingRoomImg from '../assets/waiting_room.jpg';
 import framesDisplayImg from '../assets/frames_display.jpg';
 import cv7600Img from '../assets/cv7600_phoropter.jpg';
-import hallwayGardenImg from '../assets/hallway_garden.jpg';
 import storeFacadeImg from '../assets/store_facade.jpg';
 import micasImg from '../assets/DSC09710.jpg';
 
@@ -26,285 +25,192 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
   onOpenCatalog,
   contactWhatsapp = '523316929111',
   contactLocation = 'Av. Guadalupe 1296, Jardines de San Ignacio, 45040 Zapopan, Jal.',
-  aboutTitle = 'Nuestra Pasión es tu Visión',
-  aboutText = 'En Óptica Lensique combinamos el cuidado experto de tu salud visual con una cuidada selección de armazones de diseño. Nacimos en Zapopan para ofrecerte un espacio moderno, cercano y transparente donde cuidar tus ojos sea una experiencia cómoda y personalizada.'
+  aboutTitle = 'Nuestra pasión es tu visión',
+  aboutText = 'Cuidado clínico de tu vista y armazones de diseño seleccionados con precisión en Chapalita, Zapopan.'
 }) => {
   const cleanWa = contactWhatsapp.replace(/\D/g, '');
   const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent('Hola, me gustaría conocer más sobre sus servicios en Óptica Lensique.')}`;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactLocation)}`;
 
+  const spaces = [
+    {
+      slot: 'nosotros-espacio-01',
+      img: storeShowroomImg,
+      alt: 'Showroom y probadores de armazones en Óptica Lensique',
+      tag: 'Showroom',
+      title: 'Probadores con luz natural',
+      desc: 'Vitrinas abiertas y asesoría personalizada sin prisas.'
+    },
+    {
+      slot: 'nosotros-espacio-02',
+      img: slitLampExamImg,
+      alt: 'Revisión visual personalizada con especialista en Óptica Lensique',
+      tag: 'Atención clínica',
+      title: 'Valoración por especialista',
+      desc: 'Diagnóstico visual respaldado por oftalmólogo certificado.'
+    },
+    {
+      slot: 'nosotros-espacio-03',
+      img: waitingRoomImg,
+      alt: 'Sala de espera cómoda en Óptica Lensique',
+      tag: 'Recepción',
+      title: 'Bienvenida puntual',
+      desc: 'Un espacio sereno para recibirte a tu hora agendada.'
+    },
+    {
+      slot: 'nosotros-espacio-04',
+      img: framesDisplayImg,
+      alt: 'Armazones oftálmicos de calidad en Óptica Lensique',
+      tag: 'Armazones',
+      title: 'Acetato pulido y titanio',
+      desc: 'Monturas ligeras elegidas por balance y durabilidad.'
+    },
+    {
+      slot: 'nosotros-espacio-05',
+      img: cv7600Img,
+      alt: 'Tecnología de graduación digital en Óptica Lensique',
+      tag: 'Tecnología',
+      title: 'Graduación digital CV-7600',
+      desc: 'Precisión milimétrica en astigmatismo y progresivos.'
+    },
+    {
+      slot: 'nosotros-espacio-06',
+      img: micasImg,
+      alt: 'Micas oftálmicas ZEISS en Óptica Lensique',
+      tag: 'Micas ZEISS',
+      title: 'Óptica alemana certificada',
+      desc: 'Montaje preciso con antirreflejante y filtro azul.'
+    }
+  ];
+
   return (
     <div className="about-page-wrapper">
-      {/* 1. Hero Editorial */}
+      {/* 1. Photo-First 50/50 Hero (ONLY Playfair Serif H1 on page) */}
       <section className="about-hero">
-        <div className="about-hero-container">
-          <span className="about-hero-badge">
-            <Sparkles size={14} /> Conoce Óptica Lensique · Zapopan, Jal.
-          </span>
-          <h1 className="about-hero-title">{aboutTitle}</h1>
-          <p className="about-hero-text">{aboutText}</p>
-          <div className="about-hero-actions">
-            <button
-              type="button"
-              className="about-btn-primary"
-              onClick={() => onOpenBooking('Examen de la Vista')}
-            >
-              <Calendar size={17} />
-              Agendar examen de vista
-            </button>
-            <button
-              type="button"
-              className="about-btn-secondary"
-              onClick={() => onOpenCatalog('Todas')}
-            >
-              Explorar armazones
-              <ArrowRight size={17} />
-            </button>
+        <div className="about-hero-split">
+          <div className="about-hero-copy">
+            <span className="about-hero-badge">Óptica Lensique · Zapopan, Jal.</span>
+            <h1 className="about-hero-title">{aboutTitle}</h1>
+            <p className="about-hero-text">{aboutText}</p>
+            <div className="about-hero-actions">
+              <button
+                type="button"
+                className="about-btn-primary"
+                onClick={() => onOpenBooking('Examen de la Vista')}
+              >
+                <Calendar size={16} aria-hidden="true" />
+                Agendar examen de vista
+              </button>
+              <button
+                type="button"
+                className="about-btn-secondary"
+                onClick={() => onOpenCatalog('Todas')}
+              >
+                Explorar armazones
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="about-hero-media" data-photo-slot="nosotros-hero">
+            <img
+              src={clinicWideImg}
+              alt="Consultorio privado y examen de la vista en Óptica Lensique"
+              loading="eager"
+              decoding="async"
+            />
           </div>
         </div>
       </section>
 
-      {/* 2. Galería de Instalaciones (Tour Visual) */}
+      {/* 2. Uniform 3-Column Architectural Photo Grid (All 4:3) */}
       <section className="about-gallery-section">
         <div className="about-section-header">
-          <span className="about-section-badge">Nuestra Casa de Visión</span>
-          <h2 className="about-section-title">Conoce nuestros espacios</h2>
+          <span className="about-section-badge">Nuestros espacios</span>
+          <h2 className="about-section-title">Conoce la clínica y showroom</h2>
           <p className="about-section-subtitle">
-            Diseñamos cada rincón pensando en tu comodidad: un consultorio moderno para cuidar tu vista y una boutique donde elegir tus lentes se siente como en casa.
+            Consultorio equipado y probadores diseñados para elegir con calma.
           </p>
         </div>
 
         <div className="about-gallery-grid">
-          {/* Foto 1: Consultorio completo (Featured Full Width) */}
-          <div className="about-card-featured">
-            <div className="about-card-img-wrap">
-              <img
-                src={clinicWideImg}
-                alt="Consultorio privado y examen de la vista en Óptica Lensique"
-                className="about-card-img"
-                loading="eager"
-                decoding="async"
-              />
-              <div className="about-card-overlay">
-                <span className="about-card-tag">Consultorio Principal</span>
-                <h3 className="about-card-title">Tu examen de la vista en un espacio privado y tranquilo</h3>
-                <p className="about-card-desc">
-                  Un entorno cómodo y equipado con tecnología digital de vanguardia para revisar tu graduación y cuidar la salud de tus ojos sin prisas.
-                </p>
+          {spaces.map((item) => (
+            <div key={item.slot} className="about-space-card" data-photo-slot={item.slot}>
+              <div className="about-space-img-wrap">
+                <img
+                  src={item.img}
+                  alt={item.alt}
+                  className="about-space-img"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
+              <span className="about-space-tag">{item.tag}</span>
+              <h3 className="about-space-title">{item.title}</h3>
+              <p className="about-space-desc">{item.desc}</p>
             </div>
-          </div>
-
-          {/* Foto 2: Showroom de armazones (Half width) */}
-          <div className="about-card-half">
-            <div className="about-card-img-wrap">
-              <img
-                src={storeShowroomImg}
-                alt="Showroom y probadores de armazones en Óptica Lensique"
-                className="about-card-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="about-card-body">
-              <span className="about-card-tag">Boutique & Probadores</span>
-              <h3 className="about-card-title">Elige tus armazones con calma y buena luz</h3>
-              <p className="about-card-desc">
-                Vitrinas abiertas con luz natural, probadores y asesoría personalizada para que encuentres el estilo que mejor va con tu rostro y tu día a día.
-              </p>
-            </div>
-          </div>
-
-          {/* Foto 3: Examen clínico con paciente (Half width) */}
-          <div className="about-card-half">
-            <div className="about-card-img-wrap">
-              <img
-                src={slitLampExamImg}
-                alt="Revisión visual personalizada con especialista en Óptica Lensique"
-                className="about-card-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="about-card-body">
-              <span className="about-card-tag">Atención Personalizada</span>
-              <h3 className="about-card-title">Revisión detallada por optometristas certificados</h3>
-              <p className="about-card-desc">
-                Nos tomamos el tiempo de evaluar la salud de tus ojos, explicarte cada resultado con total claridad y recomendarte la solución visual ideal para ti.
-              </p>
-            </div>
-          </div>
-
-          {/* Foto 4: Sala de espera (Third width) */}
-          <div className="about-card-third">
-            <div className="about-card-img-wrap">
-              <img
-                src={waitingRoomImg}
-                alt="Sala de espera cómoda en Óptica Lensique"
-                className="about-card-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="about-card-body">
-              <span className="about-card-tag">Recepción</span>
-              <h3 className="about-card-title">Una bienvenida cálida y puntual</h3>
-              <p className="about-card-desc">
-                Una sala cómoda y tranquila pensada para que te relajes mientras te recibimos a la hora acordada, sin largas esperas.
-              </p>
-            </div>
-          </div>
-
-          {/* Foto 5: Detalle de armazones en madera (Third width) */}
-          <div className="about-card-third">
-            <div className="about-card-img-wrap">
-              <img
-                src={framesDisplayImg}
-                alt="Armazones oftálmicos de calidad en Óptica Lensique"
-                className="about-card-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="about-card-body">
-              <span className="about-card-tag">Armazones de Calidad</span>
-              <h3 className="about-card-title">Materiales ligeros, duraderos y cómodos</h3>
-              <p className="about-card-desc">
-                Seleccionamos monturas en acetato pulido, titanio y metales flexibles que no pesan y se adaptan de forma natural a tus facciones.
-              </p>
-            </div>
-          </div>
-
-          {/* Foto 6: Foróptero Digital (Third width) */}
-          <div className="about-card-third">
-            <div className="about-card-img-wrap">
-              <img
-                src={cv7600Img}
-                alt="Tecnología de graduación digital en Óptica Lensique"
-                className="about-card-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="about-card-body">
-              <span className="about-card-tag">Graduación Digital</span>
-              <h3 className="about-card-title">Medición exacta para tu graduación</h3>
-              <p className="about-card-desc">
-                Tecnología digital que nos permite ajustar tus lentes con máxima nitidez, ideal para graduaciones altas, astigmatismo o progresivos.
-              </p>
-            </div>
-          </div>
-
-          {/* Foto 7: Pasillo con jardín interior (Half width) */}
-          <div className="about-card-half">
-            <div className="about-card-img-wrap">
-              <img
-                src={hallwayGardenImg}
-                alt="Instalaciones con jardín interior en Óptica Lensique"
-                className="about-card-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="about-card-body">
-              <span className="about-card-tag">Nuestras Instalaciones</span>
-              <h3 className="about-card-title">Espacios amplios y con luz natural</h3>
-              <p className="about-card-desc">
-                Un diseño arquitectónico pensado para brindarte tranquilidad, con áreas verdes interiores que llenan de frescura cada rincón.
-              </p>
-            </div>
-          </div>
-
-          {/* Foto 8: Micas y laboratorio ZEISS (Half width) */}
-          <div className="about-card-half">
-            <div className="about-card-img-wrap">
-              <img
-                src={micasImg}
-                alt="Laboratorio de micas oftálmicas ZEISS en Óptica Lensique"
-                className="about-card-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="about-card-body">
-              <span className="about-card-tag">Micas Oftálmicas</span>
-              <h3 className="about-card-title">Tecnología alemana ZEISS en tus lentes</h3>
-              <p className="about-card-desc">
-                Montaje de alta precisión con tratamientos antirreflejantes, protección contra luz azul de pantallas y filtro UV total.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* 3. Pilares de Confianza */}
+      {/* 3. Disciplined 3-Column Pillars */}
       <section className="about-pillars-section">
         <div className="about-pillars-container">
-          <div className="about-section-header" style={{ marginBottom: '40px' }}>
-            <span className="about-section-badge">El Estándar Lensique</span>
+          <div className="about-section-header">
+            <span className="about-section-badge">Estándar Lensique</span>
             <h2 className="about-section-title">Por qué confiar en nosotros</h2>
-            <p className="about-section-subtitle">
-              Nuestra prioridad es que disfrutes de una visión perfecta con total transparencia, respaldo profesional y garantía real.
-            </p>
           </div>
 
           <div className="about-pillars-grid">
             <div className="about-pillar-card">
-              <div className="about-pillar-icon">
-                <Eye size={24} />
-              </div>
-              <h3 className="about-pillar-title">Examen Clínico Exhaustivo</h3>
+              <div className="about-pillar-icon"><Eye size={20} aria-hidden="true" /></div>
+              <h3 className="about-pillar-title">Examen clínico preciso</h3>
               <p className="about-pillar-text">
-                Evaluaciones visuales completas con equipo digital de vanguardia. Cuidamos no solo cuánto ves, sino la salud integral de tus ojos y tu confort diario.
+                Evaluación digital completa respaldada por oftalmólogo.
               </p>
             </div>
 
             <div className="about-pillar-card">
-              <div className="about-pillar-icon">
-                <ShieldCheck size={24} />
-              </div>
-              <h3 className="about-pillar-title">Garantía Real de Adaptación</h3>
+              <div className="about-pillar-icon"><ShieldCheck size={20} aria-hidden="true" /></div>
+              <h3 className="about-pillar-title">Garantía de adaptación</h3>
               <p className="about-pillar-text">
-                Si sientes cualquier incomodidad con tu nueva graduación o tus lentes progresivos, te acompañamos y ajustamos tus micas hasta que quedes 100% satisfecho.
+                Ajustamos tu graduación hasta lograr total comodidad.
               </p>
             </div>
 
             <div className="about-pillar-card">
-              <div className="about-pillar-icon">
-                <Sparkles size={24} />
-              </div>
-              <h3 className="about-pillar-title">Asesoría de Imagen y Estilo</h3>
+              <div className="about-pillar-icon"><Sparkles size={20} aria-hidden="true" /></div>
+              <h3 className="about-pillar-title">Asesoría de estilo</h3>
               <p className="about-pillar-text">
-                Te ayudamos a elegir el armazón ideal tomando en cuenta la forma de tu cara, tu puente nasal, tu tipo de mica y tus actividades diarias.
+                Elegimos montura y mica ideales para tu rostro y rutina.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Tarjeta de Ubicación y Visita */}
+      {/* 4. Location 50/50 Split */}
       <section className="about-location-section">
         <div className="about-location-card">
           <div className="about-location-info">
             <h2>Visítanos en Zapopan</h2>
             <p>
-              Ven a conocer nuestra boutique, pruébate armazones sin prisas y realiza tu examen de la vista en un ambiente relajado y profesional.
+              Pruébate armazones sin prisas y realiza tu examen en Chapalita.
             </p>
 
             <div className="about-location-items">
               <div className="about-loc-item">
-                <MapPin size={20} />
+                <MapPin size={18} aria-hidden="true" />
                 <div>
                   <strong>Ubicación</strong>
                   {contactLocation}
                 </div>
               </div>
               <div className="about-loc-item">
-                <Clock size={20} />
+                <Clock size={18} aria-hidden="true" />
                 <div>
                   <strong>Horario de atención</strong>
-                  Lunes a Viernes: 10:00 a 19:30 hrs<br />
-                  Sábados: 10:00 a 18:00 hrs
+                  Lunes a viernes: 10:00 a 20:00 · Sábados: 10:00 a 18:00
                 </div>
               </div>
             </div>
@@ -315,7 +221,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                 className="about-btn-white"
                 onClick={() => onOpenBooking('Examen de la Vista')}
               >
-                <Calendar size={16} />
+                <Calendar size={16} aria-hidden="true" />
                 Agendar cita
               </button>
               <a
@@ -324,32 +230,30 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                 rel="noopener noreferrer"
                 className="about-btn-wa"
               >
-                <MessageCircle size={16} />
+                <MessageCircle size={16} aria-hidden="true" />
                 Escribir por WhatsApp
               </a>
               <a
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="about-btn-white"
-                style={{ background: 'transparent', color: '#ffffff', border: '1px solid rgba(255,255,255,0.3)' }}
+                className="about-btn-wa"
               >
-                <MapPin size={16} />
+                <MapPin size={16} aria-hidden="true" />
                 Ver en Google Maps
               </a>
             </div>
           </div>
 
           <div className="about-location-media">
-            <div className="about-location-facade">
+            <div className="about-location-facade" data-photo-slot="nosotros-fachada">
               <img
                 src={storeFacadeImg}
-                alt="Fachada exterior de Óptica Lensique Casa de Visión en Zapopan"
+                alt="Fachada exterior de Óptica Lensique en Zapopan"
                 className="about-facade-img"
                 loading="lazy"
                 decoding="async"
               />
-              <span className="about-facade-tag">Fachada Exterior · Av. Guadalupe 1296</span>
             </div>
             <div className="about-location-map">
               <iframe

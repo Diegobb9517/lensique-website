@@ -3106,8 +3106,8 @@ function App() {
                     </div>
                     <div className="home-ed-quiz-body">
                       <span className="home-ed-eyebrow">Asesoría en línea</span>
-                      <h3 className="home-ed-quiz-title">¿No estás seguro de cómo elegir tus lentes de contacto?</h3>
-                      <p className="home-ed-quiz-desc">Nuestra guía interactiva te ayudará a encontrar el par perfecto basado en tu receta, tus necesidades visuales y la frecuencia de uso que prefieras.</p>
+                      <h3 className="home-ed-quiz-title">Encuentra tus lentes de contacto</h3>
+                      <p className="home-ed-quiz-desc">Responde 4 preguntas según tu receta y rutina de uso.</p>
                       <button
                         type="button"
                         className="home-ed-btn-primary"
@@ -3154,8 +3154,8 @@ function App() {
                 </div>
                 <div className="home-ed-quiz-body">
                   <span className="home-ed-eyebrow">Asesoría en línea</span>
-                  <h3 className="home-ed-quiz-title">¿No estás seguro de cómo elegir tus lentes de contacto?</h3>
-                  <p className="home-ed-quiz-desc">Nuestra guía interactiva te ayudará a encontrar el par perfecto basado en tu receta, tus necesidades visuales y la frecuencia de uso que prefieras.</p>
+                  <h3 className="home-ed-quiz-title">Encuentra tus lentes de contacto</h3>
+                  <p className="home-ed-quiz-desc">Responde 4 preguntas según tu receta y rutina de uso.</p>
                   <button
                     type="button"
                     className="home-ed-btn-primary"
@@ -3169,165 +3169,146 @@ function App() {
           </section>
         )}
 
-        {/* 4. Asymmetric Editorial Services Gallery (Photo slots: equipo-examen, consultorio, armazones-tienda, lentes-contacto) */}
+        {/* 4. Disciplined 2x2 Warby-Style Services Photo Grid */}
         <section id="servicios" className="home-ed-services">
           <div className="home-ed-services-container">
             <div className="home-ed-services-head">
               <div>
                 <span className="home-ed-eyebrow">Atención clínica y óptica</span>
-                <h2 className="home-ed-serif-h2">Lo que encuentras en Lensique</h2>
+                <h2 className="home-ed-section-h2">Lo que encuentras en Lensique</h2>
               </div>
               <p className="home-ed-services-lead">
-                Consultorio equipado, respaldo de oftalmólogo certificado y selección curada de armazones y lentes de contacto en Zapopan.
+                Respaldo médico, equipo digital y curaduría óptica en Zapopan.
               </p>
             </div>
 
-            <div ref={servicesSliderRef}>
-              {/* Row 1: Asymmetric 7 / 5 */}
-              <div className="home-ed-gallery-row home-ed-gallery-row--wide-left">
-                <button
-                  type="button"
-                  className="home-ed-service-feature"
-                  data-photo-slot="home-equipo-examen"
-                  onClick={() => setIsTriageOpen(true)}
-                >
-                  <div className="home-ed-service-photo home-ed-service-photo--landscape">
-                    <img
-                      src={homeEquipoExamenImg}
-                      alt="Examen de la vista con equipo digital en Óptica Lensique"
-                      width="1120"
-                      height="700"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="home-ed-service-meta">
-                    <div className="home-ed-service-left">
-                      <span className="home-ed-service-num">01</span>
-                      <span className="home-ed-service-name">Examen de la vista</span>
-                    </div>
-                    <span className="home-ed-service-arrow">Explorar &rarr;</span>
-                  </div>
-                  <p className="home-ed-service-caption">
-                    Evaluación precisa con equipo digital de última generación y graduación validada por especialista.
-                  </p>
-                </button>
+            <div ref={servicesSliderRef} className="home-ed-services-grid">
+              <button
+                type="button"
+                className="home-ed-service-feature"
+                data-photo-slot="home-equipo-examen"
+                onClick={() => setIsTriageOpen(true)}
+              >
+                <div className="home-ed-service-photo">
+                  <img
+                    src={homeEquipoExamenImg}
+                    alt="Examen de la vista con equipo digital en Óptica Lensique"
+                    width="1120"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="home-ed-service-meta">
+                  <span className="home-ed-service-name">Examen de la vista</span>
+                  <span className="home-ed-service-arrow">Explorar &rarr;</span>
+                </div>
+                <p className="home-ed-service-caption">
+                  Graduación digital precisa validada por especialista.
+                </p>
+              </button>
 
-                <button
-                  type="button"
-                  className="home-ed-service-feature"
-                  data-photo-slot="home-consultorio"
-                  onClick={() => setIsTriageOpen(true)}
-                >
-                  <div className="home-ed-service-photo home-ed-service-photo--portrait">
-                    <img
-                      src={homeConsultorioImg}
-                      alt="Consultorio de consulta médica oftalmológica en Lensique"
-                      width="800"
-                      height="960"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="home-ed-service-meta">
-                    <div className="home-ed-service-left">
-                      <span className="home-ed-service-num">02</span>
-                      <span className="home-ed-service-name">Consulta Médica</span>
-                    </div>
-                    <span className="home-ed-service-arrow">Explorar &rarr;</span>
-                  </div>
-                  <p className="home-ed-service-caption">
-                    Atención clínica integral con oftalmólogo certificado para el cuidado de tu salud ocular.
-                  </p>
-                </button>
-              </div>
+              <button
+                type="button"
+                className="home-ed-service-feature"
+                data-photo-slot="home-consultorio"
+                onClick={() => setIsTriageOpen(true)}
+              >
+                <div className="home-ed-service-photo">
+                  <img
+                    src={homeConsultorioImg}
+                    alt="Consultorio de consulta médica oftalmológica en Lensique"
+                    width="800"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="home-ed-service-meta">
+                  <span className="home-ed-service-name">Consulta Médica</span>
+                  <span className="home-ed-service-arrow">Explorar &rarr;</span>
+                </div>
+                <p className="home-ed-service-caption">
+                  Atención oftalmológica integral en consultorio privado.
+                </p>
+              </button>
 
-              {/* Row 2: Mirrored Asymmetric 5 / 7 */}
-              <div className="home-ed-gallery-row home-ed-gallery-row--wide-right">
-                <button
-                  type="button"
-                  className="home-ed-service-feature"
-                  data-photo-slot="home-armazones-tienda"
-                  onClick={() => {
-                    setCatalogInitialFilter('Armazones');
-                    setIsCatalogOpen(true);
-                    setCurrentPath('/catalogo');
-                    window.history.pushState(null, '', '/catalogo?tipo=armazones');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                >
-                  <div className="home-ed-service-photo home-ed-service-photo--portrait">
-                    <img
-                      src={homeArmazonesTiendaImg}
-                      alt="Exhibición de armazones de diseñador en Óptica Lensique"
-                      width="800"
-                      height="960"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="home-ed-service-meta">
-                    <div className="home-ed-service-left">
-                      <span className="home-ed-service-num">03</span>
-                      <span className="home-ed-service-name">Armazones</span>
-                    </div>
-                    <span className="home-ed-service-arrow">Explorar &rarr;</span>
-                  </div>
-                  <p className="home-ed-service-caption">
-                    Modelos de diseñador y materiales ligeros seleccionados por proporción y durabilidad.
-                  </p>
-                </button>
+              <button
+                type="button"
+                className="home-ed-service-feature"
+                data-photo-slot="home-armazones-tienda"
+                onClick={() => {
+                  setCatalogInitialFilter('Armazones');
+                  setIsCatalogOpen(true);
+                  setCurrentPath('/catalogo');
+                  window.history.pushState(null, '', '/catalogo?tipo=armazones');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                <div className="home-ed-service-photo">
+                  <img
+                    src={homeArmazonesTiendaImg}
+                    alt="Exhibición de armazones de diseñador en Óptica Lensique"
+                    width="800"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="home-ed-service-meta">
+                  <span className="home-ed-service-name">Armazones</span>
+                  <span className="home-ed-service-arrow">Explorar &rarr;</span>
+                </div>
+                <p className="home-ed-service-caption">
+                  Modelos de diseñador ligeros y seleccionados por proporción.
+                </p>
+              </button>
 
-                <button
-                  type="button"
-                  className="home-ed-service-feature"
-                  data-photo-slot="home-lentes-contacto"
-                  onClick={() => {
-                    setCurrentPath('/lentes-de-contacto');
-                    window.history.pushState(null, '', '/lentes-de-contacto');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                >
-                  <div className="home-ed-service-photo home-ed-service-photo--landscape">
-                    <img
-                      src={contactLensHeroWebp}
-                      alt="Lentes de contacto originales con adaptación profesional"
-                      width="1120"
-                      height="700"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="home-ed-service-meta">
-                    <div className="home-ed-service-left">
-                      <span className="home-ed-service-num">04</span>
-                      <span className="home-ed-service-name">Lentes de contacto</span>
-                    </div>
-                    <span className="home-ed-service-arrow">Explorar &rarr;</span>
-                  </div>
-                  <p className="home-ed-service-caption">
-                    Marcas originales para miopía, astigmatismo y presbicia con validación por especialista.
-                  </p>
-                </button>
-              </div>
+              <button
+                type="button"
+                className="home-ed-service-feature"
+                data-photo-slot="home-lentes-contacto"
+                onClick={() => {
+                  setCurrentPath('/lentes-de-contacto');
+                  window.history.pushState(null, '', '/lentes-de-contacto');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                <div className="home-ed-service-photo">
+                  <img
+                    src={contactLensHeroWebp}
+                    alt="Lentes de contacto originales con adaptación profesional"
+                    width="1120"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="home-ed-service-meta">
+                  <span className="home-ed-service-name">Lentes de contacto</span>
+                  <span className="home-ed-service-arrow">Explorar &rarr;</span>
+                </div>
+                <p className="home-ed-service-caption">
+                  Marcas originales con adaptación validada por especialista.
+                </p>
+              </button>
             </div>
           </div>
         </section>
 
-        {/* 5. ZEISS Editorial Chapter — Solid Deep Navy #16223f */}
+        {/* 5. ZEISS Uniform Photo-First Grid — Solid Deep Navy #16223f */}
         <section id="calidad-micas" className="home-ed-zeiss">
           <div className="home-ed-zeiss-container">
-            <div className="home-ed-zeiss-sticky">
-              <span className="home-ed-eyebrow home-ed-eyebrow--dark">Calidad y precisión óptica</span>
-              <h2 className="home-ed-serif-h2 home-ed-serif-h2--dark">
-                ¿Por qué importa la calidad de tus micas?
-              </h2>
-              <p className="home-ed-zeiss-desc">
-                No todas las micas son iguales. Unas buenas micas te dan visión más nítida, menos reflejos molestos, protección contra la luz azul y mayor durabilidad ante el uso diario.
-              </p>
-              <p className="home-ed-zeiss-backing">
-                Por eso trabajamos con micas <strong>ZEISS</strong>, tecnología óptica alemana de precisión diseñada para ofrecer máxima transparencia y confort visual.
-              </p>
+            <div className="home-ed-zeiss-header">
+              <div>
+                <span className="home-ed-eyebrow home-ed-eyebrow--dark">Tecnología óptica ZEISS</span>
+                <h2 className="home-ed-section-h2 home-ed-section-h2--dark">
+                  ¿Por qué importa la calidad de tus micas?
+                </h2>
+                <p className="home-ed-zeiss-desc">
+                  Ingeniería alemana ZEISS para mayor nitidez, protección visual y durabilidad diaria.
+                </p>
+              </div>
               <a
                 href="/micas#cotizador-micas"
                 className="home-ed-btn-primary home-ed-btn-primary--light"
@@ -3344,31 +3325,29 @@ function App() {
               >
                 Elegir mis micas
               </a>
-              <p className="home-ed-zeiss-credit">
-                Imágenes y marca ZEISS usadas con autorización. © Carl Zeiss.
-              </p>
             </div>
 
-            <div className="home-ed-zeiss-index">
+            <div className="home-ed-zeiss-grid">
               {[
-                { num: '01', title: 'ZEISS BlueGuard', desc: 'Filtra la luz azul de pantallas; menos fatiga visual.', img: zeissBlueGuardImg },
-                { num: '02', title: 'ZEISS PhotoFusion X', desc: 'Fotocromático: se oscurece al sol y se aclara en interiores.', img: zeissPhotoFusionImg },
-                { num: '03', title: 'ZEISS DuraVision', desc: 'Antirreflejante premium: más nitidez, menos reflejos, más resistencia.', img: zeissDuraVisionImg },
-                { num: '04', title: 'ZEISS Progresivo', desc: 'Visión clara en todo lugar, adaptada a tu edad y tu día digital.', img: zeissSmartLifeImg },
-                { num: '05', title: 'ZEISS UVProtect', desc: 'Protección UV total en lentes transparentes.', img: zeissUVProtectImg }
+                { slot: 'home-zeiss-01', title: 'ZEISS BlueGuard', desc: 'Filtra luz azul de pantallas y reduce fatiga.', img: zeissBlueGuardImg },
+                { slot: 'home-zeiss-02', title: 'ZEISS PhotoFusion X', desc: 'Se oscurece al sol y se aclara en interiores.', img: zeissPhotoFusionImg },
+                { slot: 'home-zeiss-03', title: 'ZEISS DuraVision', desc: 'Antirreflejante de máxima nitidez y resistencia.', img: zeissDuraVisionImg },
+                { slot: 'home-zeiss-04', title: 'ZEISS Progresivo', desc: 'Enfoque continuo de lejos, intermedia y cerca.', img: zeissSmartLifeImg },
+                { slot: 'home-zeiss-05', title: 'ZEISS UVProtect', desc: 'Protección UV total en micas transparentes.', img: zeissUVProtectImg }
               ].map((item) => (
-                <div key={item.num} className="home-ed-zeiss-row">
-                  <span className="home-ed-zeiss-num">{item.num}</span>
-                  <div>
-                    <h3 className="home-ed-zeiss-row-title">{item.title}</h3>
-                    <p className="home-ed-zeiss-row-desc">{item.desc}</p>
+                <div key={item.slot} className="home-ed-zeiss-item" data-photo-slot={item.slot}>
+                  <div className="home-ed-zeiss-photo">
+                    <img src={item.img} alt={item.title} loading="lazy" decoding="async" width="480" height="360" />
                   </div>
-                  <div className="home-ed-zeiss-thumb">
-                    <img src={item.img} alt={item.title} loading="lazy" decoding="async" width="264" height="172" />
-                  </div>
+                  <h3 className="home-ed-zeiss-item-title">{item.title}</h3>
+                  <p className="home-ed-zeiss-item-desc">{item.desc}</p>
                 </div>
               ))}
             </div>
+
+            <p className="home-ed-zeiss-credit">
+              Imágenes y marca ZEISS usadas con autorización. © Carl Zeiss.
+            </p>
           </div>
         </section>
 
@@ -3667,7 +3646,7 @@ function App() {
           <div className="home-ed-location-grid">
             <div className="home-ed-location-info">
               <span className="home-ed-eyebrow">Ubicación · Chapalita, Zapopan</span>
-              <h2 className="home-ed-serif-h2">Visítanos hoy mismo</h2>
+              <h2 className="home-ed-section-h2">Visítanos hoy mismo</h2>
 
               <div className="home-ed-location-list">
                 <div className="home-ed-location-row">

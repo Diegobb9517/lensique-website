@@ -79,14 +79,7 @@ import zeissDuraVisionImg from './assets/zeiss/duravision.jpg';
 import zeissSmartLifeImg from './assets/zeiss/smartlife.jpg';
 import zeissUVProtectImg from './assets/zeiss/uvprotect.jpg';
 import solutionImg from './assets/contact_lens/solution.webp';
-import contactLensHeroWebp from './assets/contact_lens/hero.webp';
-/* Real photo slots for Home editorial redesign (replace files in src/assets/home-editorial/ when new photos arrive) */
-import homeEquipoExamenImg from './assets/home-editorial/equipo-examen.webp';
-import homeConsultorioImg from './assets/home-editorial/consultorio.webp';
-import homeArmazonesTiendaImg from './assets/home-editorial/armazones-tienda.webp';
-import homeShowroomTiendaImg from './assets/home-editorial/showroom-tienda.webp';
 import './App.css';
-import './styles/home-editorial.css';
 
 if (typeof window !== 'undefined') {
   const warmBackend = () => fetch('https://lensique-pos.onrender.com/api/ping').catch(() => {});
@@ -1789,7 +1782,7 @@ function App() {
   }
 
   return (
-    <div className={`app-container ${currentPath !== '/cotiza-tus-lentes' ? 'is-editorial-site' : ''} ${currentPath === '/' ? 'is-home-editorial' : ''}`}>
+    <div className="app-container">
       {selectedTech && (
         <React.Suspense fallback={null}>
           <TechnologyInfoPage 
@@ -2766,7 +2759,7 @@ function App() {
                   padding: '6px'
                 }}
               >
-                ¿Dudas? Escríbenos por WhatsApp
+                <span style={{ fontSize: '16px' }}>💬</span> ¿Dudas? Escríbenos por WhatsApp
               </a>
             </div>
           </div>
@@ -2807,10 +2800,14 @@ function App() {
               <div className="statement-block">
                 <span className="statement-eyebrow">Garantía Lensique</span>
                 <p className="statement-headline">Tu visión perfecta, garantizada.</p>
-                <p style={{ fontSize: '15px', color: '#475569', margin: '12px auto 0', maxWidth: '480px' }}>
-                  30 días de garantía de adaptación en tu graduación y 1 año contra daños por fábrica.
-                </p>
-                <button className="btn btn-wp-primary" onClick={() => handleOpenBooking()} style={{ marginTop: '28px' }}>Agendar cita</button>
+                <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '20px' }}>
+                    <div style={{ textAlign: 'center', maxWidth: '200px' }}>
+                        <Shield size={32} color="#0066cc" style={{ margin: '0 auto 10px' }} />
+                        <h4 style={{ fontWeight: 600 }}>Garantía de adaptación</h4>
+                        <p style={{ fontSize: '14px', color: '#515154' }}>30 días para adaptarte a tu graduación.</p>
+                    </div>
+                </div>
+                <button className="btn btn-wp-primary" onClick={() => handleOpenBooking()} style={{ marginTop: '30px' }}>Agendar cita</button>
               </div>
             </section>
           </div>
@@ -2966,85 +2963,77 @@ function App() {
                     </div>
                   )}
                   {!is404 && (
-              <div className="home-ed-wrapper">
-          {/* 1. Editorial Split Hero — Real Photography Protagonist (Photo slot: home-hero) */}
-          <section className="home-ed-hero" data-photo-slot="home-hero">
-            <div className="home-ed-hero-copy">
-              <span className="home-ed-eyebrow">Óptica clínica · Zapopan, Jalisco</span>
-              <h1 className="home-ed-hero-title">{settings.hero_title}</h1>
-              <h2 className="home-ed-hero-subtitle">{settings.hero_subtitle}</h2>
-              <div className="home-ed-hero-actions">
-                <button
-                  type="button"
-                  className="home-ed-btn-primary"
-                  onClick={() => handleOpenBooking('Examen de la Vista')}
-                >
-                  <Calendar size={16} aria-hidden="true" />
-                  <span>Agenda tu examen</span>
-                </button>
-                <button
-                  type="button"
-                  className="home-ed-link-secondary"
-                  onClick={() => {
-                    setCatalogInitialFilter('Todas');
-                    setIsCatalogOpen(true);
-                    setCurrentPath('/catalogo');
-                    window.history.pushState(null, '', '/catalogo');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                >
-                  Ver Catálogo
-                </button>
-              </div>
-              <div className="home-ed-hero-scroll-link">
-                <a href="#populares" onClick={(e) => { e.preventDefault(); document.getElementById('populares')?.scrollIntoView({behavior: 'smooth'})}}>
-                  Descubre nuestra colección &gt;
-                </a>
-              </div>
+              <>
+          <section className="hero">
+          <picture style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
+            <source srcSet="/hero-mobile-640.webp 640w, /hero-mobile.webp 1080w" sizes="100vw" type="image/webp" media="(max-width: 768px)" width="640" height="800" />
+            <img 
+              src="/hero-desktop.webp" 
+              alt="Persona probándose lentes en una óptica" 
+              className="hero-background-img"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              width="1920"
+              height="1080"
+              style={{ position: 'relative' }}
+            />
+          </picture>
+          <div className="hero-content">
+            <span className="hero-eyebrow">{settings.hero_eyebrow}</span>
+            <h1 className="hero-title">{settings.hero_title}</h1>
+            <h2 className="hero-subheading" style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 'inherit', color: 'inherit', lineHeight: 'inherit' }}>{settings.hero_subtitle}</h2>
+            <div className="hero-actions-left">
+              <button 
+                className="btn btn-wp-primary" 
+                onClick={() => handleOpenBooking('Examen de la Vista')}
+                style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+              >
+                <Calendar size={18} />
+                <span>Agenda tu examen</span>
+              </button>
+              <button 
+                className="btn btn-wp-secondary" 
+                onClick={() => {
+                  setCatalogInitialFilter('Todas');
+                  setIsCatalogOpen(true);
+                  setCurrentPath('/catalogo');
+                  window.history.pushState(null, '', '/catalogo');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                Ver Catálogo
+              </button>
             </div>
-
-            <div className="home-ed-hero-media">
-              <picture>
-                <source srcSet="/hero-mobile-640.webp 640w, /hero-mobile.webp 1080w" sizes="(max-width: 1024px) 100vw, 54vw" type="image/webp" media="(max-width: 768px)" width="640" height="800" />
-                <img
-                  src="/hero-desktop.webp"
-                  alt="Persona probándose lentes en Óptica Lensique"
-                  className="home-ed-hero-img"
-                  loading="eager"
-                  decoding="sync"
-                  fetchPriority="high"
-                  width="1920"
-                  height="1080"
-                />
-              </picture>
+            <div className="hero-link">
+              <a href="#populares" onClick={(e) => { e.preventDefault(); document.getElementById('populares')?.scrollIntoView({behavior: 'smooth'})}}>
+                Descubre nuestra colección &gt;
+              </a>
             </div>
-          </section>
-
-        {/* 2. Clinical Specification Strip */}
-        <section className="home-ed-specs-bar" aria-label="Garantías y servicios">
-          <div className="home-ed-specs-inner">
-            <div className="home-ed-spec-item">Examen de vista</div>
-            <div className="home-ed-spec-dot" aria-hidden="true"></div>
-            <div className="home-ed-spec-item">Micas de alta calidad</div>
-            <div className="home-ed-spec-dot" aria-hidden="true"></div>
-            <div className="home-ed-spec-item">Envíos a todo México</div>
-            <div className="home-ed-spec-dot" aria-hidden="true"></div>
-            <div className="home-ed-spec-item">Garantía de adaptación</div>
           </div>
         </section>
 
-        {/* En ESCRITORIO / TABLET (≥ 768px) */}
+        <section className="perks-bar">
+          <div className="perks-bar-inner">
+            <div className="perk-item">Examen de vista</div>
+            <div className="perk-separator"></div>
+            <div className="perk-item">Micas de alta calidad</div>
+            <div className="perk-separator"></div>
+            <div className="perk-item">Envíos a todo México</div>
+            <div className="perk-separator"></div>
+            <div className="perk-item">Garantía de adaptación</div>
+          </div>
+        </section>
+
+        {/* En ESCRITORIO / TABLET (≥ 768px): Home idéntico a 8b60fbe */}
         {!isMobileViewport && (
           <>
             <section id="populares" className="wp-carousel-section">
               <div className="wp-section-header">
-                <div>
-                  <span className="home-ed-eyebrow">Curaduría óptica</span>
-                  <h2 className="wp-section-title">Colección destacada</h2>
-                </div>
+                <h2 className="wp-section-title">Colección destacada</h2>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                  <button className="slider-arrow-btn" aria-label="Desplazar Izquierda" onClick={() => scrollPopulares('left')}><ChevronLeft size={20} /></button>
-                  <button className="slider-arrow-btn" aria-label="Desplazar Derecha" onClick={() => scrollPopulares('right')}><ChevronRight size={20} /></button>
+                  <button className="slider-arrow-btn" aria-label="Desplazar Izquierda" onClick={() => scrollPopulares('left')}><ChevronLeft size={24} /></button>
+                  <button className="slider-arrow-btn" aria-label="Desplazar Derecha" onClick={() => scrollPopulares('right')}><ChevronRight size={24} /></button>
                 </div>
               </div>
               
@@ -3063,13 +3052,10 @@ function App() {
             {safeJsonParse(settings.featured_contact_lenses).length > 0 && (
               <section id="lentes-contacto" className="wp-carousel-section">
                 <div className="wp-section-header">
-                  <div>
-                    <span className="home-ed-eyebrow">Lentes de contacto</span>
-                    <h2 className="wp-section-title">Claridad sin límites</h2>
-                  </div>
+                  <h2 className="wp-section-title">Claridad sin límites</h2>
                   <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                    <button className="slider-arrow-btn" aria-label="Desplazar Izquierda" onClick={() => scrollContact('left')}><ChevronLeft size={20} /></button>
-                    <button className="slider-arrow-btn" aria-label="Desplazar Derecha" onClick={() => scrollContact('right')}><ChevronRight size={20} /></button>
+                    <button className="slider-arrow-btn" aria-label="Desplazar Izquierda" onClick={() => scrollContact('left')}><ChevronLeft size={24} /></button>
+                    <button className="slider-arrow-btn" aria-label="Desplazar Derecha" onClick={() => scrollContact('right')}><ChevronRight size={24} /></button>
                   </div>
                 </div>
                 
@@ -3087,32 +3073,15 @@ function App() {
                   ))}
                 </div>
 
-                {/* Editorial Split — Contact Lens Guide (Photo slot: home-lentes-contacto-guia) */}
-                <div className="home-ed-quiz-split" data-photo-slot="home-lentes-contacto-guia">
-                  <div className="home-ed-quiz-inner">
-                    <div className="home-ed-quiz-media">
-                      <img
-                        src={contactLensHeroWebp}
-                        alt="Adaptación de lentes de contacto en Óptica Lensique"
-                        loading="lazy"
-                        decoding="async"
-                        width="800"
-                        height="500"
-                      />
-                    </div>
-                    <div className="home-ed-quiz-body">
-                      <span className="home-ed-eyebrow">Asesoría en línea</span>
-                      <h3 className="home-ed-quiz-title">Encuentra tus lentes de contacto</h3>
-                      <p className="home-ed-quiz-desc">Responde 4 preguntas según tu receta y rutina de uso.</p>
-                      <button
-                        type="button"
-                        className="home-ed-btn-primary"
-                        onClick={() => { setIsContactQuizOpen(true); }}
-                      >
-                        Iniciar guía interactiva
-                      </button>
-                    </div>
-                  </div>
+                <div style={{ marginTop: '48px', background: 'linear-gradient(145deg, #ffffff 0%, #f7f7f9 100%)', borderRadius: '24px', padding: '48px', textAlign: 'center', border: '1px solid rgba(0,0,0,0.04)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
+                  <h3 style={{ fontSize: '24px', fontWeight: 600, color: '#1d1d1f', marginBottom: '12px' }}>¿No estás seguro de cómo elegir tus lentes de contacto?</h3>
+                  <p style={{ color: '#4b5563', marginBottom: '32px', fontSize: '16px', maxWidth: '600px', margin: '0 auto 32px' }}>Nuestra guía interactiva te ayudará a encontrar el par perfecto basado en tu receta, tus necesidades visuales y la frecuencia de uso que prefieras.</p>
+                  <button 
+                    className="btn btn-wp-primary glow-btn" 
+                    onClick={() => { setIsContactQuizOpen(true); }}
+                  >
+                    Iniciar guía interactiva
+                  </button>
                 </div>
               </section> 
             )}
@@ -3136,172 +3105,155 @@ function App() {
               />
             ))}
 
-            <div className="home-ed-quiz-split" data-photo-slot="home-lentes-contacto-guia">
-              <div className="home-ed-quiz-inner">
-                <div className="home-ed-quiz-media">
-                  <img
-                    src={contactLensHeroWebp}
-                    alt="Adaptación de lentes de contacto en Óptica Lensique"
-                    loading="lazy"
-                    decoding="async"
-                    width="800"
-                    height="500"
-                  />
-                </div>
-                <div className="home-ed-quiz-body">
-                  <span className="home-ed-eyebrow">Asesoría en línea</span>
-                  <h3 className="home-ed-quiz-title">Encuentra tus lentes de contacto</h3>
-                  <p className="home-ed-quiz-desc">Responde 4 preguntas según tu receta y rutina de uso.</p>
-                  <button
-                    type="button"
-                    className="home-ed-btn-primary"
-                    onClick={() => { setIsContactQuizOpen(true); }}
-                  >
-                    Iniciar guía interactiva
-                  </button>
-                </div>
-              </div>
+            <div className="home-contact-quiz-banner">
+              <h3>¿No estás seguro de cómo elegir tus lentes de contacto?</h3>
+              <p>Nuestra guía interactiva te ayudará a encontrar el par perfecto basado en tu receta, tus necesidades visuales y la frecuencia de uso que prefieras.</p>
+              <button 
+                className="btn btn-wp-primary glow-btn" 
+                onClick={() => { setIsContactQuizOpen(true); }}
+              >
+                Iniciar guía interactiva
+              </button>
             </div>
           </section>
         )}
 
-        {/* 4. Full-Bleed Edge-to-Edge 2x2 Services Photo Grid */}
-        <section id="servicios" className="home-ed-services">
-          <div className="home-ed-services-head">
-            <span className="home-ed-eyebrow">Atención clínica y óptica</span>
-            <h2 className="home-ed-section-h2">Lo que encuentras en Lensique</h2>
-            <p className="home-ed-services-lead">
-              Respaldo médico, equipo digital y curaduría óptica en Zapopan.
-            </p>
+        <section id="servicios" className="wp-services-section" style={{ padding: '80px 40px', backgroundColor: '#fff' }}>
+          <div className="wp-section-header" style={{ marginBottom: '48px', display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', maxWidth: 'var(--max-width)', margin: '0 auto 48px' }}>
+            <h2 
+              className="wp-section-title" 
+              style={{ 
+                margin: 0, 
+                textAlign: 'center', 
+                fontFamily: '"Playfair Display", serif'
+              }}
+            >
+              Lo que encuentras en Lensique
+            </h2>
           </div>
-
-          <div ref={servicesSliderRef} className="home-ed-services-grid">
-              <button
-                type="button"
-                className="home-ed-service-feature"
-                data-photo-slot="home-equipo-examen"
-                onClick={() => setIsTriageOpen(true)}
-              >
-                <div className="home-ed-service-photo">
-                  <img
-                    src={homeEquipoExamenImg}
-                    alt="Examen de la vista con equipo digital en Óptica Lensique"
-                    width="1120"
-                    height="700"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="home-ed-service-meta">
-                  <span className="home-ed-service-name">Examen de la vista</span>
-                  <span className="home-ed-service-arrow">Explorar &rarr;</span>
-                </div>
-                <p className="home-ed-service-caption">
-                  Graduación digital precisa validada por especialista.
-                </p>
-              </button>
-
-              <button
-                type="button"
-                className="home-ed-service-feature"
-                data-photo-slot="home-consultorio"
-                onClick={() => setIsTriageOpen(true)}
-              >
-                <div className="home-ed-service-photo">
-                  <img
-                    src={homeConsultorioImg}
-                    alt="Consultorio de consulta médica oftalmológica en Lensique"
-                    width="800"
-                    height="960"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="home-ed-service-meta">
-                  <span className="home-ed-service-name">Consulta Médica</span>
-                  <span className="home-ed-service-arrow">Explorar &rarr;</span>
-                </div>
-                <p className="home-ed-service-caption">
-                  Atención oftalmológica integral en consultorio privado.
-                </p>
-              </button>
-
-              <button
-                type="button"
-                className="home-ed-service-feature"
-                data-photo-slot="home-armazones-tienda"
-                onClick={() => {
+          <div className="wp-services-grid" ref={servicesSliderRef}>
+            {[
+              { 
+                id: 's1', 
+                title: 'Examen de la vista', 
+                img: cv7600Img, 
+                action: () => setIsTriageOpen(true)
+              },
+              { 
+                id: 's2', 
+                title: 'Consulta Médica', 
+                img: clinicRoomImg, 
+                action: () => setIsTriageOpen(true)
+              },
+              { 
+                id: 's3_arm', 
+                title: 'Armazones', 
+                img: armazonesServiceImg, 
+                action: () => {
                   setCatalogInitialFilter('Armazones');
                   setIsCatalogOpen(true);
                   setCurrentPath('/catalogo');
                   window.history.pushState(null, '', '/catalogo?tipo=armazones');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              >
-                <div className="home-ed-service-photo">
-                  <img
-                    src={homeArmazonesTiendaImg}
-                    alt="Exhibición de armazones de diseñador en Óptica Lensique"
-                    width="800"
-                    height="960"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="home-ed-service-meta">
-                  <span className="home-ed-service-name">Armazones</span>
-                  <span className="home-ed-service-arrow">Explorar &rarr;</span>
-                </div>
-                <p className="home-ed-service-caption">
-                  Modelos de diseñador ligeros y seleccionados por proporción.
-                </p>
-              </button>
-
-              <button
-                type="button"
-                className="home-ed-service-feature"
-                data-photo-slot="home-lentes-contacto"
-                onClick={() => {
+                }
+              },
+              { 
+                id: 's4', 
+                title: 'Lentes de contacto', 
+                img: contactLensesImg, 
+                action: () => {
                   setCurrentPath('/lentes-de-contacto');
                   window.history.pushState(null, '', '/lentes-de-contacto');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              >
-                <div className="home-ed-service-photo">
-                  <img
-                    src={contactLensHeroWebp}
-                    alt="Lentes de contacto originales con adaptación profesional"
-                    width="1120"
-                    height="700"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="home-ed-service-meta">
-                  <span className="home-ed-service-name">Lentes de contacto</span>
-                  <span className="home-ed-service-arrow">Explorar &rarr;</span>
-                </div>
-                <p className="home-ed-service-caption">
-                  Marcas originales con adaptación validada por especialista.
-                </p>
-              </button>
-            </div>
+                }
+              }
+            ].map((service, idx) => (
+              <div key={service.id} className="wp-service-wrapper">
+                <Reveal 
+                  className="wp-service-card"
+                  delay={idx * 0.1}
+                  onClick={service.action}
+                >
+                  <div className="wp-service-img-area">
+                    <img src={service.img} alt={service.title} className="wp-service-img" width="400" height="300" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="wp-service-name-strip">
+                    <span className="wp-service-name">{service.title}</span>
+                  </div>
+                </Reveal>
+              </div>
+            ))}
+          </div>
         </section>
 
-        {/* 5. ZEISS Full-Bleed Edge-to-Edge 5-Panel Band — Solid Deep Navy #16223f */}
-        <section id="calidad-micas" className="home-ed-zeiss">
-          <div className="home-ed-zeiss-header">
-            <span className="home-ed-eyebrow home-ed-eyebrow--dark">Tecnología óptica ZEISS</span>
-            <h2 className="home-ed-section-h2 home-ed-section-h2--dark">
-              ¿Por qué importa la calidad de tus micas?
-            </h2>
-            <p className="home-ed-zeiss-desc">
-              Ingeniería alemana ZEISS para mayor nitidez, protección visual y durabilidad diaria.
+        {/* Franja educativa: Calidad de micas / Tecnología ZEISS */}
+        <section id="calidad-micas" className="wp-zeiss-quality-strip">
+          <div className="wp-zeiss-quality-container">
+            <span className="wp-zeiss-eyebrow">Calidad y Precisión Óptica</span>
+            <h2 className="wp-zeiss-title">¿Por qué importa la calidad de tus micas?</h2>
+            <p className="wp-zeiss-desc">
+              No todas las micas son iguales. Unas buenas micas te dan visión más nítida, menos reflejos molestos, protección contra la luz azul y mayor durabilidad ante el uso diario.
             </p>
-            <div className="home-ed-zeiss-cta-wrap">
-              <a
-                href="/micas#cotizador-micas"
-                className="home-ed-btn-primary home-ed-btn-primary--light"
+            <p className="wp-zeiss-backing">
+              Por eso trabajamos con micas <strong>ZEISS</strong>, tecnología óptica alemana de precisión diseñada para ofrecer máxima transparencia y confort visual.
+            </p>
+
+            <div className="zeiss-tech-grid">
+              <div className="zeiss-tech-card">
+                <div className="zeiss-tech-imgwrap">
+                  <img src={zeissBlueGuardImg} alt="ZEISS BlueGuard" loading="lazy" decoding="async" width="300" height="200" />
+                </div>
+                <div className="zeiss-tech-cbody">
+                  <h3 className="zeiss-tech-title">ZEISS BlueGuard</h3>
+                  <p className="zeiss-tech-desc">Filtra la luz azul de pantallas; menos fatiga visual.</p>
+                </div>
+              </div>
+
+              <div className="zeiss-tech-card">
+                <div className="zeiss-tech-imgwrap">
+                  <img src={zeissPhotoFusionImg} alt="ZEISS PhotoFusion X" loading="lazy" decoding="async" width="300" height="200" />
+                </div>
+                <div className="zeiss-tech-cbody">
+                  <h3 className="zeiss-tech-title">ZEISS PhotoFusion X</h3>
+                  <p className="zeiss-tech-desc">Fotocromático: se oscurece al sol y se aclara en interiores.</p>
+                </div>
+              </div>
+
+              <div className="zeiss-tech-card">
+                <div className="zeiss-tech-imgwrap">
+                  <img src={zeissDuraVisionImg} alt="ZEISS DuraVision" loading="lazy" decoding="async" width="300" height="200" />
+                </div>
+                <div className="zeiss-tech-cbody">
+                  <h3 className="zeiss-tech-title">ZEISS DuraVision</h3>
+                  <p className="zeiss-tech-desc">Antirreflejante premium: más nitidez, menos reflejos, más resistencia.</p>
+                </div>
+              </div>
+
+              <div className="zeiss-tech-card">
+                <div className="zeiss-tech-imgwrap">
+                  <img src={zeissSmartLifeImg} alt="ZEISS Progresivo" loading="lazy" decoding="async" width="300" height="200" />
+                </div>
+                <div className="zeiss-tech-cbody">
+                  <h3 className="zeiss-tech-title">ZEISS Progresivo</h3>
+                  <p className="zeiss-tech-desc">Visión clara en todo lugar, adaptada a tu edad y tu día digital.</p>
+                </div>
+              </div>
+
+              <div className="zeiss-tech-card">
+                <div className="zeiss-tech-imgwrap">
+                  <img src={zeissUVProtectImg} alt="ZEISS UVProtect" loading="lazy" decoding="async" width="300" height="200" />
+                </div>
+                <div className="zeiss-tech-cbody">
+                  <h3 className="zeiss-tech-title">ZEISS UVProtect</h3>
+                  <p className="zeiss-tech-desc">Protección UV total en lentes transparentes.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="zeiss-tech-cta-wrap">
+              <a 
+                href="/micas#cotizador-micas" 
+                className="wp-zeiss-cta-btn"
                 onClick={(e) => {
                   e.preventDefault();
                   setCurrentPath('/micas');
@@ -3316,31 +3268,11 @@ function App() {
                 Elegir mis micas
               </a>
             </div>
-          </div>
 
-          <div className="home-ed-zeiss-grid">
-            {[
-              { slot: 'home-zeiss-01', title: 'ZEISS BlueGuard', desc: 'Filtra luz azul de pantallas y reduce fatiga.', img: zeissBlueGuardImg },
-              { slot: 'home-zeiss-02', title: 'ZEISS PhotoFusion X', desc: 'Se oscurece al sol y se aclara en interiores.', img: zeissPhotoFusionImg },
-              { slot: 'home-zeiss-03', title: 'ZEISS DuraVision', desc: 'Antirreflejante de máxima nitidez y resistencia.', img: zeissDuraVisionImg },
-              { slot: 'home-zeiss-04', title: 'ZEISS Progresivo', desc: 'Enfoque continuo de lejos, intermedia y cerca.', img: zeissSmartLifeImg },
-              { slot: 'home-zeiss-05', title: 'ZEISS UVProtect', desc: 'Protección UV total en micas transparentes.', img: zeissUVProtectImg }
-            ].map((item) => (
-              <div key={item.slot} className="home-ed-zeiss-item" data-photo-slot={item.slot}>
-                <div className="home-ed-zeiss-photo">
-                  <img src={item.img} alt={item.title} loading="lazy" decoding="async" width="480" height="360" />
-                </div>
-                <div className="home-ed-zeiss-caption">
-                  <h3 className="home-ed-zeiss-item-title">{item.title}</h3>
-                  <p className="home-ed-zeiss-item-desc">{item.desc}</p>
-                </div>
-              </div>
-            ))}
+            <p className="zeiss-tech-credit">
+              Imágenes y marca ZEISS usadas con autorización. © Carl Zeiss.
+            </p>
           </div>
-
-          <p className="home-ed-zeiss-credit">
-            Imágenes y marca ZEISS usadas con autorización. © Carl Zeiss.
-          </p>
         </section>
 
 
@@ -3633,83 +3565,58 @@ function App() {
           />
         </LazySection>
 
-        {/* 8. Editorial Location & Real Clinic Showcase (Photo slot: home-tienda-showroom) */}
-        <section id="contacto" className="home-ed-location">
-          <div className="home-ed-location-grid">
-            <div className="home-ed-location-info">
-              <span className="home-ed-eyebrow">Ubicación · Chapalita, Zapopan</span>
-              <h2 className="home-ed-section-h2">Visítanos hoy mismo</h2>
-
-              <div className="home-ed-location-list">
-                <div className="home-ed-location-row">
-                  <span className="home-ed-location-label">Dirección</span>
-                  <p className="home-ed-location-value">
-                    {settings.contact_location || 'Av. Guadalupe 1296, Jardines de San Ignacio, 45040 Zapopan, Jal.'}
-                  </p>
-                </div>
-
-                <div className="home-ed-location-row">
-                  <span className="home-ed-location-label">WhatsApp</span>
-                  <p className="home-ed-location-value">
-                    {formatWhatsappNumber(settings.contact_whatsapp)}
-                  </p>
-                </div>
-
-                <div className="home-ed-location-row">
-                  <span className="home-ed-location-label">Horarios</span>
-                  <p className="home-ed-location-value">
-                    Lunes a Viernes: 10:00 AM - 8:00 PM<br />
-                    Sábados: 10:00 AM - 5:00 PM
-                  </p>
+        <section id="contacto" className="location-section">
+          <div className="location-grid">
+            <div className="location-info">
+              <span className="hero-eyebrow">Ubicación</span>
+              <h2 className="section-title">Visítanos hoy mismo</h2>
+              <div className="info-item">
+                <div className="info-icon"><MapPin /></div>
+                <div>
+                  <h3>Dirección</h3>
+                  <p>{settings.contact_location || 'Av. Guadalupe 1296, Jardines de San Ignacio, 45040 Zapopan, Jal.'}</p>
                 </div>
               </div>
-
-              <div className="home-ed-location-actions">
-                <button
-                  type="button"
-                  className="home-ed-btn-primary"
-                  onClick={() => handleOpenBooking()}
-                >
-                  Agendar Cita
-                </button>
-                <a
-                  href="https://www.google.com/maps/place/%C3%93ptica+Lensique/@20.6662272,-103.4069055,981m/data=!3m1!1e3!4m6!3m5!1s0x8428af9d3c6568e9:0x7110d24fa99f3680!8m2!3d20.6662272!4d-103.4043306!16s%2Fg%2F11yg0p0y92"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="home-ed-link-secondary"
-                >
-                  Ver en Google Maps
-                </a>
+              <div className="info-item">
+                <div className="info-icon"><MessageCircle /></div>
+                <div>
+                  <h3>WhatsApp</h3>
+                  <p>{formatWhatsappNumber(settings.contact_whatsapp)}</p>
+                </div>
+              </div>
+              <div className="info-item">
+                <div className="info-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                <div>
+                  <h3>Horarios</h3>
+                  <p>Lunes a Viernes: 10:00 AM - 8:00 PM<br/>Sábados: 10:00 AM - 5:00 PM</p>
+                </div>
+              </div>
+              <button 
+                className="btn btn-primary" 
+                onClick={() => handleOpenBooking()}
+                style={{ marginTop: '20px' }}
+              >
+                Agendar Cita
+              </button>
+            </div>
+            <div className="location-visual map-container">
+              <iframe 
+                title="Ubicación de Óptica Lensique en Zapopan"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.3776262453664!2d-103.4009712850734!3d20.65431698620248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428ae7d4a46a489%3A0x6b8f75c6c06b29f!2sAv.%20Guadalupe%201296%2C%20Chapalita%2C%2044500%20Guadalajara%2C%20Jal.%2C%20Mexico!5e0!3m2!1sen!2sus!4v1711949100000!5m2!1sen!2sus"
+                width="100%" 
+                height="100%" 
+                style={{ border: 0 }} 
+                allowFullScreen={true} 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                className="location-map-frame"
+              ></iframe>
+              <div className="map-overlay-badge">
+                Jardines de San Ignacio
+                </div>
               </div>
             </div>
-
-            <div className="home-ed-location-visuals">
-              <div className="home-ed-showroom-photo" data-photo-slot="home-tienda-showroom">
-                <img
-                  src={homeShowroomTiendaImg}
-                  alt="Interior y showroom de Óptica Lensique en Zapopan"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="home-ed-map-frame-wrap">
-                <iframe
-                  title="Ubicación de Óptica Lensique en Zapopan"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.3776262453664!2d-103.4009712850734!3d20.65431698620248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428ae7d4a46a489%3A0x6b8f75c6c06b29f!2sAv.%20Guadalupe%201296%2C%20Chapalita%2C%2044500%20Guadalajara%2C%20Jal.%2C%20Mexico!5e0!3m2!1sen!2sus!4v1711949100000!5m2!1sen!2sus"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen={true}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="home-ed-map-frame"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
 
           {selectedServiceInfo && (
             <React.Suspense fallback={null}>
@@ -3736,7 +3643,7 @@ function App() {
             </React.Suspense>
           )}
 
-                  </div>
+                  </>
             )}
                 </>
               );
@@ -3855,7 +3762,7 @@ function App() {
             
             <div className="footer-bottom">
               <div className="footer-bottom-left">
-                <span className="footer-region">México</span>
+                <span className="footer-region">🇲🇽 México</span>
                 <span>&copy; {new Date().getFullYear()} Óptica Lensique.</span>
               </div>
               <div className="footer-bottom-links">

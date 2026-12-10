@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Contact Lens Service Page — Editorial Unificado (Óptica Lensique)
-   Palette: Navy #16223f · Cream #f7f3ec · Gold Accent #9a7b3e (Zero Gradients)
+   Contact Lens Service Page — Luxury Editorial Minimalism (Óptica Lensique)
+   Reference: Oliver Peoples / Ace & Tate · Pure Whitespace · Zero Boxes/Dividers
+   Palette: Navy #16223f · Cream #f7f3ec · Muted Gold #b8a484 / #8f7a55
    ========================================================================== */
 
 .cl-page {
@@ -9,99 +10,89 @@
   background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.65;
+  line-height: 1.75;
   overflow-x: hidden;
   padding-top: 96px;
+}
+
+.cl-page strong {
+  font-weight: 500;
+  color: #16223f;
 }
 
 .cl-container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
 }
 
+/* Narrow editorial reading column (~640px) */
 .cl-container-sm {
-  max-width: 840px;
+  max-width: 688px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 /* --------------------------------------------------------------------------
-   Hero Section (Solid Cream · Playfair Display · Protagonist Photo)
+   Hero Section (Generous Cream Canvas · Protagonist Photo · Narrow Text)
    -------------------------------------------------------------------------- */
 .cl-hero {
-  padding: 76px 0 84px;
+  padding: 96px 0 112px;
   background-color: #f7f3ec;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
   text-align: center;
 }
 
 .cl-badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 0;
-  background-color: transparent;
-  color: #7b602d;
-  font-size: 12.5px;
-  font-weight: 600;
-  border-radius: 0;
-  margin-bottom: 18px;
-  letter-spacing: 0.1em;
+  background: transparent;
+  color: #8f7a55;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  border: none;
-}
-
-.cl-badge::before {
-  content: '';
-  display: inline-block;
-  width: 22px;
-  height: 1px;
-  background-color: #9a7b3e;
-  flex-shrink: 0;
+  margin-bottom: 24px;
 }
 
 .cl-hero-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(36px, 5vw, 58px);
+  font-size: clamp(38px, 5vw, 62px);
   font-weight: 400;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.06;
   color: #16223f;
-  margin: 0 0 14px;
+  max-width: 780px;
+  margin: 0 auto 18px;
 }
 
 .cl-hero-subtitle {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-size: clamp(19px, 2.2vw, 24px);
   font-weight: 400;
-  color: #7b602d;
+  color: #8f7a55;
   font-style: italic;
-  margin: 0 0 26px;
-  letter-spacing: -0.005em;
+  max-width: 640px;
+  margin: 0 auto 28px;
 }
 
 .cl-hero-intro {
-  font-size: 17.5px;
-  color: #2c374b;
-  max-width: 740px;
-  margin: 0 auto 36px;
-  line-height: 1.68;
+  font-size: 16.5px;
+  color: #3a4454;
+  max-width: 640px;
+  margin: 0 auto 44px;
+  line-height: 1.78;
   font-weight: 400;
-}
-
-.cl-hero-intro strong {
-  color: #16223f;
-  font-weight: 600;
 }
 
 .cl-hero-actions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: 56px;
+  margin-bottom: 72px;
 }
 
 .cl-btn {
@@ -109,11 +100,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 15px 28px;
-  border-radius: 3px;
-  font-size: 15px;
+  padding: 15px 30px;
+  border-radius: 2px;
+  font-size: 14.5px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
@@ -134,21 +125,21 @@
 }
 
 .cl-btn-secondary {
-  background-color: #1f5c3e;
-  color: #ffffff;
-  border-color: #1f5c3e;
+  background-color: transparent;
+  color: #16223f;
+  border: 1px solid rgba(22, 34, 63, 0.28);
 }
 
 .cl-btn-secondary:hover {
-  background-color: #174931;
-  border-color: #174931;
-  color: #ffffff;
+  background-color: #16223f;
+  border-color: #16223f;
+  color: #f7f3ec;
 }
 
 .cl-btn-outline {
   background-color: transparent;
   color: #16223f;
-  border: 1px solid rgba(22, 34, 63, 0.34);
+  border: 1px solid rgba(22, 34, 63, 0.28);
 }
 
 .cl-btn-outline:hover {
@@ -160,11 +151,8 @@
 .cl-hero-image-wrap {
   max-width: 1040px;
   margin: 0 auto;
-  border-radius: 2px;
   overflow: hidden;
-  box-shadow: none;
   background-color: #ebe4d8;
-  border: 1px solid rgba(22, 34, 63, 0.12);
 }
 
 .cl-hero-image {
@@ -176,45 +164,32 @@
 }
 
 /* --------------------------------------------------------------------------
-   Section Common
+   Section Rhythm (Generous Whitespace · Zero Borders · 640px Reading Measure)
    -------------------------------------------------------------------------- */
 .cl-section {
-  padding: 88px 0;
+  padding: 112px 0;
   position: relative;
   background-color: #ffffff;
 }
 
 .cl-section-alt {
   background-color: #f7f3ec;
-  border-top: 1px solid rgba(22, 34, 63, 0.12);
-  border-bottom: 1px solid rgba(22, 34, 63, 0.12);
 }
 
 .cl-section-header {
   text-align: center;
-  max-width: 740px;
-  margin: 0 auto 56px;
+  max-width: 640px;
+  margin: 0 auto 72px;
 }
 
 .cl-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
-  font-weight: 600;
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #7b602d;
-  margin-bottom: 12px;
-}
-
-.cl-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 20px;
-  height: 1px;
-  background-color: #9a7b3e;
-  flex-shrink: 0;
+  letter-spacing: 0.14em;
+  color: #8f7a55;
+  margin-bottom: 16px;
 }
 
 .cl-section-title {
@@ -223,41 +198,34 @@
   font-weight: 400;
   color: #16223f;
   letter-spacing: -0.015em;
-  line-height: 1.15;
-  margin: 0 0 16px;
+  line-height: 1.14;
+  margin: 0 0 20px;
 }
 
 .cl-section-desc {
-  font-size: 16.5px;
-  color: #475569;
-  margin: 0;
-  line-height: 1.65;
+  font-size: 16px;
+  color: #4b5565;
+  margin: 0 auto;
+  max-width: 600px;
+  line-height: 1.78;
 }
 
 /* --------------------------------------------------------------------------
-   Guía: Cómo ponerte los lentes (Visual Triad + Step Timeline)
+   Guía: Cómo ponerte los lentes (Borderless Photos + Large Serif Numerals)
    -------------------------------------------------------------------------- */
 .cl-visual-steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-bottom: 56px;
+  gap: 44px;
+  margin-bottom: 96px;
 }
 
 .cl-visual-step-card {
-  background-color: transparent;
-  border-radius: 2px;
-  overflow: hidden;
+  background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
   box-shadow: none;
-  transition: border-color 180ms ease;
   display: flex;
   flex-direction: column;
-}
-
-.cl-visual-step-card:hover {
-  border-bottom-color: #9a7b3e;
 }
 
 .cl-visual-step-img-box {
@@ -265,7 +233,7 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background-color: #ebe4d8;
-  border-radius: 2px;
+  margin-bottom: 24px;
 }
 
 .cl-visual-step-img {
@@ -276,228 +244,178 @@
 }
 
 .cl-visual-step-body {
-  padding: 20px 4px 24px;
+  padding: 0;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
 }
 
 .cl-visual-step-num {
-  font-size: 12px;
-  font-weight: 600;
-  color: #7b602d;
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
-  text-transform: uppercase;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: #b8a484;
+  line-height: 1;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
 }
 
 .cl-visual-step-heading {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 21px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   line-height: 1.25;
 }
 
 .cl-visual-step-text {
-  font-size: 14.5px;
-  color: #475569;
-  line-height: 1.65;
+  font-size: 15px;
+  color: #4b5565;
+  line-height: 1.75;
   margin: 0;
 }
 
+/* Narrow 640px editorial sequence for the 7 detailed steps — zero box, zero lines */
 .cl-steps-accordion-box {
-  background: #ffffff;
-  border-radius: 3px;
-  padding: 40px 44px;
-  border: 1px solid rgba(22, 34, 63, 0.14);
+  background: transparent;
+  border: none;
   box-shadow: none;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .cl-steps-list-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 24px;
+  font-size: clamp(24px, 2.8vw, 32px);
   font-weight: 400;
   color: #16223f;
-  margin: 0 0 28px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  margin: 0 0 44px;
+  text-align: left;
 }
 
 .cl-steps-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 36px;
 }
 
 .cl-step-item {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.1);
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 0;
+  border: none;
 }
 
-.cl-step-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
+/* Large, thin Playfair serif numeral — NO square box */
 .cl-step-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 3px;
-  background: #f7f3ec;
-  color: #7b602d;
-  font-size: 13.5px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 1px solid rgba(154, 123, 62, 0.32);
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 0.95;
+  color: #b8a484;
+  letter-spacing: -0.02em;
+  padding-top: 2px;
 }
 
 .cl-step-content {
-  font-size: 15.5px;
-  color: #2c374b;
-  line-height: 1.65;
-  padding-top: 4px;
+  font-size: 16px;
+  color: #3a4454;
+  line-height: 1.78;
+  padding-top: 0;
 }
 
-.cl-step-content strong {
-  color: #16223f;
-  font-weight: 600;
-}
-
+/* Editorial italic note with discreet left line — NO colored callout box */
 .cl-step-callout {
-  margin-top: 10px;
-  padding: 12px 16px;
-  background-color: #f7f3ec;
-  border-radius: 2px;
-  font-size: 13.5px;
-  color: #2c374b;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-left: 2px solid #9a7b3e;
+  margin: 16px 0 0;
+  padding: 2px 0 2px 18px;
+  background: transparent;
+  border: none;
+  border-left: 1.5px solid #c4b08e;
+  border-radius: 0;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 15.5px;
+  color: #4b5565;
+  line-height: 1.65;
 }
 
 /* --------------------------------------------------------------------------
-   Guía: Cómo quitártelos (5 Steps Editorial Rule Grid)
+   Guía: Cómo quitártelos (5 Steps · Large Thin Serif Numerals · Zero Borders)
    -------------------------------------------------------------------------- */
 .cl-remove-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
+  gap: 36px;
 }
 
 .cl-remove-card {
   background: transparent;
-  border-radius: 0;
-  padding: 22px 4px 12px;
   border: none;
-  border-top: 1px solid rgba(22, 34, 63, 0.18);
   box-shadow: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  transition: border-color 180ms ease;
-}
-
-.cl-remove-card:hover {
-  border-top-color: #9a7b3e;
 }
 
 .cl-remove-num {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 28px;
+  font-size: 42px;
   font-weight: 400;
-  color: #7b602d;
+  color: #b8a484;
   line-height: 1;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
 }
 
 .cl-remove-text {
-  font-size: 14.5px;
-  color: #2c374b;
-  line-height: 1.6;
+  font-size: 15px;
+  color: #3a4454;
+  line-height: 1.74;
   margin: 0;
 }
 
-.cl-remove-text strong {
-  color: #16223f;
-  font-weight: 600;
-}
-
 /* --------------------------------------------------------------------------
-   Higiene y Cuidado (Sí vs No + Image)
+   Higiene y Cuidado (Pure Editorial Columns · Zero Colored Boxes)
    -------------------------------------------------------------------------- */
 .cl-hygiene-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: stretch;
-  margin-bottom: 40px;
+  gap: 72px;
+  max-width: 960px;
+  margin: 0 auto 72px;
+  align-items: start;
 }
 
 .cl-hygiene-card {
-  border-radius: 3px;
-  padding: 36px 32px;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  background-color: #ffffff;
-}
-
-.cl-hygiene-card.yes {
-  border-top: 2px solid #1f5c3e;
-}
-
-.cl-hygiene-card.no {
-  border-top: 2px solid #991b1b;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .cl-hygiene-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.cl-hygiene-icon-wrap {
-  width: 36px;
-  height: 36px;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cl-hygiene-card.yes .cl-hygiene-icon-wrap {
-  background-color: #f0f7f2;
-  color: #1f5c3e;
-  border: 1px solid rgba(31, 92, 62, 0.25);
-}
-
-.cl-hygiene-card.no .cl-hygiene-icon-wrap {
-  background-color: #fdf2f2;
-  color: #991b1b;
-  border: 1px solid rgba(153, 27, 27, 0.25);
+  margin-bottom: 28px;
 }
 
 .cl-hygiene-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 26px;
+  font-weight: 400;
   margin: 0;
-}
-
-.cl-hygiene-card.yes .cl-hygiene-title {
   color: #16223f;
 }
 
 .cl-hygiene-card.no .cl-hygiene-title {
-  color: #7f1d1d;
+  color: #16223f;
 }
 
 .cl-hygiene-list {
@@ -506,110 +424,90 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 22px;
 }
 
 .cl-hygiene-list li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #2c374b;
+  gap: 14px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #3a4454;
 }
 
 .cl-hygiene-bullet {
   flex-shrink: 0;
-  margin-top: 2px;
-  font-weight: 700;
-}
-
-.cl-hygiene-card.yes .cl-hygiene-bullet {
-  color: #1f5c3e;
-}
-
-.cl-hygiene-card.no .cl-hygiene-bullet {
-  color: #991b1b;
+  color: #b8a484;
+  font-weight: 400;
 }
 
 .cl-hygiene-image-box {
-  border-radius: 2px;
-  overflow: hidden;
+  max-width: 960px;
+  margin: 0 auto;
+  border: none;
   box-shadow: none;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  margin-top: 28px;
+  background: transparent;
 }
 
 .cl-hygiene-image {
   width: 100%;
   height: auto;
   display: block;
-  max-height: 440px;
+  max-height: 460px;
   object-fit: cover;
 }
 
 .cl-hygiene-caption {
-  padding: 14px 20px;
-  background-color: #ffffff;
-  font-size: 13.5px;
-  color: #475569;
-  text-align: center;
-  border-top: 1px solid rgba(22, 34, 63, 0.1);
+  margin: 18px auto 0;
+  max-width: 640px;
+  padding: 2px 0 2px 18px;
+  border-left: 1.5px solid #c4b08e;
+  background: transparent;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 15.5px;
+  color: #4b5565;
+  text-align: left;
+  line-height: 1.65;
 }
 
 /* --------------------------------------------------------------------------
-   Señales de Alerta (Flat Editorial Notice · Zero Gradient)
+   Señales de Alerta (Editorial Italic Note · Discreet Left Line · Zero Box)
    -------------------------------------------------------------------------- */
 .cl-alert-card {
-  background-color: #f7f3ec;
-  border-radius: 3px;
-  padding: 36px 40px;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  border-left: 3px solid #9a7b3e;
+  background: transparent;
+  border: none;
+  border-left: 1.5px solid #c4b08e;
+  border-radius: 0;
+  padding: 4px 0 4px 28px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
   box-shadow: none;
 }
 
 .cl-alert-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  max-width: 680px;
-}
-
-.cl-alert-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 3px;
-  background-color: #16223f;
-  color: #d2b476;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  display: block;
+  max-width: 640px;
 }
 
 .cl-alert-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 23px;
+  font-weight: 400;
+  font-style: italic;
   color: #16223f;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 
 .cl-alert-text {
-  font-size: 15px;
-  color: #2c374b;
-  line-height: 1.65;
+  font-size: 16px;
+  font-style: italic;
+  color: #3a4454;
+  line-height: 1.75;
   margin: 0;
-}
-
-.cl-alert-text strong {
-  color: #16223f;
-  font-weight: 600;
 }
 
 .cl-alert-action {
@@ -617,21 +515,20 @@
 }
 
 /* --------------------------------------------------------------------------
-   Tipos que manejamos
+   Tipos que manejamos (Borderless Photo + Whitespace Separated List)
    -------------------------------------------------------------------------- */
 .cl-types-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
+  gap: 64px;
+  align-items: start;
 }
 
 .cl-types-visual-wrap {
-  border-radius: 2px;
-  overflow: hidden;
+  border: none;
   box-shadow: none;
-  border: 1px solid rgba(22, 34, 63, 0.12);
   background: #ebe4d8;
+  overflow: hidden;
 }
 
 .cl-types-img {
@@ -644,256 +541,222 @@
 .cl-types-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  border-top: 1px solid rgba(22, 34, 63, 0.14);
+  gap: 32px;
+  border: none;
 }
 
 .cl-type-card {
   background: transparent;
-  border-radius: 0;
-  padding: 20px 4px;
   border: none;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
+  padding: 0;
   box-shadow: none;
-  transition: border-color 180ms ease;
-}
-
-.cl-type-card:hover {
-  border-bottom-color: #9a7b3e;
 }
 
 .cl-type-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .cl-type-desc {
-  font-size: 14.5px;
-  color: #475569;
+  font-size: 15px;
+  color: #4b5565;
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.75;
+  max-width: 540px;
 }
 
 /* --------------------------------------------------------------------------
-   Por qué la adaptación con optometrista
+   Por qué la adaptación con optometrista (Pure Whitespace · No Boxes)
    -------------------------------------------------------------------------- */
 .cl-doctor-box {
-  background: #ffffff;
-  border-radius: 3px;
-  padding: 52px 48px;
-  border: 1px solid rgba(22, 34, 63, 0.14);
+  background: transparent;
+  border: none;
+  padding: 0;
   box-shadow: none;
 }
 
 .cl-doctor-lead {
-  font-size: 18px;
-  color: #2c374b;
-  line-height: 1.7;
-  max-width: 800px;
-  margin: 0 auto 44px;
+  font-size: 17px;
+  color: #3a4454;
+  line-height: 1.78;
+  max-width: 640px;
+  margin: 0 auto 64px;
   text-align: center;
-}
-
-.cl-doctor-lead strong {
-  color: #16223f;
 }
 
 .cl-metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 48px;
 }
 
 .cl-metric-card {
-  background: #f7f3ec;
-  border-radius: 3px;
-  padding: 28px 24px;
-  border: 1px solid rgba(22, 34, 63, 0.1);
+  background: transparent;
+  border: none;
+  padding: 0;
   text-align: left;
 }
 
 .cl-metric-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 3px;
-  background-color: #ffffff;
-  border: 1px solid rgba(154, 123, 62, 0.3);
-  color: #7b602d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 0 16px;
+  color: #8f7a55;
+  display: inline-flex;
+  margin-bottom: 18px;
 }
 
 .cl-metric-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 19px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 
 .cl-metric-desc {
-  font-size: 14.5px;
-  color: #475569;
-  line-height: 1.6;
+  font-size: 15px;
+  color: #4b5565;
+  line-height: 1.75;
   margin: 0;
 }
 
 /* --------------------------------------------------------------------------
-   Cómo funciona (4 pasos) + Garantía Lensique
+   Cómo funciona (4 pasos) + Garantía Lensique (Italic Editorial Note)
    -------------------------------------------------------------------------- */
 .cl-workflow-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-bottom: 44px;
+  gap: 40px;
+  margin-bottom: 64px;
 }
 
 .cl-workflow-card {
   background: transparent;
-  border-radius: 0;
-  padding: 24px 4px 12px;
   border: none;
-  border-top: 1px solid rgba(22, 34, 63, 0.18);
+  padding: 0;
   box-shadow: none;
-  position: relative;
 }
 
 .cl-workflow-step-num {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 28px;
+  font-size: 42px;
   font-weight: 400;
-  color: #7b602d;
+  color: #b8a484;
   line-height: 1;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .cl-workflow-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 19px;
-  font-weight: 500;
+  font-size: 21px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   line-height: 1.25;
 }
 
 .cl-workflow-desc {
-  font-size: 14px;
-  color: #475569;
+  font-size: 14.5px;
+  color: #4b5565;
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.74;
 }
 
 .cl-guarantee-banner {
-  background-color: #f7f3ec;
-  border-radius: 3px;
-  padding: 24px 32px;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  border-left: 3px solid #9a7b3e;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  text-align: center;
+  background: transparent;
+  border: none;
+  border-left: 1.5px solid #c4b08e;
+  border-radius: 0;
+  padding: 4px 0 4px 24px;
+  text-align: left;
 }
 
 .cl-guarantee-text {
-  font-size: 15.5px;
-  color: #16223f;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #3a4454;
   margin: 0;
-  font-weight: 400;
-}
-
-.cl-guarantee-text strong {
-  font-weight: 600;
-  color: #16223f;
+  line-height: 1.7;
 }
 
 /* --------------------------------------------------------------------------
-   Marcas
+   Marcas (Quiet Typographic Index — Zero Pill Chips)
    -------------------------------------------------------------------------- */
 .cl-brands-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 20px 36px;
   flex-wrap: wrap;
-  margin-top: 32px;
+  max-width: 780px;
+  margin: 40px auto 0;
 }
 
 .cl-brand-chip {
-  padding: 11px 22px;
-  background: #ffffff;
-  border-radius: 3px;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: #16223f;
-  border: 1px solid rgba(22, 34, 63, 0.18);
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   box-shadow: none;
-  transition: border-color 180ms ease, color 180ms ease;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: #16223f;
+  transition: color 180ms ease;
 }
 
 .cl-brand-chip:hover {
-  border-color: #9a7b3e;
-  color: #7b602d;
+  color: #8f7a55;
 }
 
 /* --------------------------------------------------------------------------
-   FAQ Accordion (Clean Editorial Hairlines)
+   FAQ Accordion (Narrow 640px Column · Whitespace Separation · Zero Lines)
    -------------------------------------------------------------------------- */
 .cl-faq-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  max-width: 820px;
+  gap: 24px;
+  max-width: 640px;
   margin: 0 auto;
-  border-top: 1px solid rgba(22, 34, 63, 0.16);
+  border: none;
 }
 
 .cl-faq-item {
   background: transparent;
-  border-radius: 0;
   border: none;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.16);
   box-shadow: none;
-  overflow: hidden;
-  transition: border-color 180ms ease;
-}
-
-.cl-faq-item.open {
-  border-bottom-color: #9a7b3e;
 }
 
 .cl-faq-btn {
   width: 100%;
-  padding: 22px 4px;
+  padding: 10px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   background: none;
   border: none;
   text-align: left;
   cursor: pointer;
-  font-size: 17px;
-  font-weight: 500;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 21px;
+  font-weight: 400;
   color: #16223f;
+  line-height: 1.35;
   transition: color 160ms ease;
 }
 
 .cl-faq-btn:hover {
-  color: #7b602d;
+  color: #8f7a55;
 }
 
 .cl-faq-chevron {
-  color: #7b602d;
+  color: #b8a484;
   flex-shrink: 0;
   transition: transform 180ms ease;
 }
@@ -904,56 +767,56 @@
 }
 
 .cl-faq-body {
-  padding: 0 4px 24px;
-  font-size: 15px;
-  color: #475569;
-  line-height: 1.68;
+  padding: 10px 0 8px;
+  font-size: 15.5px;
+  color: #4b5565;
+  line-height: 1.78;
 }
 
 /* --------------------------------------------------------------------------
-   CTA Final Banner (Solid Navy · Zero Gradient)
+   CTA Final Banner (Full-Bleed Calm Solid Navy · Zero Floating Card Box)
    -------------------------------------------------------------------------- */
 .cl-cta-final {
-  background-color: #ffffff;
-  padding: 64px 0 96px;
+  background-color: #16223f;
+  padding: 112px 24px;
   text-align: center;
-  border-top: none;
+  border: none;
 }
 
 .cl-cta-final-box {
-  background-color: #16223f;
+  background: transparent;
   color: #f7f3ec;
-  border-radius: 3px;
-  padding: 68px 44px;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   box-shadow: none;
-  border-top: 2px solid #9a7b3e;
-  max-width: 1080px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
 .cl-cta-final-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(28px, 3.6vw, 42px);
+  font-size: clamp(30px, 3.8vw, 46px);
   font-weight: 400;
   color: #f7f3ec;
   letter-spacing: -0.015em;
-  line-height: 1.15;
-  margin: 0 0 16px;
+  line-height: 1.14;
+  margin: 0 0 20px;
 }
 
 .cl-cta-final-desc {
-  font-size: 17px;
-  color: rgba(247, 243, 236, 0.84);
-  max-width: 620px;
-  margin: 0 auto 36px;
-  line-height: 1.65;
+  font-size: 16.5px;
+  color: rgba(247, 243, 236, 0.8);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  line-height: 1.75;
 }
 
 .cl-cta-final-actions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
@@ -969,16 +832,23 @@
   color: #16223f;
 }
 
+.cl-cta-final .cl-btn-secondary {
+  color: #f7f3ec;
+  border-color: rgba(247, 243, 236, 0.36);
+}
+
+.cl-cta-final .cl-btn-secondary:hover {
+  background-color: rgba(247, 243, 236, 0.12);
+  border-color: #f7f3ec;
+}
+
 /* --------------------------------------------------------------------------
    Product Carousel Preview
    -------------------------------------------------------------------------- */
 .cl-products-preview {
-  margin-top: 56px;
+  margin-top: 64px;
 }
 
-/* --------------------------------------------------------------------------
-   Carrusel de lentes destacados: Flechas laterales discretas
-   -------------------------------------------------------------------------- */
 .cl-slider-container {
   position: relative;
   width: 100%;
@@ -988,11 +858,11 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 3px;
+  width: 42px;
+  height: 42px;
+  border-radius: 2px;
   background: #ffffff;
-  border: 1px solid rgba(22, 34, 63, 0.22);
+  border: 1px solid rgba(22, 34, 63, 0.16);
   box-shadow: none;
   color: #16223f;
   display: flex;
@@ -1018,43 +888,35 @@
 }
 
 /* --------------------------------------------------------------------------
-   Specialist Adaptation & Validation Grid
+   Specialist Adaptation & Validation Grid (Pure Whitespace · Zero Borders)
    -------------------------------------------------------------------------- */
 .cl-specialist-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 36px;
+  gap: 52px;
+  margin-top: 24px;
 }
 
 .cl-specialist-card {
   background: transparent;
   border: none;
-  border-top: 1px solid rgba(22, 34, 63, 0.18);
-  border-radius: 0;
-  padding: 26px 4px 10px;
+  padding: 0;
   box-shadow: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .cl-specialist-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 3px;
-  background: #f7f3ec;
-  border: 1px solid rgba(154, 123, 62, 0.28);
-  color: #7b602d;
+  color: #8f7a55;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  margin-bottom: 4px;
 }
 
 .cl-specialist-card h3 {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 400;
   color: #16223f;
   margin: 0;
   line-height: 1.25;
@@ -1062,27 +924,26 @@
 
 .cl-specialist-card p {
   font-size: 15px;
-  color: #475569;
-  line-height: 1.65;
+  color: #4b5565;
+  line-height: 1.78;
   margin: 0;
 }
 
 /* --------------------------------------------------------------------------
-   Diarios vs Mensuales Comparison
+   Diarios vs Mensuales Comparison (Two Quiet Editorial Columns · Zero Boxes)
    -------------------------------------------------------------------------- */
 .cl-compare-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-  margin-top: 36px;
+  gap: 64px;
+  max-width: 960px;
+  margin: 0 auto 72px;
 }
 
 .cl-compare-card {
-  background: #ffffff;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  border-top: 2px solid #16223f;
-  border-radius: 3px;
-  padding: 34px 32px;
+  background: transparent;
+  border: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1090,7 +951,7 @@
 
 .cl-compare-card h3 {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 400;
   color: #16223f;
   margin: 0;
@@ -1101,15 +962,11 @@
 
 .cl-compare-tag {
   display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #7b602d;
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
-  align-self: flex-start;
+  color: #8f7a55;
 }
 
 .cl-compare-list {
@@ -1118,121 +975,115 @@
   margin: 6px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .cl-compare-list li {
-  font-size: 15px;
-  color: #2c374b;
+  font-size: 15.5px;
+  color: #3a4454;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  line-height: 1.55;
+  gap: 12px;
+  line-height: 1.72;
 }
 
 /* --------------------------------------------------------------------------
-   Online Purchase Highlight Box (Solid Cream · Zero Gradient)
+   Online Purchase Editorial Callout (Open Typography · Zero Box)
    -------------------------------------------------------------------------- */
 .cl-online-box {
-  background-color: #f7f3ec;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  border-left: 3px solid #9a7b3e;
-  border-radius: 3px;
-  padding: 36px 40px;
+  background: transparent;
+  border: none;
+  border-left: 1.5px solid #c4b08e;
+  border-radius: 0;
+  padding: 6px 0 6px 28px;
+  max-width: 720px;
+  margin: 64px auto 0 !important;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
 }
 
 .cl-online-text {
-  flex: 1;
-  min-width: 260px;
+  max-width: 640px;
 }
 
 .cl-online-text h3 {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 400;
   color: #16223f;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   line-height: 1.25;
 }
 
 .cl-online-text p {
   font-size: 15.5px;
-  color: #2c374b;
+  color: #3a4454;
   margin: 0;
-  line-height: 1.65;
+  line-height: 1.78;
 }
 
 /* --------------------------------------------------------------------------
-   Location & Map Section (Matches /examen-de-la-vista)
+   Location & Map Section (Open Split · Zero Card Frame)
    -------------------------------------------------------------------------- */
 .cl-location-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  gap: 36px;
-  align-items: stretch;
-  background: #f7f3ec;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  border-radius: 3px;
-  padding: 40px;
+  gap: 64px;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .cl-location-info {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 28px;
   justify-content: center;
 }
 
 .cl-location-item {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 16px;
 }
 
 .cl-location-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 3px;
-  background: #ffffff;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  color: #7b602d;
+  color: #8f7a55;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  padding-top: 2px;
   flex-shrink: 0;
 }
 
 .cl-location-item h3 {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: #16223f;
-  margin: 0 0 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f7a55;
+  margin: 0 0 6px;
 }
 
 .cl-location-item p {
-  font-size: 14.5px;
-  color: #2c374b;
+  font-size: 15.5px;
+  color: #16223f;
   margin: 0;
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 .cl-map-wrap {
-  min-height: 340px;
-  border-radius: 2px;
+  min-height: 360px;
   overflow: hidden;
-  border: 1px solid rgba(22, 34, 63, 0.14);
+  border: none;
   background: #e8e3d9;
 }
 
 .cl-map-frame {
   width: 100%;
   height: 100%;
-  min-height: 340px;
+  min-height: 360px;
   display: block;
 }
 
@@ -1251,18 +1102,21 @@
 @media (max-width: 1024px) {
   .cl-visual-steps-grid {
     grid-template-columns: 1fr;
-    max-width: 540px;
+    max-width: 560px;
     margin-left: auto;
     margin-right: auto;
+    gap: 52px;
   }
   .cl-remove-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
   }
   .cl-workflow-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .cl-types-layout {
     grid-template-columns: 1fr;
+    gap: 44px;
   }
   .cl-metrics-grid {
     grid-template-columns: 1fr;
@@ -1272,13 +1126,19 @@
 @media (max-width: 900px) {
   .cl-specialist-grid {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
   .cl-compare-grid {
     grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .cl-hygiene-split {
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
   .cl-location-grid {
     grid-template-columns: 1fr;
-    padding: 24px;
+    gap: 40px;
   }
 }
 
@@ -1287,84 +1147,44 @@
     padding-top: 88px;
   }
   .cl-section {
-    padding: 60px 0;
+    padding: 72px 0;
+  }
+  .cl-section-header {
+    margin-bottom: 48px;
   }
   .cl-hero {
-    padding: 48px 0 56px;
+    padding: 56px 0 64px;
   }
   .cl-hero-title {
-    font-size: 34px;
-  }
-  .cl-hero-subtitle {
-    font-size: 20px;
-    margin-bottom: 18px;
-  }
-  .cl-hero-intro {
-    font-size: 16px;
-    margin-bottom: 28px;
+    font-size: 36px;
   }
   .cl-hero-actions {
     flex-direction: column;
     width: 100%;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
   }
   .cl-btn {
     width: 100%;
   }
-  .cl-section-title {
-    font-size: 28px;
+  .cl-step-item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
   }
-  .cl-section-desc {
-    font-size: 15.5px;
+  .cl-step-badge {
+    font-size: 32px;
   }
   .cl-remove-grid {
     grid-template-columns: 1fr;
   }
-  .cl-hygiene-split {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .cl-hygiene-card {
-    padding: 24px 20px;
-  }
-  .cl-alert-card {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 24px 20px;
-  }
-  .cl-alert-action {
-    width: 100%;
-  }
   .cl-workflow-grid {
     grid-template-columns: 1fr;
   }
-  .cl-doctor-box {
-    padding: 28px 20px;
-  }
-  .cl-doctor-lead {
-    font-size: 16px;
-  }
-  .cl-online-box {
-    padding: 28px 22px;
-  }
   .cl-cta-final {
-    padding: 40px 0 64px;
-  }
-  .cl-cta-final-box {
-    padding: 44px 22px;
-  }
-  .cl-cta-final-title {
-    font-size: 28px;
-  }
-  .cl-cta-final-desc {
-    font-size: 15.5px;
+    padding: 72px 20px;
   }
   .cl-cta-final-actions {
     flex-direction: column;
     width: 100%;
-  }
-  .cl-steps-accordion-box {
-    padding: 28px 20px;
   }
   .cl-floating-arrow {
     display: none;
@@ -1374,18 +1194,6 @@
 @media (max-width: 375px) {
   .cl-container,
   .cl-container-sm {
-    padding: 0 16px;
-  }
-  .cl-hero-title {
-    font-size: 30px;
-  }
-  .cl-hero-subtitle {
-    font-size: 18px;
-  }
-  .cl-hero-intro {
-    font-size: 15px;
-  }
-  .cl-section-title {
-    font-size: 25px;
+    padding: 0 18px;
   }
 }

@@ -1,8 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Check,
-  X,
-  AlertTriangle,
   ArrowRight,
   ShieldCheck,
   Sparkles,
@@ -167,7 +164,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
           <p className="cl-hero-subtitle">Visión libre, cómoda y con validación de especialista</p>
 
           <p className="cl-hero-intro">
-            Ya sea tu <strong>primera vez con lentes de contacto</strong> o busques renovar tus cajas de marcas originales en Zapopan y Guadalajara, cada ojo tiene su propia geometría y lágrima. En Óptica Lensique combinamos <strong>valoración por optometrista y respaldo oftalmológico</strong> con marcas certificadas para miopía, hipermetropía, <strong>astigmatismo</strong> y <strong>presbicia</strong>, con opción de cotizar y comprar en línea.
+            Ya sea tu primera vez con lentes de contacto o busques renovar tus cajas de marcas originales en Zapopan y Guadalajara, cada ojo tiene su propia geometría y lágrima. En Óptica Lensique combinamos <strong>valoración clínica</strong> y respaldo oftalmológico con marcas certificadas para miopía, hipermetropía, astigmatismo y presbicia, con opción de cotizar y comprar en línea.
           </p>
 
           <div className="cl-hero-actions">
@@ -285,7 +282,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 />
               </div>
               <div className="cl-visual-step-body">
-                <span className="cl-visual-step-num">Paso 01 · Higiene previa</span>
+                <span className="cl-visual-step-num">01</span>
                 <h3 className="cl-visual-step-heading">Lávate y seca bien las manos</h3>
                 <p className="cl-visual-step-text">
                   Usa agua y jabón neutro, y seca bien con una toalla sin pelusa. Es el paso más importante para cuidar tu salud ocular.
@@ -304,7 +301,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 />
               </div>
               <div className="cl-visual-step-body">
-                <span className="cl-visual-step-num">Paso 02 · Posición y orientación</span>
+                <span className="cl-visual-step-num">02</span>
                 <h3 className="cl-visual-step-heading">Revisa forma en la yema</h3>
                 <p className="cl-visual-step-text">
                   Pon el lente en la yema del índice y verifica que no esté al revés: debe parecer un tazón con bordes hacia arriba, no un plato abierto.
@@ -323,7 +320,7 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 />
               </div>
               <div className="cl-visual-step-body">
-                <span className="cl-visual-step-num">Paso 03 · Colocación suave</span>
+                <span className="cl-visual-step-num">03</span>
                 <h3 className="cl-visual-step-heading">Coloca suave y parpadea</h3>
                 <p className="cl-visual-step-text">
                   Sujeta los párpados con suavidad para evitar el parpadeo, acerca el lente despacio hasta tocar el ojo y parpadea para que se acomode naturalmente.
@@ -332,63 +329,62 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
             </div>
           </div>
 
-          {/* Complete 7 Steps Timeline Card */}
+          {/* Complete 7 Steps Editorial Sequence */}
           <div className="cl-steps-accordion-box">
             <h3 className="cl-steps-list-title">
-              <Compass size={22} color="#9a7b3e" />
               <span>Los 7 pasos en detalle</span>
             </h3>
 
             <div className="cl-steps-list">
               <div className="cl-step-item">
-                <div className="cl-step-badge">1</div>
+                <div className="cl-step-badge">01</div>
                 <div className="cl-step-content">
-                  <strong>Lávate y seca bien las manos</strong> con una toalla sin pelusa. Es el paso más importante para evitar transferir residuos al ojo.
+                  Lava y seca bien tus <strong>manos</strong> con una toalla sin pelusa. Es el paso esencial para evitar transferir residuos al ojo.
                 </div>
               </div>
 
               <div className="cl-step-item">
-                <div className="cl-step-badge">2</div>
+                <div className="cl-step-badge">02</div>
                 <div className="cl-step-content">
-                  <strong>Saca el lente</strong> del estuche o blíster con la yema del dedo (nunca con las uñas) y colócalo en la <strong>yema del dedo índice</strong>. Revisa que esté limpio y que no esté roto.
+                  Saca el lente del estuche o blíster con la <strong>yema</strong> del dedo (nunca con las uñas) y colócalo sobre el dedo índice. Revisa que esté limpio e íntegro.
                 </div>
               </div>
 
               <div className="cl-step-item">
-                <div className="cl-step-badge">3</div>
+                <div className="cl-step-badge">03</div>
                 <div className="cl-step-content">
-                  <strong>Verifica que no esté al revés:</strong> un lente bien orientado parece un <em>tazón perfecto</em> con bordes rectos hacia arriba; si los bordes se abren ligeramente hacia afuera como un <em>plato hondo</em>, está invertido. Voltéalo con suavidad.
-                  <div className="cl-step-callout">
-                    <span>💡 <strong>Regla rápida:</strong> Si forma una "U" redonda está correcto; si los bordes tienen pestaña hacia afuera en "V", dale la vuelta.</span>
-                  </div>
+                  Verifica su <strong>orientación</strong>: un lente correcto parece un tazón con bordes rectos hacia arriba; si los bordes se abren hacia afuera como un plato, voltéalo con suavidad.
+                  <p className="cl-step-callout">
+                    Nota: si forma una «U» uniforme está correcto; si los bordes se abren en «V», dale la vuelta.
+                  </p>
                 </div>
               </div>
 
               <div className="cl-step-item">
-                <div className="cl-step-badge">4</div>
+                <div className="cl-step-badge">04</div>
                 <div className="cl-step-content">
-                  Con la otra mano (la libre), <strong>sujeta el párpado de arriba</strong> con firmeza desde la base de las pestañas para evitar el reflejo involuntario de parpadear.
+                  Con tu mano libre, sujeta el <strong>párpado</strong> superior desde la base de las pestañas para evitar el reflejo involuntario de parpadear.
                 </div>
               </div>
 
               <div className="cl-step-item">
-                <div className="cl-step-badge">5</div>
+                <div className="cl-step-badge">05</div>
                 <div className="cl-step-content">
-                  <strong>Baja el párpado de abajo</strong> con el dedo medio de la misma mano que sostiene el lente de contacto.
+                  Baja el párpado <strong>inferior</strong> con el dedo medio de la misma mano que sostiene el lente.
                 </div>
               </div>
 
               <div className="cl-step-item">
-                <div className="cl-step-badge">6</div>
+                <div className="cl-step-badge">06</div>
                 <div className="cl-step-content">
-                  <strong>Mira hacia arriba o al frente</strong> y acerca el lente despacio hasta tocar el ojo; suéltalo con suavidad. Sentirás cómo la humedad natural del ojo lo atrae.
+                  Mira al frente o hacia arriba y acerca el lente despacio hasta <strong>tocar</strong> el ojo; suéltalo con suavidad y notarás cómo la humedad natural lo atrae.
                 </div>
               </div>
 
               <div className="cl-step-item">
-                <div className="cl-step-badge">7</div>
+                <div className="cl-step-badge">07</div>
                 <div className="cl-step-content">
-                  <strong>Cierra el ojo un momento</strong>, mira en varias direcciones para acomodarlo sobre la córnea, y suelta los párpados despacio. Parpadea suavemente un par de veces. ¡Listo!
+                  Cierra el ojo un momento, mueve la mirada en varias direcciones para <strong>acomodarlo</strong> sobre la córnea y parpadea suavemente.
                 </div>
               </div>
             </div>
@@ -413,35 +409,35 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
             <div className="cl-remove-card">
               <span className="cl-remove-num">01</span>
               <p className="cl-remove-text">
-                <strong>Lávate y seca las manos</strong> otra vez minuciosamente antes de tocar tus ojos.
+                Lava y seca tus <strong>manos</strong> minuciosamente antes de tocar tus ojos.
               </p>
             </div>
 
             <div className="cl-remove-card">
               <span className="cl-remove-num">02</span>
               <p className="cl-remove-text">
-                <strong>Mira hacia arriba</strong> y baja suavemente el párpado inferior con el dedo medio.
+                Mira hacia <strong>arriba</strong> y baja suavemente el párpado inferior con el dedo medio.
               </p>
             </div>
 
             <div className="cl-remove-card">
               <span className="cl-remove-num">03</span>
               <p className="cl-remove-text">
-                Con el índice, <strong>desliza el lente suavemente hacia abajo</strong> hacia la parte blanca del ojo.
+                Con el índice, <strong>desliza</strong> el lente suavemente hacia la parte blanca del ojo.
               </p>
             </div>
 
             <div className="cl-remove-card">
               <span className="cl-remove-num">04</span>
               <p className="cl-remove-text">
-                <strong>Pellízcalo con cuidado</strong> entre la yema del pulgar y el índice para sacarlo sin usar las uñas.
+                <strong>Pellízcalo</strong> con cuidado entre las yemas del pulgar y el índice, sin usar las uñas.
               </p>
             </div>
 
             <div className="cl-remove-card">
               <span className="cl-remove-num">05</span>
               <p className="cl-remove-text">
-                Si es <strong>mensual</strong>, guárdalo en su estuche con <strong>solución nueva</strong> (no la reuses). Si es <strong>diario</strong>, tíralo.
+                Si es mensual, guárdalo en <strong>solución</strong> nueva sin reutilizarla; si es diario, deséchalo.
               </p>
             </div>
           </div>
@@ -465,27 +461,24 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
             {/* SÍ */}
             <div className="cl-hygiene-card yes">
               <div className="cl-hygiene-header">
-                <div className="cl-hygiene-icon-wrap">
-                  <Check size={22} strokeWidth={2.8} />
-                </div>
-                <h3 className="cl-hygiene-title">Lo que Sí debes hacer</h3>
+                <h3 className="cl-hygiene-title">Lo que sí debes hacer</h3>
               </div>
               <ul className="cl-hygiene-list">
                 <li>
-                  <span className="cl-hygiene-bullet">✓</span>
-                  <span><strong>Manos limpias y secas siempre</strong> antes de manipular o retirar tus lentes de contacto.</span>
+                  <span className="cl-hygiene-bullet">—</span>
+                  <span>Mantén tus <strong>manos</strong> limpias y secas antes de manipular o retirar tus lentes.</span>
                 </li>
                 <li>
-                  <span className="cl-hygiene-bullet">✓</span>
-                  <span>Usa <strong>solo la solución recomendada</strong> para enjuagar y almacenar, y cambia el estuche cada ~3 meses.</span>
+                  <span className="cl-hygiene-bullet">—</span>
+                  <span>Usa solo la <strong>solución</strong> recomendada para enjuagar y almacenar, y renueva el estuche cada 3 meses.</span>
                 </li>
                 <li>
-                  <span className="cl-hygiene-bullet">✓</span>
-                  <span><strong>Respeta el tiempo de uso:</strong> un lente diario es de un solo día; no lo estires más tiempo.</span>
+                  <span className="cl-hygiene-bullet">—</span>
+                  <span>Respeta el <strong>reemplazo</strong>: un lente diario es para un solo día y no debe extenderse.</span>
                 </li>
                 <li>
-                  <span className="cl-hygiene-bullet">✓</span>
-                  <span><strong>Quítatelos antes de dormir</strong> (salvo que tu optometrista indique específicamente uso prolongado).</span>
+                  <span className="cl-hygiene-bullet">—</span>
+                  <span>Retíralos antes de <strong>dormir</strong>, salvo indicación expresa de tu especialista.</span>
                 </li>
               </ul>
             </div>
@@ -493,27 +486,24 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
             {/* NO */}
             <div className="cl-hygiene-card no">
               <div className="cl-hygiene-header">
-                <div className="cl-hygiene-icon-wrap">
-                  <X size={22} strokeWidth={2.8} />
-                </div>
-                <h3 className="cl-hygiene-title">Lo que Nunca debes hacer</h3>
+                <h3 className="cl-hygiene-title">Lo que nunca debes hacer</h3>
               </div>
               <ul className="cl-hygiene-list">
                 <li>
-                  <span className="cl-hygiene-bullet">❌</span>
-                  <span><strong>Nunca uses agua de la llave ni saliva:</strong> contienen microorganismos y amebas que pueden infectar la córnea.</span>
+                  <span className="cl-hygiene-bullet">—</span>
+                  <span>Nunca uses <strong>agua</strong> de la llave ni saliva: contienen microorganismos que pueden infectar la córnea.</span>
                 </li>
                 <li>
-                  <span className="cl-hygiene-bullet">❌</span>
-                  <span><strong>No reutilices un lente diario:</strong> el material pierde su hidratación y retiene bacterias después del primer uso.</span>
+                  <span className="cl-hygiene-bullet">—</span>
+                  <span>No reutilices un lente <strong>diario</strong>: el material pierde hidratación y retiene bacterias tras el primer uso.</span>
                 </li>
                 <li>
-                  <span className="cl-hygiene-bullet">❌</span>
-                  <span><strong>No los compartas con nadie:</strong> los lentes de contacto son dispositivos médicos personales e intransferibles.</span>
+                  <span className="cl-hygiene-bullet">—</span>
+                  <span>No los <strong>compartas</strong> con nadie: son dispositivos médicos personales e intransferibles.</span>
                 </li>
                 <li>
-                  <span className="cl-hygiene-bullet">❌</span>
-                  <span><strong>No te bañes ni nades con ellos puestos:</strong> el agua de regaderas, albercas y jacuzzis expone los ojos a bacterias severas.</span>
+                  <span className="cl-hygiene-bullet">—</span>
+                  <span>Evita bañarte o <strong>nadar</strong> con ellos puestos para proteger tus ojos de bacterias presentes en el agua.</span>
                 </li>
               </ul>
             </div>
@@ -527,34 +517,31 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
               loading="lazy"
               decoding="async"
             />
-            <div className="cl-hygiene-caption">
-              <span>💧 Conserva siempre tus lentes en solución multipropósito nueva. Nunca reutilices líquido ni uses agua común.</span>
-            </div>
+            <p className="cl-hygiene-caption">
+              Conserva siempre tus lentes en solución multipropósito nueva. Nunca reutilices líquido ni uses agua común.
+            </p>
           </div>
         </div>
       </section>
 
       {/* ------------------------------------------------------------------
-          5. Señales de alerta (cuándo parar y consultarnos)
+          5. Señales de alerta (Nota editorial discreta, sin recuadro de color)
           ------------------------------------------------------------------ */}
-      <section className="cl-section" style={{ padding: '40px 0' }}>
-        <div className="cl-container">
+      <section className="cl-section" style={{ padding: '48px 0' }}>
+        <div className="cl-container-sm">
           <div className="cl-alert-card">
             <div className="cl-alert-content">
-              <div className="cl-alert-icon-box">
-                <AlertTriangle size={24} />
-              </div>
               <div>
                 <h3 className="cl-alert-title">Señales de alerta: cuándo parar y consultarnos</h3>
                 <p className="cl-alert-text">
-                  Si sientes <strong>dolor, enrojecimiento, ardor, lagrimeo o ves borroso</strong>, retíralos de inmediato y escríbenos. No «aguantes» molestias — los ojos primero.
+                  Si sientes dolor, enrojecimiento, ardor, lagrimeo o ves <strong>borroso</strong>, retíralos de inmediato y escríbenos. No «aguantes» molestias — tus ojos siempre van primero.
                 </p>
               </div>
             </div>
 
             <div className="cl-alert-action">
               <button
-                className="cl-btn cl-btn-secondary"
+                className="cl-btn cl-btn-outline"
                 onClick={() => handleWhatsApp('Hola, tengo molestias con mis lentes de contacto y requiero asesoría')}
               >
                 <MessageCircle size={16} />
@@ -586,8 +573,8 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 <span>Lentes diarios</span>
               </h3>
               <ul className="cl-compare-list">
-                <li><span>•</span><span>Estrenas un par estéril cada mañana y lo desechas al terminar el día, sin necesidad de líquidos ni estuches.</span></li>
-                <li><span>•</span><span><strong>¿Para quién son ideales?</strong> Quienes alternan con armazón, practican deporte, viajan, tienen ojos sensibles o buscan la máxima frescura en su primera experiencia.</span></li>
+                <li><span>—</span><span>Estrenas un par estéril cada mañana y lo desechas al terminar el día, sin líquidos ni estuches.</span></li>
+                <li><span>—</span><span>Ideales si alternas con <strong>armazón</strong>, practicas deporte, viajas, tienes ojos sensibles o buscas máxima frescura en tu primera experiencia.</span></li>
               </ul>
             </div>
 
@@ -598,8 +585,8 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
                 <span>Lentes mensuales y quincenales</span>
               </h3>
               <ul className="cl-compare-list">
-                <li><span>•</span><span>Fabricados en hidrogel de silicona de alta oxigenación para uso continuo durante la jornada; se limpian y guardan cada noche en solución multipropósito.</span></li>
-                <li><span>•</span><span><strong>¿Para quién son ideales?</strong> Usuarios habituales que usan lentes de contacto casi todos los días y disponen de un amplio rango de graduaciones y astigmatismo.</span></li>
+                <li><span>—</span><span>Fabricados en hidrogel de silicona de alta oxigenación para uso continuo; se limpian y guardan cada noche en solución multipropósito.</span></li>
+                <li><span>—</span><span>Ideales para usuarios <strong>habituales</strong> que los llevan casi todos los días y requieren un rango amplio de graduaciones y astigmatismo.</span></li>
               </ul>
             </div>
           </div>
@@ -683,12 +670,11 @@ export const ContactLensServicePage: React.FC<ContactLensServicePageProps> = ({
       {/* ------------------------------------------------------------------
           Garantía Lensique
           ------------------------------------------------------------------ */}
-      <section className="cl-section" style={{ padding: '32px 0 40px' }}>
-        <div className="cl-container">
+      <section className="cl-section" style={{ padding: '48px 0' }}>
+        <div className="cl-container-sm">
           <div className="cl-guarantee-banner">
-            <ShieldCheck size={26} color="#9a7b3e" />
             <p className="cl-guarantee-text">
-              <strong>Garantía Lensique:</strong> Venta de cajas selladas originales, validación de receta por optometrista antes de surtir y devolución de cajas selladas hasta 15 días.
+              Garantía Lensique: venta de cajas selladas originales, validación de receta por optometrista antes de surtir y devolución de cajas selladas hasta 15 días.
             </p>
           </div>
         </div>

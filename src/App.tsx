@@ -2766,7 +2766,7 @@ function App() {
                   padding: '6px'
                 }}
               >
-                <span style={{ fontSize: '16px' }}>💬</span> ¿Dudas? Escríbenos por WhatsApp
+                ¿Dudas? Escríbenos por WhatsApp
               </a>
             </div>
           </div>
@@ -3884,7 +3884,7 @@ function App() {
             
             <div className="footer-bottom">
               <div className="footer-bottom-left">
-                <span className="footer-region">🇲🇽 México</span>
+                <span className="footer-region">México</span>
                 <span>&copy; {new Date().getFullYear()} Óptica Lensique.</span>
               </div>
               <div className="footer-bottom-links">

@@ -114,7 +114,7 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
 
         <div className="examen-steps-grid">
           <div className="examen-step-card">
-            <span className="examen-step-number">Paso 01</span>
+            <span className="examen-step-number">01</span>
             <h3 className="examen-step-title">Refracción digital computarizada</h3>
             <p className="examen-step-desc">
               Medición automatizada de tu sistema óptico para detectar con precisión milimétrica miopía, astigmatismo, hipermetropía o presbicia.
@@ -122,7 +122,7 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">Paso 02</span>
+            <span className="examen-step-number">02</span>
             <h3 className="examen-step-title">Graduación con foróptero digital</h3>
             <p className="examen-step-desc">
               Utilizamos el foróptero computarizado CV-7600 para alternar lentes al instante, evitando el cansancio visual y logrando la graduación más nítida.
@@ -130,7 +130,7 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">Paso 03</span>
+            <span className="examen-step-number">03</span>
             <h3 className="examen-step-title">Agudeza y balance binocular</h3>
             <p className="examen-step-desc">
               Evaluación de visión lejana, intermedia (computadora) y cercana (lectura/celular), asegurando que ambos ojos trabajen en perfecta armonía.
@@ -138,7 +138,7 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">Paso 04</span>
+            <span className="examen-step-number">04</span>
             <h3 className="examen-step-title">Asesoría óptica personalizada</h3>
             <p className="examen-step-desc">
               Te explicamos con honestidad qué tipo de micas (monofocales, progresivos, filtro azul ZEISS BlueGuard o fotocromáticos) se adaptan mejor a tu estilo de vida.
@@ -310,11 +310,11 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
           <h2 className="examen-section-title">Elige la mejor opción para tu visión</h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '28px' }}>
-          <div style={{ background: '#f7f3ec', padding: '32px 28px', borderRadius: '3px', border: '1px solid rgba(22, 34, 63, 0.14)', borderTop: '2px solid #9a7b3e', display: 'flex', flexDirection: 'column' }}>
-            <Glasses size={26} style={{ color: '#7b602d', marginBottom: '16px' }} />
-            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#16223f', margin: '0 0 10px' }}>Armazones de diseñador</h3>
-            <p style={{ fontSize: '14.5px', color: '#475569', lineHeight: 1.65, flex: 1, margin: '0 0 22px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '48px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <Glasses size={22} strokeWidth={1.5} style={{ color: '#9a7b3e', marginBottom: '18px' }} />
+            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 400, color: '#16223f', margin: '0 0 12px', lineHeight: 1.2 }}>Armazones de diseñador</h3>
+            <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.72, flex: 1, margin: '0 0 22px' }}>
               Encuentra armazones que armonicen con tus facciones y reflejen tu estilo personal.
             </p>
             <a 
@@ -325,17 +325,17 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
                   onOpenCatalog();
                 }
               }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.36)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.3)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
             >
               <span>Explorar catálogo</span>
               <ArrowRight size={15} />
             </a>
           </div>
 
-          <div style={{ background: '#f7f3ec', padding: '32px 28px', borderRadius: '3px', border: '1px solid rgba(22, 34, 63, 0.14)', borderTop: '2px solid #9a7b3e', display: 'flex', flexDirection: 'column' }}>
-            <Layers size={26} style={{ color: '#7b602d', marginBottom: '16px' }} />
-            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#16223f', margin: '0 0 10px' }}>Micas ZEISS</h3>
-            <p style={{ fontSize: '14.5px', color: '#475569', lineHeight: 1.65, flex: 1, margin: '0 0 22px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <Layers size={22} strokeWidth={1.5} style={{ color: '#9a7b3e', marginBottom: '18px' }} />
+            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 400, color: '#16223f', margin: '0 0 12px', lineHeight: 1.2 }}>Micas ZEISS</h3>
+            <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.72, flex: 1, margin: '0 0 22px' }}>
               Tecnología óptica alemana: antirreflejante DuraVision, filtro azul BlueGuard y progresivos de alta gama.
             </p>
             <a 
@@ -346,17 +346,17 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
                 window.dispatchEvent(new PopStateEvent('popstate'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.36)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.3)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
             >
               <span>Conocer micas ZEISS</span>
               <ArrowRight size={15} />
             </a>
           </div>
 
-          <div style={{ background: '#f7f3ec', padding: '32px 28px', borderRadius: '3px', border: '1px solid rgba(22, 34, 63, 0.14)', borderTop: '2px solid #9a7b3e', display: 'flex', flexDirection: 'column' }}>
-            <Eye size={26} style={{ color: '#7b602d', marginBottom: '16px' }} />
-            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '21px', fontWeight: 500, color: '#16223f', margin: '0 0 10px' }}>Lentes de contacto</h3>
-            <p style={{ fontSize: '14.5px', color: '#475569', lineHeight: 1.65, flex: 1, margin: '0 0 22px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <Eye size={22} strokeWidth={1.5} style={{ color: '#9a7b3e', marginBottom: '18px' }} />
+            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: '23px', fontWeight: 400, color: '#16223f', margin: '0 0 12px', lineHeight: 1.2 }}>Lentes de contacto</h3>
+            <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.72, flex: 1, margin: '0 0 22px' }}>
               Marcas líderes originales (Acuvue, Biofinity, Air Optix) con asesoría de adaptación por especialista.
             </p>
             <a 
@@ -367,7 +367,7 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
                 window.dispatchEvent(new PopStateEvent('popstate'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.36)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 500, color: '#16223f', textDecoration: 'none', borderBottom: '1px solid rgba(22, 34, 63, 0.3)', paddingBottom: '3px', alignSelf: 'flex-start', fontSize: '14.5px' }}
             >
               <span>Ver lentes de contacto</span>
               <ArrowRight size={15} />

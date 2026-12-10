@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Página Examen de la Vista - Óptica Lensique (Editorial Unificado)
-   Palette: Navy #16223f · Cream #f7f3ec · Gold Accent #9a7b3e (Zero Gradients)
+   Página Examen de la Vista — Luxury Editorial Minimalism (Óptica Lensique)
+   Reference: Oliver Peoples / Ace & Tate · Pure Whitespace · Zero Boxes/Dividers
+   Palette: Navy #16223f · Cream #f7f3ec · Muted Gold #b8a484 / #8f7a55
    ========================================================================== */
 
 .examen-page-wrapper {
@@ -12,68 +13,57 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Hero Editorial
+   1. Hero Editorial (Spacious Cream · Narrow 640px Copy)
    -------------------------------------------------------------------------- */
 .examen-hero {
   position: relative;
-  padding: 84px 24px 72px;
+  padding: 104px 24px 96px;
   background-color: #f7f3ec;
   text-align: center;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
 }
 
 .examen-hero-container {
-  max-width: 860px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
 .examen-hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 0;
-  border-radius: 0;
-  background-color: transparent;
-  color: #7b602d;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  background: transparent;
+  color: #8f7a55;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 18px;
-}
-
-.examen-hero-badge::before {
-  content: '';
-  display: inline-block;
-  width: 22px;
-  height: 1px;
-  background-color: #9a7b3e;
-  flex-shrink: 0;
+  margin-bottom: 24px;
 }
 
 .examen-hero-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(36px, 5vw, 58px);
+  font-size: clamp(38px, 5vw, 60px);
   font-weight: 400;
   color: #16223f;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.02em;
-  margin: 0 0 22px;
+  margin: 0 0 24px;
 }
 
 .examen-hero-text {
-  font-size: clamp(16px, 1.8vw, 18.5px);
-  line-height: 1.68;
-  color: #2c374b;
-  margin: 0 auto 36px;
-  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.78;
+  color: #3a4454;
+  margin: 0 auto 42px;
+  max-width: 620px;
 }
 
 .examen-hero-actions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
@@ -86,10 +76,10 @@
   background-color: #16223f;
   color: #f7f3ec;
   border: 1px solid #16223f;
-  border-radius: 3px;
-  font-size: 15px;
+  border-radius: 2px;
+  font-size: 14.5px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   text-decoration: none;
   transition: background-color 180ms ease, border-color 180ms ease;
@@ -109,9 +99,9 @@
   padding: 15px 28px;
   background-color: transparent;
   color: #16223f;
-  border: 1px solid rgba(22, 34, 63, 0.32);
-  border-radius: 3px;
-  font-size: 15px;
+  border: 1px solid rgba(22, 34, 63, 0.28);
+  border-radius: 2px;
+  font-size: 14.5px;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
@@ -125,88 +115,71 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Highlights / Key Pillars Bar
+   2. Quiet Editorial Pillars Strip (Zero Borders · Zero Icon Boxes)
    -------------------------------------------------------------------------- */
 .examen-pillars-bar {
   background-color: #ffffff;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
-  padding: 28px 24px;
+  padding: 64px 24px 20px;
 }
 
 .examen-pillars-grid {
   max-width: 1120px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 44px;
 }
 
 .examen-pillar-item {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 10px;
 }
 
 .examen-pillar-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 3px;
-  background-color: #f7f3ec;
-  border: 1px solid rgba(154, 123, 62, 0.28);
-  color: #7b602d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  color: #8f7a55;
+  display: inline-flex;
+  margin-bottom: 4px;
 }
 
 .examen-pillar-title {
-  font-size: 15px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: 400;
   color: #16223f;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .examen-pillar-desc {
-  font-size: 13.5px;
-  color: #475569;
-  line-height: 1.48;
+  font-size: 14.5px;
+  color: #4b5565;
+  line-height: 1.68;
 }
 
 /* --------------------------------------------------------------------------
-   3. Content Sections
+   3. Content Sections (Generous Whitespace · Narrow 640px Headers)
    -------------------------------------------------------------------------- */
 .examen-section {
-  padding: 88px 24px;
+  padding: 108px 24px;
   max-width: 1120px;
   margin: 0 auto;
 }
 
 .examen-section-header {
   text-align: center;
-  max-width: 740px;
-  margin: 0 auto 56px;
+  max-width: 640px;
+  margin: 0 auto 72px;
 }
 
 .examen-section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #7b602d;
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #8f7a55;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 12px;
-}
-
-.examen-section-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 20px;
-  height: 1px;
-  background-color: #9a7b3e;
-  flex-shrink: 0;
+  letter-spacing: 0.14em;
+  margin-bottom: 16px;
 }
 
 .examen-section-title {
@@ -214,166 +187,159 @@
   font-size: clamp(30px, 3.6vw, 44px);
   font-weight: 400;
   color: #16223f;
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.015em;
-  margin: 0 0 16px;
+  margin: 0 0 20px;
 }
 
 .examen-section-subtitle {
-  font-size: 16.5px;
-  color: #475569;
-  line-height: 1.65;
+  font-size: 16px;
+  color: #4b5565;
+  line-height: 1.78;
   margin: 0;
 }
 
-/* Steps / What includes Grid */
+/* Steps Grid — Large Thin Serif Numerals · Pure Whitespace · Zero Boxes/Lines */
 .examen-steps-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 72px;
+  max-width: 880px;
+  margin: 0 auto;
 }
 
-.examen-steps-grid > :nth-child(4):last-child {
-  grid-column: 2;
-}
-
-@media (max-width: 900px) {
-  .examen-steps-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .examen-steps-grid > :nth-child(4):last-child {
-    grid-column: auto;
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .examen-steps-grid {
     grid-template-columns: 1fr;
+    gap: 44px;
   }
 }
 
 .examen-step-card {
-  background: #ffffff;
+  background: transparent;
   border: none;
-  border-top: 1px solid rgba(22, 34, 63, 0.18);
   border-radius: 0;
-  padding: 28px 4px 12px;
-  transition: border-color 180ms ease;
+  padding: 0;
   display: flex;
   flex-direction: column;
 }
 
-.examen-step-card:hover {
-  border-top-color: #9a7b3e;
-}
-
 .examen-step-number {
-  font-size: 12px;
-  font-weight: 600;
-  color: #7b602d;
-  letter-spacing: 0.1em;
-  margin-bottom: 12px;
-  text-transform: uppercase;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 46px;
+  font-weight: 400;
+  color: #b8a484;
+  line-height: 1;
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
 }
 
 .examen-step-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 21px;
+  font-size: 23px;
+  font-weight: 400;
+  color: #16223f;
+  margin: 0 0 12px;
+  line-height: 1.24;
+}
+
+.examen-step-desc {
+  font-size: 15.5px;
+  color: #3a4454;
+  line-height: 1.76;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Frequency by Age Section (Tonal Cream Surface · Zero Cards/Borders)
+   -------------------------------------------------------------------------- */
+.examen-freq-bg {
+  background-color: #f7f3ec;
+}
+
+.examen-freq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+}
+
+@media (max-width: 900px) {
+  .examen-freq-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+.examen-freq-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.examen-freq-tag {
+  display: block;
+  color: #8f7a55;
+  font-size: 11.5px;
   font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.examen-freq-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  font-weight: 400;
   color: #16223f;
   margin: 0 0 10px;
   line-height: 1.25;
 }
 
-.examen-step-desc {
-  font-size: 15px;
-  color: #2c374b;
-  line-height: 1.65;
-  margin: 0;
-}
-
-/* --------------------------------------------------------------------------
-   4. Frequency by Age Section
-   -------------------------------------------------------------------------- */
-.examen-freq-bg {
-  background-color: #f7f3ec;
-  border-top: 1px solid rgba(22, 34, 63, 0.12);
-  border-bottom: 1px solid rgba(22, 34, 63, 0.12);
-}
-
-.examen-freq-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 28px;
-}
-
-.examen-freq-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(22, 34, 63, 0.12);
-  border-radius: 3px;
-  padding: 32px 28px;
-  position: relative;
-}
-
-.examen-freq-tag {
-  display: inline-block;
-  padding: 0;
-  background-color: transparent;
-  color: #7b602d;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-radius: 0;
-  margin-bottom: 12px;
-}
-
-.examen-freq-title {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 21px;
-  font-weight: 500;
-  color: #16223f;
-  margin: 0 0 8px;
-  line-height: 1.25;
-}
-
 .examen-freq-cadence {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: #7b602d;
-  margin-bottom: 14px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 400;
+  color: #8f7a55;
+  margin-bottom: 16px;
 }
 
 .examen-freq-text {
-  font-size: 14.5px;
-  color: #2c374b;
-  line-height: 1.65;
+  font-size: 15px;
+  color: #3a4454;
+  line-height: 1.76;
   margin: 0;
 }
 
 /* --------------------------------------------------------------------------
-   5. Equipment & Clinic Gallery
+   5. Equipment & Clinic Gallery (Borderless Photography · Zero Cards)
    -------------------------------------------------------------------------- */
 .examen-tech-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+}
+
+@media (max-width: 900px) {
+  .examen-tech-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
 }
 
 .examen-tech-card {
-  background-color: #ffffff;
-  border-radius: 2px;
-  overflow: hidden;
+  background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
+  border-radius: 0;
 }
 
 .examen-tech-imgwrap {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  position: relative;
   background-color: #ebe4d8;
+  margin-bottom: 22px;
 }
 
 .examen-tech-imgwrap img {
@@ -384,40 +350,40 @@
 }
 
 .examen-tech-body {
-  padding: 22px 4px 26px;
+  padding: 0;
 }
 
 .examen-tech-name {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 21px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 400;
   color: #16223f;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 
 .examen-tech-desc {
-  font-size: 14.5px;
-  color: #475569;
-  line-height: 1.65;
+  font-size: 15px;
+  color: #4b5565;
+  line-height: 1.75;
   margin: 0;
 }
 
 /* --------------------------------------------------------------------------
-   6. Location & Map Section
+   6. Location & Map Section (Open Editorial Split · Zero Card Frame)
    -------------------------------------------------------------------------- */
 .examen-location-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  background-color: #f7f3ec;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  border-radius: 3px;
-  overflow: hidden;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   box-shadow: none;
+  align-items: center;
 }
 
 .examen-location-info {
-  padding: 48px 44px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -427,79 +393,76 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .examen-loc-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 3px;
-  background-color: #ffffff;
-  border: 1px solid rgba(22, 34, 63, 0.14);
-  color: #7b602d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #8f7a55;
+  display: inline-flex;
+  padding-top: 2px;
   flex-shrink: 0;
 }
 
 .examen-loc-title {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: #16223f;
-  margin: 0 0 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f7a55;
+  margin: 0 0 5px;
 }
 
 .examen-loc-desc {
-  font-size: 14.5px;
-  color: #2c374b;
-  line-height: 1.55;
+  font-size: 15.5px;
+  color: #16223f;
+  line-height: 1.65;
   margin: 0;
 }
 
 .examen-map-wrap {
   width: 100%;
-  min-height: 380px;
+  min-height: 400px;
   background-color: #e8e3d9;
 }
 
 .examen-map-frame {
   width: 100%;
   height: 100%;
-  min-height: 380px;
+  min-height: 400px;
   border: 0;
   display: block;
 }
 
 /* --------------------------------------------------------------------------
-   7. Final CTA Banner (Solid Navy · Zero Gradient)
+   7. Final CTA Banner (Full-Bleed Calm Solid Navy · Zero Floating Box)
    -------------------------------------------------------------------------- */
 .examen-cta-banner {
   background-color: #16223f;
   color: #f7f3ec;
-  border-radius: 3px;
-  padding: 64px 40px;
+  border-radius: 0;
+  padding: 104px 24px;
   text-align: center;
-  margin: 24px auto 88px;
-  max-width: 1120px;
-  border-top: 2px solid #9a7b3e;
+  margin: 0;
+  max-width: none;
+  border: none;
 }
 
 .examen-cta-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(28px, 3.6vw, 42px);
+  font-size: clamp(30px, 3.8vw, 46px);
   font-weight: 400;
-  margin: 0 0 16px;
+  margin: 0 auto 20px;
+  max-width: 640px;
   color: #f7f3ec;
-  line-height: 1.15;
+  line-height: 1.14;
 }
 
 .examen-cta-text {
   font-size: 16.5px;
-  color: rgba(247, 243, 236, 0.84);
-  max-width: 620px;
-  margin: 0 auto 32px;
-  line-height: 1.65;
+  color: rgba(247, 243, 236, 0.8);
+  max-width: 560px;
+  margin: 0 auto 38px;
+  line-height: 1.75;
 }
 
 .examen-cta-btn {
@@ -510,8 +473,9 @@
   background-color: #f7f3ec;
   color: #16223f;
   font-weight: 500;
-  font-size: 15px;
-  border-radius: 3px;
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
   border: 1px solid #f7f3ec;
   cursor: pointer;
   text-decoration: none;
@@ -532,7 +496,7 @@
     padding-top: 88px;
   }
   .examen-hero {
-    padding: 52px 20px 44px;
+    padding: 64px 20px 56px;
   }
   .examen-hero-actions {
     flex-direction: column;
@@ -542,20 +506,24 @@
   .examen-btn-secondary {
     width: 100%;
   }
+  .examen-pillars-bar {
+    padding: 48px 20px 12px;
+  }
   .examen-section {
-    padding: 56px 20px;
+    padding: 68px 20px;
+  }
+  .examen-section-header {
+    margin-bottom: 48px;
   }
   .examen-location-card {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
-  .examen-location-info {
-    padding: 32px 22px;
-  }
-  .examen-map-wrap {
-    min-height: 280px;
+  .examen-map-wrap,
+  .examen-map-frame {
+    min-height: 300px;
   }
   .examen-cta-banner {
-    padding: 44px 22px;
-    margin: 16px 16px 56px;
+    padding: 72px 20px;
   }
 }

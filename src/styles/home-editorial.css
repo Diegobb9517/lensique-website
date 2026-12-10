@@ -1,6 +1,8 @@
 /* ==========================================================================
-   Lensique Home — Editorial Pilot Redesign (preview/rediseno)
-   Palette: Navy #16223f · Cream #f7f3ec · Gold Accent #9a7b3e (Zero Gradients)
+   Lensique Site-Wide — Luxury Editorial Minimalism (preview/rediseno)
+   Reference: Oliver Peoples / Warby Parker / Ace & Tate
+   Palette: Navy #16223f · Cream #f7f3ec · Muted Gold #b8a484 / #8f7a55
+   Rules: Zero Gradients · Pure Whitespace · Zero Boxes/Dividers · Narrow Measure
    ========================================================================== */
 
 .home-ed-wrapper {
@@ -8,54 +10,55 @@
   --ed-navy-hover: #0e172c;
   --ed-cream: #f7f3ec;
   --ed-white: #ffffff;
-  --ed-gold: #9a7b3e;
-  --ed-gold-text: #7b602d; /* WCAG AA >= 5.5:1 on light cream/white */
-  --ed-gold-on-dark: #d2b476; /* WCAG AA >= 7:1 on #16223f */
-  --ed-muted: #475569;
-  --ed-body: #2c374b;
-  --ed-rule: rgba(22, 34, 63, 0.14);
-  --ed-rule-dark: rgba(247, 243, 236, 0.18);
+  --ed-gold: #b8a484;
+  --ed-gold-text: #8f7a55;
+  --ed-gold-on-dark: rgba(247, 243, 236, 0.42);
+  --ed-muted: #4b5565;
+  --ed-body: #3a4454;
   background-color: var(--ed-white);
   color: var(--ed-navy);
 }
 
-/* Refine announcement bar & navbar across the entire editorial site */
+/* Global Announcement Bar & Navbar — Whisper-Quiet Luxury Chrome */
 .app-container.is-editorial-site .announcement-bar,
 .app-container.is-home-editorial .announcement-bar {
   background: #16223f !important;
   color: #f7f3ec !important;
-  font-size: 13px !important;
-  letter-spacing: 0.01em;
-  border-bottom: 1px solid rgba(154, 123, 62, 0.35);
+  font-size: 12.5px !important;
+  letter-spacing: 0.03em;
+  border-bottom: none !important;
 }
 
 .app-container.is-editorial-site .navbar,
 .app-container.is-home-editorial .navbar {
   background: #ffffff !important;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.1) !important;
+  border-bottom: none !important;
   box-shadow: none !important;
 }
 
 .app-container.is-editorial-site .nav-link,
 .app-container.is-home-editorial .nav-link {
   color: #16223f !important;
-  font-weight: 500;
-  opacity: 0.85;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  opacity: 0.86;
   transition: opacity 160ms ease, color 160ms ease;
 }
 
 .app-container.is-editorial-site .nav-link:hover,
 .app-container.is-home-editorial .nav-link:hover {
   opacity: 1;
-  color: #7b602d !important;
+  color: #8f7a55 !important;
 }
 
 .app-container.is-editorial-site .btn-header-agenda {
-  border: 1px solid #16223f;
+  border: 1px solid rgba(22, 34, 63, 0.34);
   background: transparent;
   color: #16223f;
-  border-radius: 3px;
+  border-radius: 2px;
   font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.02em;
   padding: 8px 18px;
   box-shadow: none;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
@@ -71,39 +74,25 @@
 
 /* Shared Editorial Typography Helpers */
 .home-ed-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  display: block;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ed-gold-text);
-  margin-bottom: 14px;
-}
-
-.home-ed-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 22px;
-  height: 1px;
-  background-color: var(--ed-gold);
-  flex-shrink: 0;
+  margin-bottom: 18px;
 }
 
 .home-ed-eyebrow--dark {
-  color: var(--ed-gold-on-dark);
-}
-
-.home-ed-eyebrow--dark::before {
-  background-color: var(--ed-gold);
+  color: #b8a484;
 }
 
 .home-ed-serif-h2 {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(32px, 3.6vw, 46px);
+  font-size: clamp(32px, 3.6vw, 48px);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--ed-navy);
   margin: 0;
@@ -113,21 +102,21 @@
   color: var(--ed-cream);
 }
 
-/* Editorial Primary CTA & Fine Secondary Link */
+/* Understated Luxury CTAs */
 .home-ed-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 15px 28px;
+  padding: 15px 30px;
   background-color: var(--ed-navy);
   color: var(--ed-cream);
   border: 1px solid var(--ed-navy);
-  border-radius: 3px;
+  border-radius: 2px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
@@ -157,14 +146,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 0;
+  padding: 5px 0;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.38);
+  border-bottom: 1px solid rgba(22, 34, 63, 0.3);
   color: var(--ed-navy);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   transition: border-color 180ms ease, color 180ms ease;
@@ -176,15 +166,15 @@
 }
 
 /* ==========================================================================
-   1. Editorial Split Hero (Asymmetric · Full-Bleed Photography · Zero Gradient)
+   1. Editorial Split Hero (Asymmetric · Full-Bleed Photography · Zero Borders)
    ========================================================================== */
 .home-ed-hero {
   display: grid;
-  grid-template-columns: minmax(0, 46%) minmax(0, 54%);
-  min-height: min(calc(100vh - 98px), 780px);
+  grid-template-columns: minmax(0, 45%) minmax(0, 55%);
+  min-height: min(calc(100vh - 98px), 800px);
   margin-top: 98px;
   background-color: var(--ed-cream);
-  border-bottom: 1px solid var(--ed-rule);
+  border: none;
   width: 100%;
   overflow: hidden;
 }
@@ -193,18 +183,18 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 64px clamp(32px, 5vw, 84px) 64px clamp(32px, 6vw, 96px);
+  padding: 72px clamp(32px, 5.5vw, 88px) 72px clamp(32px, 6.5vw, 104px);
   background-color: var(--ed-cream);
 }
 
 .home-ed-hero-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(40px, 4.4vw, 64px);
+  font-size: clamp(42px, 4.6vw, 66px);
   font-weight: 400;
-  line-height: 1.06;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--ed-navy);
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   text-shadow: none;
 }
 
@@ -212,32 +202,32 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16.5px;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.78;
   color: var(--ed-body);
   max-width: 440px;
-  margin: 0 0 34px;
+  margin: 0 0 40px;
 }
 
 .home-ed-hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 28px;
 }
 
 .home-ed-hero-scroll-link {
-  margin-top: 40px;
-  padding-top: 22px;
-  border-top: 1px solid var(--ed-rule);
+  margin-top: 44px;
+  padding-top: 0;
+  border-top: none;
   max-width: 400px;
 }
 
 .home-ed-hero-scroll-link a {
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 400;
   color: var(--ed-muted);
   text-decoration: none;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.03em;
   transition: color 160ms ease;
 }
 
@@ -249,7 +239,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 560px;
+  min-height: 580px;
   background-color: #ebe4d8;
   overflow: hidden;
 }
@@ -269,18 +259,18 @@
 }
 
 /* ==========================================================================
-   2. Clinical Specification Strip (Replaces Mint Perks Bar)
+   2. Quiet Clinical Specification Strip (Zero Borders)
    ========================================================================== */
 .home-ed-specs-bar {
   background-color: var(--ed-white);
-  border-bottom: 1px solid var(--ed-rule);
-  padding: 18px 24px;
+  border: none;
+  padding: 28px 28px 12px;
   width: 100%;
   box-sizing: border-box;
 }
 
 .home-ed-specs-inner {
-  max-width: 1200px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -289,28 +279,28 @@
 }
 
 .home-ed-spec-item {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ed-navy);
-  letter-spacing: 0.01em;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ed-muted);
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
 .home-ed-spec-dot {
-  width: 4px;
-  height: 4px;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
   background-color: var(--ed-gold);
   flex-shrink: 0;
 }
 
 /* ==========================================================================
-   3. Featured Collections & Contact Lens Editorial Framing
+   3. Featured Collections & Contact Lenses (Borderless Product Presentation)
    ========================================================================== */
 .home-ed-wrapper .wp-carousel-section {
-  padding: 88px 0 80px;
+  padding: 96px 0 108px;
   background-color: var(--ed-white);
-  border-bottom: 1px solid var(--ed-rule);
+  border: none;
 }
 
 .home-ed-wrapper #lentes-contacto.wp-carousel-section {
@@ -319,7 +309,7 @@
 
 .home-ed-wrapper .wp-section-header {
   max-width: 1240px;
-  margin: 0 auto 38px;
+  margin: 0 auto 48px;
   padding: 0 40px;
   display: flex;
   align-items: flex-end;
@@ -328,7 +318,7 @@
 
 .home-ed-wrapper .wp-section-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
-  font-size: clamp(30px, 3.2vw, 42px) !important;
+  font-size: clamp(32px, 3.4vw, 44px) !important;
   font-weight: 400 !important;
   color: var(--ed-navy) !important;
   letter-spacing: -0.015em;
@@ -336,10 +326,10 @@
 }
 
 .home-ed-wrapper .slider-arrow-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 3px !important;
-  border: 1px solid var(--ed-rule) !important;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px !important;
+  border: 1px solid rgba(22, 34, 63, 0.16) !important;
   background: transparent !important;
   color: var(--ed-navy) !important;
   box-shadow: none !important;
@@ -357,23 +347,27 @@
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 40px 12px;
-  gap: 24px;
+  gap: 32px;
 }
 
+/* Borderless luxury product presentation — Oliver Peoples / Warby Parker feel */
 .home-ed-wrapper .wp-product-card {
-  border-radius: 3px !important;
-  border: 1px solid rgba(22, 34, 63, 0.08) !important;
-  background-color: #ffffff !important;
+  border-radius: 0 !important;
+  border: none !important;
+  background-color: transparent !important;
   box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.home-ed-wrapper #lentes-contacto .wp-product-card {
+  background-color: #ffffff !important;
   padding: 18px !important;
-  transition: border-color 180ms ease !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .home-ed-wrapper .wp-product-card:hover {
     box-shadow: none !important;
     transform: none !important;
-    border-color: rgba(22, 34, 63, 0.28) !important;
   }
   .home-ed-wrapper .wp-product-card:hover .wp-card-img {
     transform: none !important;
@@ -381,15 +375,15 @@
 }
 
 .home-ed-wrapper .wp-card-img-area {
-  border-radius: 2px !important;
-  background: #ffffff !important;
+  border-radius: 0 !important;
+  background: #f9f7f3 !important;
 }
 
 /* Mobile 2-row collection editorial polish */
 .home-ed-wrapper .home-collections-section {
   background-color: var(--ed-white);
-  padding: 48px 0 24px;
-  border-bottom: 1px solid var(--ed-rule);
+  padding: 56px 0 36px;
+  border: none;
 }
 
 .home-ed-wrapper .home-collection-title {
@@ -401,19 +395,19 @@
 
 .home-ed-wrapper .home-collection-see-all {
   color: var(--ed-navy) !important;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.35);
+  border-bottom: 1px solid rgba(22, 34, 63, 0.3);
   padding-bottom: 2px;
 }
 
 .home-ed-wrapper .home-collection-nav-btn {
-  border-radius: 3px !important;
-  border: 1px solid var(--ed-rule) !important;
+  border-radius: 2px !important;
+  border: 1px solid rgba(22, 34, 63, 0.16) !important;
   background: transparent !important;
 }
 
 .home-ed-wrapper .home-collection-card-item .wp-product-card {
-  border-radius: 3px !important;
-  border: 1px solid rgba(22, 34, 63, 0.09) !important;
+  border-radius: 0 !important;
+  border: none !important;
   box-shadow: none !important;
 }
 
@@ -422,26 +416,28 @@
   box-shadow: none !important;
 }
 
-/* Contact Lens Interactive Guide — Editorial Asymmetric Split (NO gradient card) */
+/* Contact Lens Interactive Guide — Open Asymmetric Split (Zero Box Border) */
 .home-ed-quiz-split {
-  max-width: 1160px;
-  margin: 64px auto 0;
+  max-width: 1120px;
+  margin: 88px auto 0;
   padding: 0 40px;
   box-sizing: border-box;
 }
 
 .home-ed-quiz-inner {
   display: grid;
-  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
-  background-color: var(--ed-white);
-  border: 1px solid var(--ed-rule);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 48%) minmax(0, 52%);
+  gap: 56px;
+  align-items: center;
+  background-color: transparent;
+  border: none;
 }
 
 .home-ed-quiz-media {
   position: relative;
   background-color: #eae4d9;
-  min-height: 280px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
 }
 
 .home-ed-quiz-media img {
@@ -452,7 +448,7 @@
 }
 
 .home-ed-quiz-body {
-  padding: 44px 48px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -462,18 +458,18 @@
 
 .home-ed-quiz-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(26px, 2.6vw, 34px);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--ed-navy);
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 
 .home-ed-quiz-desc {
   font-size: 15.5px;
-  line-height: 1.65;
+  line-height: 1.78;
   color: var(--ed-muted);
-  margin: 0 0 28px;
+  margin: 0 0 32px;
   max-width: 480px;
 }
 
@@ -481,44 +477,44 @@
    4. Editorial Asymmetric Services Gallery ("Lo que encuentras en Lensique")
    ========================================================================== */
 .home-ed-services {
-  padding: 104px 40px;
+  padding: 120px 40px;
   background-color: var(--ed-white);
-  border-bottom: 1px solid var(--ed-rule);
+  border: none;
 }
 
 .home-ed-services-container {
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
 .home-ed-services-head {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 32px;
+  gap: 40px;
   align-items: end;
-  padding-bottom: 40px;
-  margin-bottom: 52px;
-  border-bottom: 1px solid var(--ed-rule);
+  padding-bottom: 0;
+  margin-bottom: 72px;
+  border-bottom: none;
 }
 
 .home-ed-services-lead {
-  font-size: 15.5px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.78;
   color: var(--ed-muted);
   margin: 0;
-  max-width: 440px;
+  max-width: 460px;
   justify-self: end;
 }
 
 .home-ed-gallery-row {
   display: grid;
-  gap: 44px;
+  gap: 56px;
   align-items: start;
 }
 
 .home-ed-gallery-row--wide-left {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  margin-bottom: 64px;
+  margin-bottom: 84px;
 }
 
 .home-ed-gallery-row--wide-right {
@@ -541,7 +537,7 @@
   width: 100%;
   overflow: hidden;
   background-color: var(--ed-cream);
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .home-ed-service-photo--landscape {
@@ -569,37 +565,39 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ed-rule);
+  padding-top: 0;
+  border-top: none;
 }
 
 .home-ed-service-left {
   display: flex;
   align-items: baseline;
-  gap: 14px;
+  gap: 16px;
 }
 
+/* Large, thin editorial Playfair numeral */
 .home-ed-service-num {
-  font-family: 'Inter', sans-serif;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ed-gold-text);
-  letter-spacing: 0.06em;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--ed-gold);
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .home-ed-service-name {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(22px, 2vw, 27px);
+  font-size: clamp(23px, 2.2vw, 28px);
   font-weight: 400;
   color: var(--ed-navy);
   line-height: 1.2;
 }
 
 .home-ed-service-caption {
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.72;
   color: var(--ed-muted);
-  margin: 8px 0 0 30px;
+  margin: 10px 0 0 48px;
   max-width: 440px;
 }
 
@@ -607,8 +605,8 @@
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ed-navy);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 1px;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.25);
+  padding-bottom: 2px;
   white-space: nowrap;
   transition: border-color 160ms ease, color 160ms ease;
 }
@@ -619,20 +617,20 @@
 }
 
 /* ==========================================================================
-   5. ZEISS Editorial Chapter (Deep Solid Navy #16223f · Zero Gradients)
+   5. ZEISS Editorial Chapter (Deep Solid Navy · Large Serif Numerals · Zero Lines)
    ========================================================================== */
 .home-ed-zeiss {
   background-color: var(--ed-navy);
   color: var(--ed-cream);
-  padding: 108px 40px;
+  padding: 124px 40px;
 }
 
 .home-ed-zeiss-container {
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 64px;
+  gap: 72px;
   align-items: start;
 }
 
@@ -643,72 +641,80 @@
 
 .home-ed-zeiss-desc {
   font-size: 16px;
-  line-height: 1.7;
-  color: #e6e0d5;
-  margin: 22px 0 16px;
+  line-height: 1.78;
+  color: rgba(247, 243, 236, 0.84);
+  margin: 24px 0 18px;
+  max-width: 460px;
 }
 
 .home-ed-zeiss-backing {
   font-size: 15px;
-  line-height: 1.65;
-  color: #cdc5b8;
-  margin: 0 0 34px;
+  line-height: 1.74;
+  color: rgba(247, 243, 236, 0.72);
+  margin: 0 0 38px;
+  max-width: 460px;
 }
 
 .home-ed-zeiss-backing strong {
   color: var(--ed-cream);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .home-ed-zeiss-credit {
   font-size: 12px;
-  color: #b4ab9c;
-  margin: 24px 0 0;
-  line-height: 1.5;
+  font-style: italic;
+  color: rgba(247, 243, 236, 0.56);
+  margin: 28px 0 0;
+  line-height: 1.6;
 }
 
 .home-ed-zeiss-index {
-  border-top: 1px solid var(--ed-rule-dark);
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
 }
 
 .home-ed-zeiss-row {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 132px;
-  gap: 20px;
-  align-items: center;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--ed-rule-dark);
+  grid-template-columns: 52px minmax(0, 1fr) 140px;
+  gap: 24px;
+  align-items: start;
+  padding: 0;
+  border: none;
 }
 
 .home-ed-zeiss-num {
-  font-size: 12.5px;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 0.95;
   color: var(--ed-gold-on-dark);
-  letter-spacing: 0.06em;
+  letter-spacing: -0.02em;
 }
 
 .home-ed-zeiss-row-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 400;
   color: var(--ed-cream);
-  margin: 0 0 6px;
-  line-height: 1.25;
+  margin: 0 0 8px;
+  line-height: 1.24;
 }
 
 .home-ed-zeiss-row-desc {
-  font-size: 14px;
-  line-height: 1.55;
-  color: #d6cfc3;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: rgba(247, 243, 236, 0.76);
   margin: 0;
 }
 
 .home-ed-zeiss-thumb {
-  width: 132px;
-  height: 86px;
+  width: 140px;
+  height: 92px;
   overflow: hidden;
   background-color: #1f2e52;
-  border: 1px solid rgba(247, 243, 236, 0.12);
+  border: none;
 }
 
 .home-ed-zeiss-thumb img {
@@ -719,129 +725,48 @@
 }
 
 /* ==========================================================================
-   6. Editorial Reviews Override (Flat, Warm Cream #f7f3ec, Hairlines)
-   ========================================================================== */
-.home-ed-wrapper .reviews-section {
-  background-color: var(--ed-cream) !important;
-  padding: 96px 24px !important;
-  border-bottom: 1px solid var(--ed-rule);
-}
-
-.home-ed-wrapper .reviews-eyebrow {
-  color: var(--ed-gold-text) !important;
-  letter-spacing: 0.08em !important;
-  text-transform: none !important;
-  font-size: 12.5px !important;
-}
-
-.home-ed-wrapper .reviews-title {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
-  font-size: clamp(30px, 3.4vw, 44px) !important;
-  font-weight: 400 !important;
-  color: var(--ed-navy) !important;
-}
-
-.home-ed-wrapper .reviews-stat-bar {
-  background: transparent !important;
-  border: none !important;
-  border-top: 1px solid var(--ed-rule) !important;
-  border-bottom: 1px solid var(--ed-rule) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 12px 24px !important;
-}
-
-.home-ed-wrapper .reviews-rating-num,
-.home-ed-wrapper .reviews-count-text {
-  color: var(--ed-navy) !important;
-}
-
-.home-ed-wrapper .reviews-stars,
-.home-ed-wrapper .review-stars {
-  color: var(--ed-gold) !important;
-}
-
-.home-ed-wrapper .review-card {
-  background: var(--ed-white) !important;
-  border: 1px solid var(--ed-rule) !important;
-  border-top: 2px solid var(--ed-navy) !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
-  padding: 28px 26px !important;
-}
-
-.home-ed-wrapper .review-card:hover {
-  transform: none !important;
-  box-shadow: none !important;
-  border-top-color: var(--ed-gold) !important;
-}
-
-.home-ed-wrapper .review-avatar {
-  background: var(--ed-cream) !important;
-  color: var(--ed-navy) !important;
-  border: 1px solid var(--ed-rule) !important;
-  border-radius: 2px !important;
-}
-
-.home-ed-wrapper .reviews-nav-btn {
-  border-radius: 3px !important;
-  border: 1px solid var(--ed-rule) !important;
-  background: var(--ed-white) !important;
-  color: var(--ed-navy) !important;
-  box-shadow: none !important;
-}
-
-.home-ed-wrapper .reviews-nav-btn:hover {
-  background: var(--ed-navy) !important;
-  color: var(--ed-cream) !important;
-  border-color: var(--ed-navy) !important;
-}
-
-/* ==========================================================================
-   7. Editorial Location & Real Clinic Showcase ("Visítanos hoy mismo")
+   6. Editorial Location & Real Clinic Showcase (Pure Whitespace · Zero Lines)
    ========================================================================== */
 .home-ed-location {
   background-color: var(--ed-cream);
-  padding: 104px 40px;
-  border-top: 1px solid var(--ed-rule);
+  padding: 120px 40px;
 }
 
 .home-ed-location-grid {
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 64px;
-  align-items: start;
-}
-
-.home-ed-location-info {
-  display: flex;
-  flex-direction: column;
+  gap: 72px;
+  align-items: center;
 }
 
 .home-ed-location-list {
-  margin: 32px 0 36px;
-  border-top: 1px solid var(--ed-rule);
+  margin: 40px 0 44px;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
 .home-ed-location-row {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--ed-rule);
+  padding: 0;
+  border: none;
 }
 
 .home-ed-location-label {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ed-gold-text);
   margin-bottom: 6px;
 }
 
 .home-ed-location-value {
   font-size: 15.5px;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--ed-navy);
   margin: 0;
 }
@@ -850,13 +775,13 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 28px;
 }
 
 .home-ed-location-visuals {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .home-ed-showroom-photo {
@@ -876,7 +801,7 @@
 .home-ed-map-frame-wrap {
   width: 100%;
   height: 290px;
-  border: 1px solid var(--ed-rule);
+  border: none;
   background-color: #e8e3d9;
   overflow: hidden;
 }
@@ -886,6 +811,264 @@
   height: 100%;
   border: 0;
   display: block;
+}
+
+/* ==========================================================================
+   Site-Wide Editorial Footer (Calm Cream · Zero Dividing Lines)
+   ========================================================================== */
+.app-container.is-editorial-site .footer {
+  background-color: #f7f3ec;
+  border-top: none;
+  color: #16223f;
+  padding: 96px 40px 48px;
+}
+
+.app-container.is-editorial-site .footer-col h3,
+.app-container.is-editorial-site .footer-col h4 {
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #8f7a55;
+  margin-bottom: 22px;
+}
+
+.app-container.is-editorial-site .footer-col a {
+  color: #3a4454;
+  font-size: 14px;
+  transition: color 160ms ease;
+}
+
+.app-container.is-editorial-site .footer-col a:hover {
+  color: #16223f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.app-container.is-editorial-site .footer-support-block {
+  border-left: none;
+  padding-left: 32px;
+}
+
+.app-container.is-editorial-site .support-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .support-text {
+  color: #4b5565;
+  line-height: 1.65;
+}
+
+.app-container.is-editorial-site .support-action-item {
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .support-icon-circle {
+  border-radius: 50%;
+  border: 1px solid rgba(22, 34, 63, 0.22);
+  background-color: transparent;
+  color: #16223f;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.app-container.is-editorial-site .support-action-item:hover .support-icon-circle {
+  background-color: #16223f;
+  color: #f7f3ec;
+  border-color: #16223f;
+}
+
+.app-container.is-editorial-site .social-icons a {
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .social-icons a:hover {
+  color: #8f7a55;
+  opacity: 1;
+}
+
+.app-container.is-editorial-site .footer-bottom {
+  border-top: none;
+  padding-top: 24px;
+  color: #5a6577;
+}
+
+.app-container.is-editorial-site .footer-bottom a {
+  color: #3a4454;
+}
+
+.app-container.is-editorial-site .footer-bottom a:hover {
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .footer-region {
+  color: #16223f;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Site-Wide Editorial Catalog (/catalogo, /armazones, /marca/*)
+   Oliver Peoples / Warby Parker: Borderless Product Gallery · Zero Clutter
+   ========================================================================== */
+.app-container.is-editorial-site .catalog-standalone-wrapper {
+  background-color: #ffffff;
+  padding-top: 100px;
+}
+
+.app-container.is-editorial-site .catalog-standalone-title {
+  background-color: #f7f3ec;
+  border-bottom: none;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(34px, 4.2vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #16223f;
+  margin: 0;
+  padding: 72px 24px 64px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.app-container.is-editorial-site .full-catalog-view.standalone,
+.app-container.is-editorial-site .full-catalog-view.is-page {
+  background-color: #ffffff;
+}
+
+.app-container.is-editorial-site .catalog-toolbar {
+  background-color: #ffffff;
+  border-bottom: none;
+  box-shadow: none;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .filter-pill {
+  color: #64748b;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  font-size: 12.5px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .filter-pill:hover {
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .filter-pill.active {
+  color: #16223f;
+  border-bottom: 1.5px solid #b8a484;
+  font-weight: 500;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .custom-select-trigger {
+  border-radius: 2px;
+  border: 1px solid rgba(22, 34, 63, 0.16);
+  background-color: transparent;
+  color: #16223f;
+  box-shadow: none;
+  transition: border-color 160ms ease;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .custom-select-trigger:hover {
+  border-color: #16223f;
+}
+
+.app-container.is-editorial-site .catalog-toolbar .custom-select-dropdown {
+  border-radius: 2px;
+  border: 1px solid rgba(22, 34, 63, 0.12);
+  box-shadow: 0 12px 28px rgba(22, 34, 63, 0.08);
+}
+
+.app-container.is-editorial-site .catalog-search-input,
+.app-container.is-editorial-site .catalog-search-box input {
+  border-radius: 2px;
+  border-color: rgba(22, 34, 63, 0.16);
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .catalog-search-input:focus,
+.app-container.is-editorial-site .catalog-search-box input:focus {
+  border-color: #16223f;
+}
+
+/* Borderless product grid cards */
+.app-container.is-editorial-site .catalog-products .wp-product-card {
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
+  padding: 0;
+}
+
+.app-container.is-editorial-site .catalog-products .wp-product-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.app-container.is-editorial-site .catalog-products .wp-card-img-area {
+  border-radius: 0;
+  background-color: #f9f7f3;
+}
+
+.app-container.is-editorial-site .catalog-products .wp-card-brand {
+  color: #8f7a55;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.app-container.is-editorial-site .catalog-products .wp-card-name,
+.app-container.is-editorial-site .catalog-products .wp-card-price {
+  color: #16223f;
+  font-weight: 400;
+}
+
+/* Quiet bottom guarantee band in Catalog */
+.app-container.is-editorial-site .catalog-standalone-wrapper .statement-banner-section {
+  background-color: #f7f3ec;
+  border-top: none;
+  padding: 96px 24px;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .statement-eyebrow {
+  color: #8f7a55;
+  letter-spacing: 0.14em;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .statement-headline {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: #16223f;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .statement-block h4 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: #16223f;
+  font-size: 19px;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .btn-wp-primary {
+  background-color: #16223f;
+  color: #f7f3ec;
+  border: 1px solid #16223f;
+  border-radius: 2px;
+  box-shadow: none;
+  padding: 15px 30px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 180ms ease;
+}
+
+.app-container.is-editorial-site .catalog-standalone-wrapper .btn-wp-primary:hover {
+  background-color: #0e172c;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -902,25 +1085,25 @@
     aspect-ratio: 16 / 10;
   }
   .home-ed-hero-copy {
-    padding: 44px 28px 48px;
+    padding: 52px 28px 56px;
   }
   .home-ed-services-head {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
   }
   .home-ed-services-lead {
     justify-self: start;
   }
   .home-ed-zeiss-container {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 52px;
   }
   .home-ed-zeiss-sticky {
     position: static;
   }
   .home-ed-location-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 48px;
   }
 }
 
@@ -933,32 +1116,31 @@
     aspect-ratio: 4 / 3;
   }
   .home-ed-hero-copy {
-    padding: 32px 20px 36px;
+    padding: 40px 20px 44px;
   }
   .home-ed-hero-title {
-    font-size: 36px;
-    margin-bottom: 14px;
+    font-size: 38px;
+    margin-bottom: 16px;
   }
   .home-ed-hero-subtitle {
-    font-size: 15px;
-    margin-bottom: 24px;
+    font-size: 15.5px;
+    margin-bottom: 28px;
   }
   .home-ed-hero-actions {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
     width: 100%;
   }
   .home-ed-hero-actions .home-ed-btn-primary {
     width: 100%;
   }
   .home-ed-hero-scroll-link {
-    margin-top: 26px;
-    padding-top: 16px;
+    margin-top: 28px;
   }
 
   .home-ed-specs-bar {
-    padding: 12px 16px;
+    padding: 16px 16px 8px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -973,34 +1155,27 @@
 
   .home-ed-quiz-split {
     padding: 0 20px;
-    margin-top: 36px;
+    margin-top: 48px;
   }
   .home-ed-quiz-inner {
     grid-template-columns: 1fr;
-  }
-  .home-ed-quiz-media {
-    min-height: 200px;
-    aspect-ratio: 16 / 10;
-  }
-  .home-ed-quiz-body {
-    padding: 28px 22px;
+    gap: 28px;
   }
   .home-ed-quiz-body .home-ed-btn-primary {
     width: 100%;
   }
 
   .home-ed-services {
-    padding: 64px 20px;
+    padding: 72px 20px;
   }
   .home-ed-services-head {
-    padding-bottom: 24px;
-    margin-bottom: 32px;
+    margin-bottom: 44px;
   }
   .home-ed-gallery-row--wide-left,
   .home-ed-gallery-row--wide-right {
     grid-template-columns: 1fr;
-    gap: 36px;
-    margin-bottom: 36px;
+    gap: 48px;
+    margin-bottom: 48px;
   }
   .home-ed-service-photo--portrait {
     aspect-ratio: 4 / 3;
@@ -1010,15 +1185,17 @@
   }
 
   .home-ed-zeiss {
-    padding: 68px 20px;
+    padding: 76px 20px;
   }
   .home-ed-zeiss-row {
-    grid-template-columns: 28px minmax(0, 1fr) 92px;
-    gap: 14px;
-    padding: 18px 0;
+    grid-template-columns: 40px minmax(0, 1fr) 92px;
+    gap: 16px;
+  }
+  .home-ed-zeiss-num {
+    font-size: 28px;
   }
   .home-ed-zeiss-row-title {
-    font-size: 18px;
+    font-size: 19px;
   }
   .home-ed-zeiss-thumb {
     width: 92px;
@@ -1026,275 +1203,32 @@
   }
 
   .home-ed-location {
-    padding: 68px 20px;
+    padding: 76px 20px;
   }
   .home-ed-location-actions {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
   }
   .home-ed-location-actions .home-ed-btn-primary {
     width: 100%;
   }
   .home-ed-map-frame-wrap {
-    height: 250px;
+    height: 260px;
   }
-}
 
-/* ==========================================================================
-   Site-Wide Editorial Footer (Navy · Cream · Gold · Hairlines · Zero Gradient)
-   ========================================================================== */
-.app-container.is-editorial-site .footer {
-  background-color: #f7f3ec;
-  border-top: 1px solid rgba(22, 34, 63, 0.14);
-  color: #16223f;
-}
-
-.app-container.is-editorial-site .footer-col h3,
-.app-container.is-editorial-site .footer-col h4 {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #7b602d;
-  margin-bottom: 20px;
-}
-
-.app-container.is-editorial-site .footer-col a {
-  color: #2c374b;
-  transition: color 160ms ease;
-}
-
-.app-container.is-editorial-site .footer-col a:hover {
-  color: #16223f;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.app-container.is-editorial-site .footer-support-block {
-  border-left: 1px solid rgba(22, 34, 63, 0.14);
-}
-
-.app-container.is-editorial-site .support-title {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 22px;
-  font-weight: 400;
-  color: #16223f;
-}
-
-.app-container.is-editorial-site .support-text {
-  color: #475569;
-}
-
-.app-container.is-editorial-site .support-action-item {
-  color: #16223f;
-}
-
-.app-container.is-editorial-site .support-icon-circle {
-  border-radius: 3px;
-  border: 1px solid rgba(22, 34, 63, 0.22);
-  background-color: #ffffff;
-  color: #16223f;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
-}
-
-.app-container.is-editorial-site .support-action-item:hover .support-icon-circle {
-  background-color: #16223f;
-  color: #f7f3ec;
-  border-color: #16223f;
-}
-
-.app-container.is-editorial-site .social-icons a {
-  color: #16223f;
-}
-
-.app-container.is-editorial-site .social-icons a:hover {
-  color: #7b602d;
-  opacity: 1;
-}
-
-.app-container.is-editorial-site .footer-bottom {
-  border-top: 1px solid rgba(22, 34, 63, 0.14);
-  color: #475569;
-}
-
-.app-container.is-editorial-site .footer-bottom a {
-  color: #2c374b;
-}
-
-.app-container.is-editorial-site .footer-bottom a:hover {
-  color: #16223f;
-}
-
-.app-container.is-editorial-site .footer-region {
-  color: #16223f;
-}
-
-/* ==========================================================================
-   Site-Wide Editorial Catalog (/catalogo, /armazones, /marca/*)
-   Strictly visual layer — zero changes to filters, search, or product actions
-   ========================================================================== */
-.app-container.is-editorial-site .catalog-standalone-wrapper {
-  background-color: #ffffff;
-  padding-top: 108px;
-}
-
-.app-container.is-editorial-site .catalog-standalone-title {
-  background-color: #f7f3ec;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.12);
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(30px, 4vw, 48px);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  color: #16223f;
-  margin: 0;
-  padding: 52px 24px 44px;
-  text-align: center;
-  line-height: 1.12;
-}
-
-.app-container.is-editorial-site .full-catalog-view.standalone,
-.app-container.is-editorial-site .full-catalog-view.is-page {
-  background-color: #ffffff;
-}
-
-.app-container.is-editorial-site .catalog-toolbar {
-  background-color: #ffffff;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.12);
-  box-shadow: none;
-}
-
-.app-container.is-editorial-site .catalog-toolbar .filter-pill {
-  color: #475569;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  font-size: 13px;
-  border-bottom: 2px solid transparent;
-  transition: color 160ms ease, border-color 160ms ease;
-}
-
-.app-container.is-editorial-site .catalog-toolbar .filter-pill:hover {
-  color: #16223f;
-}
-
-.app-container.is-editorial-site .catalog-toolbar .filter-pill.active {
-  color: #16223f;
-  border-bottom: 2px solid #9a7b3e;
-  font-weight: 600;
-}
-
-.app-container.is-editorial-site .catalog-toolbar .custom-select-trigger {
-  border-radius: 3px;
-  border: 1px solid rgba(22, 34, 63, 0.18);
-  background-color: #ffffff;
-  color: #16223f;
-  box-shadow: none;
-  transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-.app-container.is-editorial-site .catalog-toolbar .custom-select-trigger:hover {
-  border-color: #16223f;
-  background-color: #f7f3ec;
-}
-
-.app-container.is-editorial-site .catalog-toolbar .custom-select-dropdown {
-  border-radius: 3px;
-  border: 1px solid rgba(22, 34, 63, 0.16);
-  box-shadow: 0 10px 24px rgba(22, 34, 63, 0.08);
-}
-
-.app-container.is-editorial-site .catalog-search-input,
-.app-container.is-editorial-site .catalog-search-box input {
-  border-radius: 3px;
-  border-color: rgba(22, 34, 63, 0.18);
-  color: #16223f;
-}
-
-.app-container.is-editorial-site .catalog-search-input:focus,
-.app-container.is-editorial-site .catalog-search-box input:focus {
-  border-color: #16223f;
-}
-
-.app-container.is-editorial-site .catalog-products .wp-product-card {
-  border-radius: 3px;
-  border: 1px solid rgba(22, 34, 63, 0.1);
-  box-shadow: none;
-  background-color: #ffffff;
-  transition: border-color 180ms ease;
-}
-
-.app-container.is-editorial-site .catalog-products .wp-product-card:hover {
-  transform: none;
-  box-shadow: none;
-  border-color: rgba(22, 34, 63, 0.3);
-}
-
-.app-container.is-editorial-site .catalog-products .wp-card-brand {
-  color: #7b602d;
-  letter-spacing: 0.08em;
-}
-
-.app-container.is-editorial-site .catalog-products .wp-card-name,
-.app-container.is-editorial-site .catalog-products .wp-card-price {
-  color: #16223f;
-}
-
-/* Editorial bottom guarantee section inside Catalog */
-.app-container.is-editorial-site .catalog-standalone-wrapper .statement-banner-section {
-  background-color: #f7f3ec;
-  border-top: 1px solid rgba(22, 34, 63, 0.12);
-  padding: 72px 24px;
-}
-
-.app-container.is-editorial-site .catalog-standalone-wrapper .statement-eyebrow {
-  color: #7b602d;
-  letter-spacing: 0.1em;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.app-container.is-editorial-site .catalog-standalone-wrapper .statement-headline {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  color: #16223f;
-}
-
-.app-container.is-editorial-site .catalog-standalone-wrapper .statement-block h4 {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  color: #16223f;
-  font-size: 18px;
-}
-
-.app-container.is-editorial-site .catalog-standalone-wrapper .btn-wp-primary {
-  background-color: #16223f;
-  color: #f7f3ec;
-  border: 1px solid #16223f;
-  border-radius: 3px;
-  box-shadow: none;
-  padding: 14px 28px;
-  font-weight: 500;
-  transition: background-color 180ms ease;
-}
-
-.app-container.is-editorial-site .catalog-standalone-wrapper .btn-wp-primary:hover {
-  background-color: #0e172c;
-  transform: none;
-  box-shadow: none;
-}
-
-@media (max-width: 768px) {
   .app-container.is-editorial-site .catalog-standalone-wrapper {
-    padding-top: 96px !important;
+    padding-top: 90px !important;
   }
   .app-container.is-editorial-site .catalog-standalone-title {
-    padding: 36px 20px 30px;
-    font-size: 30px;
+    padding: 44px 20px 38px;
+    font-size: 32px;
+  }
+  .app-container.is-editorial-site .footer {
+    padding: 64px 20px 36px;
   }
   .app-container.is-editorial-site .footer-support-block {
-    border-left: none;
-    border-top: 1px solid rgba(22, 34, 63, 0.14);
-    padding-top: 32px;
     padding-left: 0;
+    padding-top: 24px;
   }
 }

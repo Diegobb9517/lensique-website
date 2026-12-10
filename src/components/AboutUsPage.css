@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Página Nosotros (About Us) - Óptica Lensique (Editorial Unificado)
-   Palette: Navy #16223f · Cream #f7f3ec · Gold Accent #9a7b3e (Zero Gradients)
+   Página Nosotros (About Us) — Luxury Editorial Minimalism (Óptica Lensique)
+   Reference: Oliver Peoples / Ace & Tate · Pure Whitespace · Zero Boxes/Dividers
+   Palette: Navy #16223f · Cream #f7f3ec · Muted Gold #b8a484 / #8f7a55
    ========================================================================== */
 
 .about-page-wrapper {
@@ -12,68 +13,57 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Hero Editorial
+   1. Hero Editorial (Spacious Cream · Narrow 640px Copy)
    -------------------------------------------------------------------------- */
 .about-hero {
   position: relative;
-  padding: 84px 24px 72px;
+  padding: 108px 24px 96px;
   background-color: #f7f3ec;
   text-align: center;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
 }
 
 .about-hero-container {
-  max-width: 860px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
 .about-hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 0;
-  border-radius: 0;
-  background-color: transparent;
-  color: #7b602d;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  background: transparent;
+  color: #8f7a55;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 18px;
-}
-
-.about-hero-badge::before {
-  content: '';
-  display: inline-block;
-  width: 22px;
-  height: 1px;
-  background-color: #9a7b3e;
-  flex-shrink: 0;
+  margin-bottom: 24px;
 }
 
 .about-hero-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(36px, 4.8vw, 56px);
+  font-size: clamp(38px, 4.8vw, 58px);
   font-weight: 400;
   color: #16223f;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  margin: 0 0 22px;
+  margin: 0 0 24px;
 }
 
 .about-hero-text {
-  font-size: clamp(16px, 1.8vw, 18.5px);
-  line-height: 1.7;
-  color: #2c374b;
-  margin: 0 auto 36px;
-  max-width: 740px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: #3a4454;
+  margin: 0 auto 42px;
+  max-width: 620px;
 }
 
 .about-hero-actions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
@@ -86,10 +76,10 @@
   background-color: #16223f;
   color: #f7f3ec;
   border: 1px solid #16223f;
-  border-radius: 3px;
-  font-size: 15px;
+  border-radius: 2px;
+  font-size: 14.5px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: background-color 180ms ease, border-color 180ms ease;
   box-shadow: none;
@@ -110,9 +100,9 @@
   padding: 15px 28px;
   background-color: transparent;
   color: #16223f;
-  border: 1px solid rgba(22, 34, 63, 0.32);
-  border-radius: 3px;
-  font-size: 15px;
+  border: 1px solid rgba(22, 34, 63, 0.28);
+  border-radius: 2px;
+  font-size: 14.5px;
   font-weight: 500;
   cursor: pointer;
   transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
@@ -126,40 +116,29 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Galería de Instalaciones (Tour Visual Editorial)
+   2. Galería de Instalaciones (Borderless Architectural Photography)
    -------------------------------------------------------------------------- */
 .about-gallery-section {
-  padding: 96px 24px;
+  padding: 112px 28px;
   background-color: #ffffff;
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
 .about-section-header {
   text-align: center;
-  max-width: 720px;
-  margin: 0 auto 60px;
+  max-width: 640px;
+  margin: 0 auto 72px;
 }
 
 .about-section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
-  font-weight: 600;
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #7b602d;
-  margin-bottom: 12px;
-}
-
-.about-section-badge::before {
-  content: '';
-  display: inline-block;
-  width: 20px;
-  height: 1px;
-  background-color: #9a7b3e;
-  flex-shrink: 0;
+  letter-spacing: 0.14em;
+  color: #8f7a55;
+  margin-bottom: 16px;
 }
 
 .about-section-title {
@@ -167,42 +146,39 @@
   font-size: clamp(30px, 3.6vw, 44px);
   font-weight: 400;
   color: #16223f;
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.015em;
-  margin: 0 0 16px;
+  margin: 0 0 18px;
 }
 
 .about-section-subtitle {
-  font-size: 16.5px;
-  color: #475569;
-  line-height: 1.65;
+  font-size: 16px;
+  color: #4b5565;
+  line-height: 1.78;
   margin: 0;
 }
 
-/* Layout del grid fotográfico */
+/* Layout del grid fotográfico — puro aire entre piezas, sin bordes ni cajas */
 .about-gallery-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 36px 28px;
+  gap: 64px 40px;
 }
 
-/* Tarjeta Destacada (Gran angular consultorio): ocupa 12 columnas */
+/* Pieza protagonista (Gran angular consultorio) */
 .about-card-featured {
   grid-column: span 12;
-  position: relative;
-  border-radius: 2px;
-  overflow: hidden;
+  background: transparent;
+  border: none;
   box-shadow: none;
-  background-color: #16223f;
-  border: 1px solid rgba(22, 34, 63, 0.12);
 }
 
 .about-card-featured .about-card-img-wrap {
   width: 100%;
-  height: 500px;
-  position: relative;
+  height: 540px;
   overflow: hidden;
   background-color: #ebe4d8;
+  margin-bottom: 28px;
 }
 
 .about-card-featured .about-card-img {
@@ -212,74 +188,56 @@
   display: block;
 }
 
-/* Solid deep navy editorial caption bar (zero gradient) */
 .about-card-featured .about-card-overlay {
   position: static;
-  padding: 32px 36px;
-  background-color: #16223f;
-  color: #f7f3ec;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  border-top: 2px solid #9a7b3e;
+  padding: 0;
+  background: transparent;
+  color: #16223f;
+  max-width: 640px;
 }
 
 .about-card-featured .about-card-tag {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 0;
-  border-radius: 0;
-  background-color: transparent;
-  color: #d2b476;
-  font-size: 12px;
-  font-weight: 600;
+  display: block;
+  color: #8f7a55;
+  font-size: 11.5px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   margin-bottom: 10px;
 }
 
 .about-card-featured .about-card-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(24px, 2.6vw, 32px);
+  font-size: clamp(26px, 2.8vw, 34px);
   font-weight: 400;
-  margin: 0 0 10px;
-  color: #f7f3ec;
-  line-height: 1.2;
+  margin: 0 0 12px;
+  color: #16223f;
+  line-height: 1.18;
 }
 
 .about-card-featured .about-card-desc {
   font-size: 15.5px;
-  line-height: 1.65;
-  color: rgba(247, 243, 236, 0.85);
-  max-width: 720px;
+  line-height: 1.76;
+  color: #4b5565;
   margin: 0;
 }
 
-/* Tarjetas medianas (6 columnas en desktop) */
+/* Piezas medianas (6 columnas en desktop) */
 .about-card-half {
   grid-column: span 6;
-  background: #ffffff;
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: none;
+  background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  transition: border-color 180ms ease;
-}
-
-.about-card-half:hover {
-  border-bottom-color: #9a7b3e;
 }
 
 .about-card-half .about-card-img-wrap {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  position: relative;
   background-color: #ebe4d8;
-  border-radius: 2px;
+  margin-bottom: 22px;
 }
 
 .about-card-half .about-card-img {
@@ -290,68 +248,55 @@
 }
 
 .about-card-half .about-card-body {
-  padding: 22px 4px 26px;
+  padding: 0;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .about-card-half .about-card-tag {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 0;
-  border-radius: 0;
-  background-color: transparent;
-  color: #7b602d;
-  border: none;
-  font-size: 12px;
-  font-weight: 600;
+  display: block;
+  color: #8f7a55;
+  font-size: 11.5px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   margin-bottom: 10px;
 }
 
 .about-card-half .about-card-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 23px;
+  font-weight: 400;
   color: #16223f;
   margin: 0 0 10px;
-  line-height: 1.25;
+  line-height: 1.24;
 }
 
 .about-card-half .about-card-desc {
-  font-size: 14.5px;
-  color: #475569;
-  line-height: 1.65;
+  font-size: 15px;
+  color: #4b5565;
+  line-height: 1.75;
   margin: 0;
+  max-width: 520px;
 }
 
-/* Tarjetas en tercio (4 columnas en desktop) */
+/* Piezas en tercio (4 columnas en desktop) */
 .about-card-third {
   grid-column: span 4;
-  background: #ffffff;
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: none;
+  background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(22, 34, 63, 0.14);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  transition: border-color 180ms ease;
-}
-
-.about-card-third:hover {
-  border-bottom-color: #9a7b3e;
 }
 
 .about-card-third .about-card-img-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  position: relative;
   background-color: #ebe4d8;
-  border-radius: 2px;
+  margin-bottom: 20px;
 }
 
 .about-card-third .about-card-img {
@@ -362,30 +307,26 @@
 }
 
 .about-card-third .about-card-body {
-  padding: 20px 4px 24px;
+  padding: 0;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .about-card-third .about-card-tag {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 0;
-  border-radius: 0;
-  background-color: transparent;
-  color: #7b602d;
-  font-size: 11.5px;
-  font-weight: 600;
+  display: block;
+  color: #8f7a55;
+  font-size: 11px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   margin-bottom: 8px;
 }
 
 .about-card-third .about-card-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 21px;
+  font-weight: 400;
   color: #16223f;
   margin: 0 0 8px;
   line-height: 1.25;
@@ -393,143 +334,128 @@
 
 .about-card-third .about-card-desc {
   font-size: 14.5px;
-  color: #475569;
-  line-height: 1.6;
+  color: #4b5565;
+  line-height: 1.72;
   margin: 0;
 }
 
 /* --------------------------------------------------------------------------
-   3. Pilares / Compromiso (Editorial Hairlines on Cream)
+   3. Pilares / Compromiso (Tonal Cream · Zero Boxes · Zero Lines)
    -------------------------------------------------------------------------- */
 .about-pillars-section {
-  padding: 96px 24px;
+  padding: 112px 28px;
   background-color: #f7f3ec;
-  border-top: 1px solid rgba(22, 34, 63, 0.12);
-  border-bottom: 1px solid rgba(22, 34, 63, 0.12);
 }
 
 .about-pillars-container {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 .about-pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 36px;
+  gap: 56px;
 }
 
 .about-pillar-card {
   background: transparent;
-  padding: 28px 4px 12px;
-  border-radius: 0;
+  padding: 0;
   border: none;
-  border-top: 1px solid rgba(22, 34, 63, 0.2);
   box-shadow: none;
   text-align: left;
-  transition: border-color 180ms ease;
-}
-
-.about-pillar-card:hover {
-  border-top-color: #9a7b3e;
 }
 
 .about-pillar-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 3px;
-  background: #ffffff;
-  border: 1px solid rgba(154, 123, 62, 0.3);
-  color: #7b602d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
+  color: #8f7a55;
+  display: inline-flex;
+  margin-bottom: 18px;
 }
 
 .about-pillar-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 23px;
+  font-weight: 400;
   color: #16223f;
   margin: 0 0 12px;
-  line-height: 1.25;
+  line-height: 1.24;
 }
 
 .about-pillar-text {
   font-size: 15px;
-  color: #2c374b;
-  line-height: 1.68;
+  color: #3a4454;
+  line-height: 1.78;
   margin: 0;
 }
 
 /* --------------------------------------------------------------------------
-   4. Tarjeta de Ubicación y Visita (Solid Navy · Zero Gradient)
+   4. Ubicación y Visita (Full-Bleed Calm Solid Navy · Zero Floating Card Box)
    -------------------------------------------------------------------------- */
 .about-location-section {
-  padding: 96px 24px 108px;
-  background-color: #ffffff;
+  padding: 112px 28px;
+  background-color: #16223f;
 }
 
 .about-location-card {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
-  background-color: #16223f;
-  border-radius: 3px;
-  padding: 56px 52px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   color: #f7f3ec;
   box-shadow: none;
-  border-top: 2px solid #9a7b3e;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 52px;
+  gap: 64px;
   align-items: center;
 }
 
 .about-location-info h2 {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(28px, 3.2vw, 40px);
+  font-size: clamp(30px, 3.4vw, 42px);
   font-weight: 400;
   color: #f7f3ec;
-  margin: 0 0 16px;
-  line-height: 1.15;
+  margin: 0 0 18px;
+  line-height: 1.14;
 }
 
 .about-location-info p {
-  color: rgba(247, 243, 236, 0.84);
+  color: rgba(247, 243, 236, 0.8);
   font-size: 16px;
-  line-height: 1.65;
-  margin: 0 0 32px;
+  line-height: 1.75;
+  margin: 0 0 36px;
+  max-width: 500px;
 }
 
 .about-location-items {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-bottom: 36px;
+  gap: 22px;
+  margin-bottom: 40px;
 }
 
 .about-loc-item {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  color: rgba(247, 243, 236, 0.88);
+  color: rgba(247, 243, 236, 0.86);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .about-loc-item svg {
-  color: #d2b476;
+  color: #b8a484;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .about-loc-item strong {
   color: #f7f3ec;
   display: block;
-  font-size: 14.5px;
-  font-weight: 600;
-  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 3px;
 }
 
 .about-location-actions {
@@ -543,12 +469,12 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
+  padding: 15px 28px;
   background-color: #f7f3ec;
   color: #16223f;
   border: 1px solid #f7f3ec;
-  border-radius: 3px;
-  font-size: 15px;
+  border-radius: 2px;
+  font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -566,12 +492,12 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
+  padding: 15px 28px;
   background-color: transparent;
   color: #f7f3ec;
-  border: 1px solid rgba(247, 243, 236, 0.42);
-  border-radius: 3px;
-  font-size: 15px;
+  border: 1px solid rgba(247, 243, 236, 0.36);
+  border-radius: 2px;
+  font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -580,25 +506,22 @@
 
 .about-btn-wa:hover {
   background-color: rgba(247, 243, 236, 0.1);
-  border-color: #d2b476;
+  border-color: #f7f3ec;
   color: #f7f3ec;
 }
 
 .about-location-media {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   width: 100%;
 }
 
 .about-location-facade {
   position: relative;
-  border-radius: 2px;
   overflow: hidden;
-  box-shadow: none;
   background: #0e172c;
-  border: 1px solid rgba(247, 243, 236, 0.16);
-  height: 210px;
+  height: 220px;
 }
 
 .about-facade-img {
@@ -610,25 +533,21 @@
 
 .about-facade-tag {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
-  background: rgba(22, 34, 63, 0.9);
+  bottom: 14px;
+  left: 14px;
+  background: rgba(22, 34, 63, 0.88);
   color: #f7f3ec;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   padding: 5px 12px;
-  border-radius: 2px;
-  border: 1px solid rgba(210, 180, 118, 0.45);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .about-location-map {
-  border-radius: 2px;
   overflow: hidden;
-  box-shadow: none;
-  border: 1px solid rgba(247, 243, 236, 0.16);
-  background: #ffffff;
-  height: 220px;
+  background: #e8e3d9;
+  height: 230px;
 }
 
 .about-location-map iframe {
@@ -643,22 +562,19 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
   .about-card-featured .about-card-img-wrap {
-    height: 340px;
+    height: 360px;
   }
-  .about-card-half {
-    grid-column: span 12;
-  }
+  .about-card-half,
   .about-card-third {
     grid-column: span 12;
   }
   .about-pillars-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 40px;
   }
   .about-location-card {
     grid-template-columns: 1fr;
-    padding: 36px 24px;
-    gap: 32px;
+    gap: 44px;
   }
 }
 
@@ -667,7 +583,7 @@
     padding-top: 88px;
   }
   .about-hero {
-    padding: 52px 20px 44px;
+    padding: 64px 20px 56px;
   }
   .about-hero-actions {
     flex-direction: column;
@@ -678,19 +594,22 @@
     width: 100%;
   }
   .about-gallery-section {
-    padding: 56px 20px;
+    padding: 68px 20px;
+  }
+  .about-section-header {
+    margin-bottom: 48px;
+  }
+  .about-gallery-grid {
+    gap: 48px;
   }
   .about-card-featured .about-card-img-wrap {
     height: 240px;
   }
-  .about-card-featured .about-card-overlay {
-    padding: 24px 20px;
-  }
   .about-pillars-section {
-    padding: 56px 20px;
+    padding: 68px 20px;
   }
   .about-location-section {
-    padding: 56px 16px 72px;
+    padding: 68px 20px;
   }
   .about-location-actions {
     flex-direction: column;
@@ -703,6 +622,6 @@
     height: 185px;
   }
   .about-location-map {
-    height: 200px;
+    height: 210px;
   }
 }

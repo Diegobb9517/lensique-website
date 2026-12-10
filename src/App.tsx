@@ -3165,20 +3165,17 @@ function App() {
           </section>
         )}
 
-        {/* 4. Disciplined 2x2 Warby-Style Services Photo Grid */}
+        {/* 4. Full-Bleed Edge-to-Edge 2x2 Services Photo Grid */}
         <section id="servicios" className="home-ed-services">
-          <div className="home-ed-services-container">
-            <div className="home-ed-services-head">
-              <div>
-                <span className="home-ed-eyebrow">Atención clínica y óptica</span>
-                <h2 className="home-ed-section-h2">Lo que encuentras en Lensique</h2>
-              </div>
-              <p className="home-ed-services-lead">
-                Respaldo médico, equipo digital y curaduría óptica en Zapopan.
-              </p>
-            </div>
+          <div className="home-ed-services-head">
+            <span className="home-ed-eyebrow">Atención clínica y óptica</span>
+            <h2 className="home-ed-section-h2">Lo que encuentras en Lensique</h2>
+            <p className="home-ed-services-lead">
+              Respaldo médico, equipo digital y curaduría óptica en Zapopan.
+            </p>
+          </div>
 
-            <div ref={servicesSliderRef} className="home-ed-services-grid">
+          <div ref={servicesSliderRef} className="home-ed-services-grid">
               <button
                 type="button"
                 className="home-ed-service-feature"
@@ -3289,22 +3286,19 @@ function App() {
                 </p>
               </button>
             </div>
-          </div>
         </section>
 
-        {/* 5. ZEISS Uniform Photo-First Grid — Solid Deep Navy #16223f */}
+        {/* 5. ZEISS Full-Bleed Edge-to-Edge 5-Panel Band — Solid Deep Navy #16223f */}
         <section id="calidad-micas" className="home-ed-zeiss">
-          <div className="home-ed-zeiss-container">
-            <div className="home-ed-zeiss-header">
-              <div>
-                <span className="home-ed-eyebrow home-ed-eyebrow--dark">Tecnología óptica ZEISS</span>
-                <h2 className="home-ed-section-h2 home-ed-section-h2--dark">
-                  ¿Por qué importa la calidad de tus micas?
-                </h2>
-                <p className="home-ed-zeiss-desc">
-                  Ingeniería alemana ZEISS para mayor nitidez, protección visual y durabilidad diaria.
-                </p>
-              </div>
+          <div className="home-ed-zeiss-header">
+            <span className="home-ed-eyebrow home-ed-eyebrow--dark">Tecnología óptica ZEISS</span>
+            <h2 className="home-ed-section-h2 home-ed-section-h2--dark">
+              ¿Por qué importa la calidad de tus micas?
+            </h2>
+            <p className="home-ed-zeiss-desc">
+              Ingeniería alemana ZEISS para mayor nitidez, protección visual y durabilidad diaria.
+            </p>
+            <div className="home-ed-zeiss-cta-wrap">
               <a
                 href="/micas#cotizador-micas"
                 className="home-ed-btn-primary home-ed-btn-primary--light"
@@ -3322,29 +3316,31 @@ function App() {
                 Elegir mis micas
               </a>
             </div>
+          </div>
 
-            <div className="home-ed-zeiss-grid">
-              {[
-                { slot: 'home-zeiss-01', title: 'ZEISS BlueGuard', desc: 'Filtra luz azul de pantallas y reduce fatiga.', img: zeissBlueGuardImg },
-                { slot: 'home-zeiss-02', title: 'ZEISS PhotoFusion X', desc: 'Se oscurece al sol y se aclara en interiores.', img: zeissPhotoFusionImg },
-                { slot: 'home-zeiss-03', title: 'ZEISS DuraVision', desc: 'Antirreflejante de máxima nitidez y resistencia.', img: zeissDuraVisionImg },
-                { slot: 'home-zeiss-04', title: 'ZEISS Progresivo', desc: 'Enfoque continuo de lejos, intermedia y cerca.', img: zeissSmartLifeImg },
-                { slot: 'home-zeiss-05', title: 'ZEISS UVProtect', desc: 'Protección UV total en micas transparentes.', img: zeissUVProtectImg }
-              ].map((item) => (
-                <div key={item.slot} className="home-ed-zeiss-item" data-photo-slot={item.slot}>
-                  <div className="home-ed-zeiss-photo">
-                    <img src={item.img} alt={item.title} loading="lazy" decoding="async" width="480" height="360" />
-                  </div>
+          <div className="home-ed-zeiss-grid">
+            {[
+              { slot: 'home-zeiss-01', title: 'ZEISS BlueGuard', desc: 'Filtra luz azul de pantallas y reduce fatiga.', img: zeissBlueGuardImg },
+              { slot: 'home-zeiss-02', title: 'ZEISS PhotoFusion X', desc: 'Se oscurece al sol y se aclara en interiores.', img: zeissPhotoFusionImg },
+              { slot: 'home-zeiss-03', title: 'ZEISS DuraVision', desc: 'Antirreflejante de máxima nitidez y resistencia.', img: zeissDuraVisionImg },
+              { slot: 'home-zeiss-04', title: 'ZEISS Progresivo', desc: 'Enfoque continuo de lejos, intermedia y cerca.', img: zeissSmartLifeImg },
+              { slot: 'home-zeiss-05', title: 'ZEISS UVProtect', desc: 'Protección UV total en micas transparentes.', img: zeissUVProtectImg }
+            ].map((item) => (
+              <div key={item.slot} className="home-ed-zeiss-item" data-photo-slot={item.slot}>
+                <div className="home-ed-zeiss-photo">
+                  <img src={item.img} alt={item.title} loading="lazy" decoding="async" width="480" height="360" />
+                </div>
+                <div className="home-ed-zeiss-caption">
                   <h3 className="home-ed-zeiss-item-title">{item.title}</h3>
                   <p className="home-ed-zeiss-item-desc">{item.desc}</p>
                 </div>
-              ))}
-            </div>
-
-            <p className="home-ed-zeiss-credit">
-              Imágenes y marca ZEISS usadas con autorización. © Carl Zeiss.
-            </p>
+              </div>
+            ))}
           </div>
+
+          <p className="home-ed-zeiss-credit">
+            Imágenes y marca ZEISS usadas con autorización. © Carl Zeiss.
+          </p>
         </section>
 
 

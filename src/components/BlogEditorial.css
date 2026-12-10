@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Blog & Artículos — Warby Parker Disciplined Photo-First Grid System
-   - Playfair Display ONLY on H1
-   - Clean geometric sans-serif (Inter) everywhere else
-   - Uniform 1200px container · 24px gutter · identical 4:3 thumbnails
+   Blog & Artículos — Definitive Warby Parker Edge-to-Edge Symmetry
+   - Centered Header + Full-Bleed Edge-to-Edge 2x2 Touching Photo Grid (gap: 0)
+   - Playfair Display ONLY on main section headlines · Inter sans-serif rest
    ========================================================================== */
 
 .blog-ed-page {
@@ -14,27 +13,26 @@
 }
 
 .blog-ed-hero {
-  background-color: #f7f3ec;
-  padding: 56px 24px;
+  background-color: #fbf9f4;
+  padding: 72px 24px;
   text-align: center;
 }
 
 .blog-ed-hero-inner {
-  max-width: 600px;
+  max-width: 580px;
   margin: 0 auto;
 }
 
 .blog-ed-eyebrow {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #8f7a55;
+  letter-spacing: 0.14em;
+  color: #7b602d;
   margin-bottom: 10px;
 }
 
-/* ONLY Playfair Display serif headline on Blog list */
 .blog-ed-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: clamp(36px, 4.4vw, 52px);
@@ -47,38 +45,49 @@
 
 .blog-ed-subtitle {
   font-size: 15.5px;
-  line-height: 1.55;
-  color: #475569;
+  line-height: 1.6;
+  color: #3a4454;
   margin: 0;
 }
 
+/* Full-Bleed Edge-to-Edge 2x2 Touching Photo Mosaic (gap: 0 · border-radius: 0) */
 .blog-ed-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 64px 24px 80px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* Disciplined Uniform 2-Column Photo Grid (All 4:3) */
 .blog-ed-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 24px;
+  gap: 0;
+  width: 100%;
 }
 
 .blog-ed-card {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   text-decoration: none;
   color: inherit;
+  padding-bottom: 48px;
+  background-color: #ffffff;
+}
+
+.blog-ed-card:nth-child(2),
+.blog-ed-card:nth-child(3) {
+  background-color: #fbf9f4;
 }
 
 .blog-ed-card-media {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 4px;
-  background-color: #eae7e0;
-  margin-bottom: 14px;
+  border-radius: 0;
+  background-color: #ebe6dc;
+  margin-bottom: 24px;
 }
 
 .blog-ed-card-media img {
@@ -96,35 +105,38 @@
 .blog-ed-card-body {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  align-items: center;
+  padding: 0 32px;
+  max-width: 480px;
 }
 
 .blog-ed-meta {
-  font-size: 12px;
-  font-weight: 500;
-  color: #8f7a55;
-  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7b602d;
+  margin-bottom: 8px;
 }
 
 .blog-ed-card-title {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 500;
   color: #16223f;
-  line-height: 1.28;
-  letter-spacing: -0.01em;
-  margin: 0 0 8px;
+  line-height: 1.3;
+  margin: 0 0 10px;
 }
 
 .blog-ed-card:hover .blog-ed-card-title {
-  color: #8f7a55;
+  color: #7b602d;
 }
 
 .blog-ed-card-excerpt {
   font-size: 14.5px;
-  line-height: 1.5;
-  color: #475569;
-  margin: 0 0 12px;
+  line-height: 1.55;
+  color: #4b5565;
+  margin: 0 0 16px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -138,11 +150,12 @@
   font-size: 14px;
   font-weight: 500;
   color: #16223f;
-  margin-top: auto;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.36);
+  padding-bottom: 2px;
 }
 
 /* ==========================================================================
-   Individual Blog Post View (Clean Sans-Serif Body · ONLY H1 in Playfair)
+   Individual Blog Post View
    ========================================================================== */
 .blog-post-page {
   background-color: #ffffff;
@@ -159,19 +172,19 @@
 }
 
 .blog-post-wrap {
-  max-width: 720px;
+  max-width: 700px;
   margin: 0 auto;
-  padding: 48px 24px 88px;
+  padding: 56px 24px 96px;
 }
 
 .blog-post-back {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #475569;
+  color: #7b602d;
   text-decoration: none;
-  margin-bottom: 24px;
-  font-size: 14px;
+  margin-bottom: 28px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 
@@ -183,9 +196,9 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 4px;
-  background-color: #eae7e0;
-  margin-bottom: 36px;
+  border-radius: 0;
+  background-color: #ebe6dc;
+  margin-bottom: 40px;
 }
 
 .blog-post-cover img {
@@ -196,34 +209,32 @@
 }
 
 .blog-content-wrapper {
-  color: #334155;
+  color: #3a4454;
 }
 
-/* ONLY Playfair Display serif headline on Blog post */
 .blog-content-wrapper h1 {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(32px, 4vw, 44px);
+  font-size: clamp(32px, 4vw, 46px);
   font-weight: 400;
   color: #16223f;
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   line-height: 1.12;
   letter-spacing: -0.02em;
 }
 
 .blog-content-wrapper h2 {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  font-weight: 400;
   color: #16223f;
-  margin-top: 40px;
+  margin-top: 44px;
   margin-bottom: 14px;
 }
 
 .blog-content-wrapper h3 {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500;
   color: #16223f;
   margin-top: 28px;
   margin-bottom: 10px;
@@ -232,14 +243,19 @@
 .blog-content-wrapper p,
 .blog-content-wrapper li {
   font-size: 16px;
-  line-height: 1.7;
-  color: #334155;
-  margin-bottom: 16px;
+  line-height: 1.72;
+  color: #3a4454;
+  margin-bottom: 18px;
+}
+
+.blog-content-wrapper strong {
+  color: #16223f;
+  font-weight: 500;
 }
 
 .blog-content-wrapper ul,
 .blog-content-wrapper ol {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   padding-left: 20px;
 }
 
@@ -251,12 +267,12 @@
 }
 
 .blog-content-wrapper blockquote {
-  border-left: 2px solid #8f7a55;
+  border-left: 1.5px solid #9a7b3e;
   background: transparent;
   padding: 2px 0 2px 20px;
-  margin: 28px 0;
+  margin: 32px 0;
   font-style: italic;
-  font-size: 16.5px;
+  font-size: 17px;
   color: #16223f;
 }
 
@@ -292,16 +308,18 @@
     padding-top: 88px;
   }
   .blog-ed-hero {
-    padding: 40px 16px;
-  }
-  .blog-ed-container {
-    padding: 40px 16px 64px;
+    padding: 48px 20px;
   }
   .blog-ed-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+  }
+  .blog-ed-card:nth-child(even) {
+    background-color: #fbf9f4;
+  }
+  .blog-ed-card:nth-child(odd) {
+    background-color: #ffffff;
   }
   .blog-post-wrap {
-    padding: 28px 16px 64px;
+    padding: 32px 20px 68px;
   }
 }

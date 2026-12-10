@@ -1,35 +1,34 @@
 /* ==========================================================================
-   Lensique Site-Wide — Warby Parker Disciplined Photo-First Grid System
-   Rules:
-   - Playfair Display serif ONLY on 1 main H1 per page
-   - Clean geometric sans-serif (Inter) for everything else
-   - Unified container (1200px), uniform 24px grid gutter, even 72px rhythm
-   - Square 1:1 product photos on soft neutral #f5f4f0 (pure #ffffff for CL)
-   - Zero gradients, minimal motion, zero functional changes
+   Lensique Site-Wide — Definitive Warby Parker Symmetrical Edge-to-Edge System
+   1. Centered or full-bleed 50/50 composition · symmetric text & even rhythm
+   2. Edge-to-edge touching photography (gap: 0 · border-radius: 0 · full-bleed)
+   3. Single primary CTA per section · secondary actions as underlined links
+   4. Playfair Display ONLY for main large section headlines · Inter sans-serif rest
+   5. ZERO decorative icons · ZERO text boxes/cards · ZERO callouts
+   6. Palette: Navy #16223f · Cream #fbf9f4 / #f7f3ec · Gold #9a7b3e (Zero Gradients)
    ========================================================================== */
 
 .home-ed-wrapper {
   --wp-navy: #16223f;
   --wp-navy-hover: #0e172c;
-  --wp-cream: #f7f3ec;
-  --wp-neutral: #f5f4f0;
+  --wp-cream: #fbf9f4;
+  --wp-cream-warm: #f7f3ec;
   --wp-white: #ffffff;
-  --wp-gold: #8f7a55;
-  --wp-ink: #16223f;
-  --wp-body: #475569;
-  --wp-gutter: 24px;
+  --wp-gold: #9a7b3e;
+  --wp-gold-text: #7b602d;
+  --wp-body: #3a4454;
   background-color: var(--wp-white);
-  color: var(--wp-ink);
+  color: var(--wp-navy);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* ==========================================================================
-   Global Announcement Bar & Navbar (Clean, Disciplined Sans-Serif)
+   Global Announcement Bar & Navbar
    ========================================================================== */
 .app-container.is-editorial-site .announcement-bar,
 .app-container.is-home-editorial .announcement-bar {
   background: #16223f !important;
-  color: #f7f3ec !important;
+  color: #fbf9f4 !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 12.5px !important;
   font-weight: 500;
@@ -55,14 +54,14 @@
 
 .app-container.is-editorial-site .nav-link:hover,
 .app-container.is-home-editorial .nav-link:hover {
-  color: #8f7a55 !important;
+  color: #7b602d !important;
 }
 
 .app-container.is-editorial-site .btn-header-agenda {
   border: 1.5px solid #16223f;
   background: transparent;
   color: #16223f;
-  border-radius: 4px;
+  border-radius: 3px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 500;
   font-size: 13.5px;
@@ -73,62 +72,63 @@
 
 .app-container.is-editorial-site .btn-header-agenda:hover {
   background: #16223f;
-  color: #f7f3ec;
+  color: #fbf9f4;
   transform: none;
   box-shadow: none;
 }
 
 /* ==========================================================================
-   Shared Typography & Buttons (Sans-Serif First · Serif ONLY on H1)
+   Shared Editorial Section Typography & Single-CTA System
    ========================================================================== */
 .home-ed-eyebrow {
   display: block;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--wp-gold);
-  margin-bottom: 10px;
+  color: var(--wp-gold-text);
+  margin-bottom: 12px;
 }
 
 .home-ed-eyebrow--dark {
   color: #c8b694;
 }
 
-/* Section H2s: clean modern sans-serif (Warby Parker style) */
+/* Brand serif ONLY for main large section headlines */
 .home-ed-section-h2,
 .home-ed-serif-h2 {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(26px, 2.8vw, 34px);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 3.6vw, 44px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   color: var(--wp-navy);
   margin: 0;
 }
 
 .home-ed-section-h2--dark,
 .home-ed-serif-h2--dark {
-  color: #ffffff;
+  color: #fbf9f4;
 }
 
+/* Single Primary CTA per section */
 .home-ed-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 13px 26px;
+  padding: 14px 32px;
   background-color: var(--wp-navy);
-  color: #ffffff;
+  color: #fbf9f4;
   border: 1.5px solid var(--wp-navy);
-  border-radius: 4px;
+  border-radius: 3px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14.5px;
   font-weight: 500;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease;
   box-shadow: none !important;
   animation: none !important;
 }
@@ -136,51 +136,49 @@
 .home-ed-btn-primary:hover {
   background-color: var(--wp-navy-hover);
   border-color: var(--wp-navy-hover);
-  color: #ffffff;
+  color: #fbf9f4;
 }
 
 .home-ed-btn-primary--light {
-  background-color: #ffffff;
+  background-color: #fbf9f4;
   color: var(--wp-navy);
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid #fbf9f4;
 }
 
 .home-ed-btn-primary--light:hover {
-  background-color: #f7f3ec;
-  border-color: #f7f3ec;
+  background-color: #ffffff;
+  border-color: #ffffff;
   color: var(--wp-navy);
 }
 
+/* Secondary action: always a clean underlined link, never a second button */
 .home-ed-link-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   padding: 4px 0;
   background: transparent;
   border: none;
-  border-bottom: 1.5px solid rgba(22, 34, 63, 0.35);
+  border-bottom: 1px solid rgba(22, 34, 63, 0.42);
   color: var(--wp-navy);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 150ms ease, color 150ms ease;
+  transition: border-color 160ms ease, color 160ms ease;
 }
 
 .home-ed-link-secondary:hover {
-  border-bottom-color: var(--wp-navy);
-  color: var(--wp-gold);
+  border-bottom-color: var(--wp-gold);
+  color: var(--wp-gold-text);
 }
 
 /* ==========================================================================
-   1. Home Split Hero — Disciplined 50/50 · ONLY Playfair Serif H1 on Page
+   1. Home Split Hero — Full-Bleed 50/50 Edge-to-Edge
    ========================================================================== */
 .home-ed-hero {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-height: 580px;
-  max-height: 680px;
+  min-height: 620px;
   margin-top: 98px;
   background-color: var(--wp-cream);
   width: 100%;
@@ -191,18 +189,20 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 56px clamp(28px, 5vw, 72px);
+  align-items: center;
+  text-align: center;
+  padding: 64px clamp(32px, 5vw, 80px);
   background-color: var(--wp-cream);
 }
 
-/* The ONE serif headline on Home */
 .home-ed-hero-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(38px, 4.2vw, 56px);
+  font-size: clamp(38px, 4.4vw, 58px);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--wp-navy);
+  max-width: 480px;
   margin: 0 0 18px;
   text-shadow: none;
 }
@@ -211,17 +211,17 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--wp-body);
-  max-width: 440px;
-  margin: 0 0 28px;
+  max-width: 420px;
+  margin: 0 0 32px;
 }
 
 .home-ed-hero-actions {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  gap: 18px;
 }
 
 .home-ed-hero-scroll-link {
@@ -229,9 +229,9 @@
 }
 
 .home-ed-hero-scroll-link a {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
-  color: var(--wp-body);
+  color: #5a6577;
   text-decoration: none;
   transition: color 150ms ease;
 }
@@ -244,7 +244,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background-color: #eae7e0;
+  background-color: #ebe6dc;
   overflow: hidden;
 }
 
@@ -263,18 +263,18 @@
 }
 
 /* ==========================================================================
-   2. Clinical Specification Strip (Clean Uniform Row)
+   2. Clinical Specification Strip (Centered Symmetric Row)
    ========================================================================== */
 .home-ed-specs-bar {
   background-color: var(--wp-white);
   border-bottom: 1px solid rgba(22, 34, 63, 0.08);
-  padding: 18px 24px;
+  padding: 20px 24px;
   width: 100%;
   box-sizing: border-box;
 }
 
 .home-ed-specs-inner {
-  max-width: 1200px;
+  max-width: 960px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -290,28 +290,29 @@
 }
 
 .home-ed-spec-dot {
-  width: 4px;
-  height: 4px;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
-  background-color: rgba(22, 34, 63, 0.25);
+  background-color: var(--wp-gold);
   flex-shrink: 0;
 }
 
 /* ==========================================================================
-   3. Warby Parker Uniform Product Sections (Square 1:1 Image + Name + 1 Line)
+   3. Featured Product Sections (Centered Header + Edge-Clean Square Tiles)
    ========================================================================== */
 .home-ed-wrapper .wp-carousel-section {
-  padding: 72px 0;
+  padding: 88px 0;
   background-color: var(--wp-white);
 }
 
 .home-ed-wrapper #lentes-contacto.wp-carousel-section {
-  background-color: var(--wp-neutral);
+  background-color: var(--wp-cream);
+  padding-bottom: 0;
 }
 
 .home-ed-wrapper .wp-section-header {
   max-width: 1200px;
-  margin: 0 auto 32px;
+  margin: 0 auto 40px;
   padding: 0 24px;
   display: flex;
   align-items: flex-end;
@@ -319,28 +320,27 @@
 }
 
 .home-ed-wrapper .wp-section-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: clamp(26px, 2.8vw, 34px) !important;
-  font-weight: 600 !important;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(32px, 3.4vw, 44px) !important;
+  font-weight: 400 !important;
   color: var(--wp-navy) !important;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
 .home-ed-wrapper .slider-arrow-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 4px !important;
+  width: 40px;
+  height: 40px;
+  border-radius: 3px !important;
   border: 1px solid rgba(22, 34, 63, 0.18) !important;
-  background: #ffffff !important;
+  background: transparent !important;
   color: var(--wp-navy) !important;
   box-shadow: none !important;
-  transition: background-color 150ms ease, color 150ms ease !important;
 }
 
 .home-ed-wrapper .slider-arrow-btn:hover {
   background-color: var(--wp-navy) !important;
-  color: #ffffff !important;
+  color: #fbf9f4 !important;
   border-color: var(--wp-navy) !important;
   transform: none !important;
 }
@@ -349,10 +349,9 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px 8px;
-  gap: 24px;
+  gap: 20px;
 }
 
-/* Warby Parker product tile: square image on neutral #f5f4f0 + crisp sans-serif text */
 .home-ed-wrapper .wp-product-card {
   border-radius: 0 !important;
   border: none !important;
@@ -371,8 +370,8 @@
 .home-ed-wrapper .wp-card-img-area {
   aspect-ratio: 1 / 1 !important;
   height: auto !important;
-  border-radius: 4px !important;
-  background: #f5f4f0 !important;
+  border-radius: 0 !important;
+  background: #f5f3ee !important;
   margin-bottom: 14px !important;
   overflow: hidden !important;
 }
@@ -390,42 +389,35 @@
   font-family: 'Inter', sans-serif !important;
   font-size: 11.5px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.08em !important;
   color: #64748b !important;
 }
 
 .home-ed-wrapper .wp-card-name {
   font-family: 'Inter', sans-serif !important;
   font-size: 15px !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   color: #16223f !important;
 }
 
 .home-ed-wrapper .wp-card-price {
   font-family: 'Inter', sans-serif !important;
   font-size: 14px !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   color: #475569 !important;
 }
 
 /* Mobile 2-row collection polish */
 .home-ed-wrapper .home-collections-section {
   background-color: var(--wp-white);
-  padding: 48px 0 32px;
+  padding: 56px 0 0;
 }
 
 .home-ed-wrapper .home-collection-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 600 !important;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-weight: 400 !important;
   color: var(--wp-navy) !important;
-  font-size: 22px !important;
-  letter-spacing: -0.015em;
-}
-
-.home-ed-wrapper .home-collection-see-all {
-  color: var(--wp-navy) !important;
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
+  font-size: 26px !important;
 }
 
 .home-ed-wrapper .home-collection-card-item .wp-product-card {
@@ -434,26 +426,25 @@
   box-shadow: none !important;
 }
 
-/* Contact Lens Quiz — Open Photo | Short Text Split (Zero Card Box) */
+/* Contact Lens Quiz — Full-Bleed 50/50 Edge-to-Edge Split */
 .home-ed-quiz-split {
-  max-width: 1200px;
-  margin: 64px auto 0;
-  padding: 0 24px;
-  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 72px 0 0;
+  padding: 0;
 }
 
 .home-ed-quiz-inner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
-  align-items: center;
-  background: transparent;
-  border: none;
+  gap: 0;
+  align-items: stretch;
+  background-color: var(--wp-cream-warm);
 }
 
 .home-ed-quiz-media {
   position: relative;
-  background-color: #eae7e0;
+  background-color: #ebe6dc;
   aspect-ratio: 4 / 3;
   overflow: hidden;
 }
@@ -466,85 +457,86 @@
 }
 
 .home-ed-quiz-body {
-  padding: 0;
+  padding: 64px clamp(32px, 5vw, 80px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  text-align: center;
 }
 
 .home-ed-quiz-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(22px, 2.2vw, 28px);
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
   color: var(--wp-navy);
-  margin: 0 0 10px;
+  max-width: 420px;
+  margin: 0 0 14px;
 }
 
 .home-ed-quiz-desc {
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 15.5px;
+  line-height: 1.6;
   color: var(--wp-body);
-  margin: 0 0 24px;
+  max-width: 400px;
+  margin: 0 0 28px;
 }
 
 /* ==========================================================================
-   4. Services — Disciplined Uniform 2x2 Photo Grid (Identical 4:3 Aspect)
+   4. Services — Centered Header + Full-Bleed Edge-to-Edge 2x2 Mosaic (gap: 0)
    ========================================================================== */
 .home-ed-services {
-  padding: 72px 24px;
+  padding: 88px 0 0;
   background-color: var(--wp-white);
 }
 
-.home-ed-services-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
 .home-ed-services-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 32px;
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
 }
 
 .home-ed-services-lead {
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 15.5px;
+  line-height: 1.6;
   color: var(--wp-body);
-  margin: 0;
-  max-width: 420px;
+  margin: 12px 0 0;
 }
 
 .home-ed-services-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 0;
+  width: 100%;
 }
 
 .home-ed-service-feature {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   cursor: pointer;
-  background: transparent;
+  background-color: var(--wp-cream);
   border: none;
-  padding: 0;
-  text-align: left;
+  padding: 0 0 44px;
   width: 100%;
   font-family: inherit;
+}
+
+.home-ed-service-feature:nth-child(2),
+.home-ed-service-feature:nth-child(3) {
+  background-color: #ffffff;
 }
 
 .home-ed-service-photo {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 4px;
-  background-color: var(--wp-neutral);
-  margin-bottom: 14px;
+  border-radius: 0;
+  background-color: #ebe6dc;
+  margin-bottom: 28px;
 }
 
 .home-ed-service-photo img {
@@ -561,87 +553,91 @@
 
 .home-ed-service-meta {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 4px;
+  gap: 6px;
+  padding: 0 24px;
+  margin-bottom: 8px;
 }
 
 .home-ed-service-name {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--wp-navy);
-  letter-spacing: -0.01em;
-}
-
-.home-ed-service-arrow {
-  font-size: 13.5px;
+  font-size: 20px;
   font-weight: 500;
   color: var(--wp-navy);
-  transition: color 150ms ease;
-}
-
-.home-ed-service-feature:hover .home-ed-service-arrow {
-  color: var(--wp-gold);
 }
 
 .home-ed-service-caption {
   font-size: 14.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--wp-body);
-  margin: 0;
+  max-width: 380px;
+  margin: 0 auto 14px;
+  padding: 0 24px;
+}
+
+.home-ed-service-arrow {
+  order: 2;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--wp-navy);
+  border-bottom: 1px solid rgba(22, 34, 63, 0.35);
+  padding-bottom: 2px;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.home-ed-service-feature:hover .home-ed-service-arrow {
+  color: var(--wp-gold-text);
+  border-bottom-color: var(--wp-gold);
 }
 
 /* ==========================================================================
-   5. ZEISS Photo-First Uniform Grid (Solid Navy #16223f · Identical 4:3)
+   5. ZEISS — Centered Header + Full-Bleed Edge-to-Edge 5-Panel Strip (gap: 0)
    ========================================================================== */
 .home-ed-zeiss {
   background-color: var(--wp-navy);
-  color: #ffffff;
-  padding: 72px 24px;
-}
-
-.home-ed-zeiss-container {
-  max-width: 1200px;
-  margin: 0 auto;
+  color: #fbf9f4;
+  padding: 88px 0 64px;
+  text-align: center;
 }
 
 .home-ed-zeiss-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 36px;
-  flex-wrap: wrap;
+  max-width: 600px;
+  margin: 0 auto 56px;
+  padding: 0 24px;
 }
 
 .home-ed-zeiss-desc {
   font-size: 15.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.8);
-  margin: 10px 0 0;
-  max-width: 520px;
+  line-height: 1.6;
+  color: rgba(251, 249, 244, 0.8);
+  margin: 14px auto 0;
+  max-width: 480px;
+}
+
+.home-ed-zeiss-cta-wrap {
+  margin-top: 28px;
 }
 
 .home-ed-zeiss-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
 }
 
 .home-ed-zeiss-item {
   display: flex;
   flex-direction: column;
+  text-align: center;
 }
 
 .home-ed-zeiss-photo {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0;
   background-color: #1f2e52;
-  margin-bottom: 14px;
 }
 
 .home-ed-zeiss-photo img {
@@ -651,58 +647,74 @@
   display: block;
 }
 
+.home-ed-zeiss-caption {
+  padding: 20px 18px 8px;
+}
+
 .home-ed-zeiss-item-title {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #fbf9f4;
+  margin: 0 0 6px;
 }
 
 .home-ed-zeiss-item-desc {
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(251, 249, 244, 0.74);
   margin: 0;
 }
 
 .home-ed-zeiss-credit {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.56);
-  margin: 32px 0 0;
+  color: rgba(251, 249, 244, 0.56);
+  margin: 40px auto 0;
+  padding: 0 24px;
 }
 
 /* ==========================================================================
-   6. Location & Real Clinic Showcase — Disciplined 50/50 Grid
+   6. Location — Full-Bleed 50/50 Edge-to-Edge Split (gap: 0)
    ========================================================================== */
 .home-ed-location {
   background-color: var(--wp-cream);
-  padding: 72px 24px;
+  padding: 0;
 }
 
 .home-ed-location-grid {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 0;
+  align-items: stretch;
+}
+
+.home-ed-location-info {
+  padding: 72px clamp(32px, 5vw, 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  text-align: center;
 }
 
 .home-ed-location-list {
-  margin: 24px 0 28px;
+  margin: 28px 0 32px;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  max-width: 400px;
 }
 
 .home-ed-location-label {
   display: block;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--wp-gold);
+  color: var(--wp-gold-text);
   margin-bottom: 4px;
 }
 
@@ -715,22 +727,22 @@
 
 .home-ed-location-actions {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  gap: 16px;
 }
 
 .home-ed-location-visuals {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 0;
 }
 
 .home-ed-showroom-photo {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0;
   background-color: #e6dfd2;
 }
 
@@ -743,8 +755,8 @@
 
 .home-ed-map-frame-wrap {
   width: 100%;
-  height: 240px;
-  border-radius: 4px;
+  min-height: 280px;
+  border-radius: 0;
   background-color: #e8e3d9;
   overflow: hidden;
 }
@@ -752,18 +764,19 @@
 .home-ed-map-frame {
   width: 100%;
   height: 100%;
+  min-height: 280px;
   border: 0;
   display: block;
 }
 
 /* ==========================================================================
-   Site-Wide Footer (Clean Sans-Serif · Consistent 1200px Container)
+   Site-Wide Footer
    ========================================================================== */
 .app-container.is-editorial-site .footer {
-  background-color: #f5f4f0;
+  background-color: #f7f3ec;
   border-top: 1px solid rgba(22, 34, 63, 0.08);
   color: #16223f;
-  padding: 64px 24px 36px;
+  padding: 72px 24px 40px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -775,19 +788,18 @@
 .app-container.is-editorial-site .footer-col h3,
 .app-container.is-editorial-site .footer-col h4 {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #16223f;
+  letter-spacing: 0.12em;
+  color: #7b602d;
   margin-bottom: 16px;
 }
 
 .app-container.is-editorial-site .footer-col a {
-  color: #475569;
+  color: #3a4454;
   font-size: 14px;
   margin-bottom: 12px;
-  transition: color 150ms ease;
 }
 
 .app-container.is-editorial-site .footer-col a:hover {
@@ -795,44 +807,43 @@
 }
 
 .app-container.is-editorial-site .footer-support-block {
-  border-left: 1px solid rgba(22, 34, 63, 0.1);
+  border-left: 1px solid rgba(22, 34, 63, 0.08);
   padding-left: 40px;
 }
 
 .app-container.is-editorial-site .support-title {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 500;
   color: #16223f;
 }
 
 .app-container.is-editorial-site .support-text {
-  color: #475569;
+  color: #4b5565;
   font-size: 14px;
 }
 
 .app-container.is-editorial-site .support-icon-circle {
   border-radius: 50%;
   border: 1px solid rgba(22, 34, 63, 0.22);
-  background-color: #ffffff;
+  background-color: transparent;
   color: #16223f;
 }
 
 .app-container.is-editorial-site .support-action-item:hover .support-icon-circle {
   background-color: #16223f;
-  color: #ffffff;
+  color: #fbf9f4;
   border-color: #16223f;
 }
 
 .app-container.is-editorial-site .footer-bottom {
   border-top: 1px solid rgba(22, 34, 63, 0.08);
   padding-top: 24px;
-  color: #64748b;
+  color: #5a6577;
 }
 
 /* ==========================================================================
-   Site-Wide Warby Parker Catalog (/catalogo, /armazones, /marca/*)
-   Square 1:1 Studio Product Grid + Crisp Sans-Serif + 1 Serif Page H1
+   Site-Wide Catalog (/catalogo, /armazones, /marca/*)
    ========================================================================== */
 .app-container.is-editorial-site .catalog-standalone-wrapper {
   background-color: #ffffff;
@@ -840,16 +851,15 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* The ONE serif headline on Catalog */
 .app-container.is-editorial-site .catalog-standalone-title {
-  background-color: #f7f3ec;
+  background-color: #fbf9f4;
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(34px, 4.2vw, 52px);
   font-weight: 400;
   letter-spacing: -0.02em;
   color: #16223f;
   margin: 0;
-  padding: 52px 24px;
+  padding: 64px 24px;
   text-align: center;
   line-height: 1.1;
 }
@@ -871,23 +881,18 @@
 .app-container.is-editorial-site .catalog-toolbar .filter-pill {
   color: #64748b;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   font-size: 13px;
-  border-bottom: 2px solid transparent;
-  transition: color 150ms ease, border-color 150ms ease;
+  border-bottom: 1.5px solid transparent;
 }
 
-.app-container.is-editorial-site .catalog-toolbar .filter-pill:hover,
 .app-container.is-editorial-site .catalog-toolbar .filter-pill.active {
   color: #16223f;
-}
-
-.app-container.is-editorial-site .catalog-toolbar .filter-pill.active {
   border-bottom-color: #16223f;
 }
 
 .app-container.is-editorial-site .catalog-toolbar .custom-select-trigger {
-  border-radius: 4px;
+  border-radius: 3px;
   border: 1px solid rgba(22, 34, 63, 0.18);
   background-color: #ffffff;
   color: #16223f;
@@ -897,7 +902,7 @@
 .app-container.is-editorial-site .catalog-products {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding: 36px 24px 72px;
 }
 
 .app-container.is-editorial-site .catalog-products .products-grid {
@@ -906,7 +911,6 @@
   gap: 24px;
 }
 
-/* Uniform Warby Parker square product tiles */
 .app-container.is-editorial-site .catalog-products .wp-product-card {
   border-radius: 0;
   border: none;
@@ -917,16 +921,11 @@
   flex-direction: column;
 }
 
-.app-container.is-editorial-site .catalog-products .wp-product-card:hover {
-  transform: none;
-  box-shadow: none;
-}
-
 .app-container.is-editorial-site .catalog-products .wp-card-img-area {
   aspect-ratio: 1 / 1;
   height: auto;
-  border-radius: 4px;
-  background-color: #f5f4f0;
+  border-radius: 0;
+  background-color: #f5f3ee;
   margin-bottom: 14px;
   overflow: hidden;
 }
@@ -935,56 +934,48 @@
   font-size: 11.5px;
   font-weight: 500;
   color: #64748b;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 .app-container.is-editorial-site .catalog-products .wp-card-name {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   color: #16223f;
 }
 
 .app-container.is-editorial-site .catalog-products .wp-card-price {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   color: #475569;
 }
 
 .app-container.is-editorial-site .catalog-standalone-wrapper .statement-banner-section {
-  background-color: #f7f3ec;
+  background-color: #fbf9f4;
   border-top: none;
-  padding: 64px 24px;
+  padding: 80px 24px;
 }
 
 .app-container.is-editorial-site .catalog-standalone-wrapper .statement-eyebrow {
-  color: #8f7a55;
-  letter-spacing: 0.1em;
-  font-size: 12px;
+  color: #7b602d;
+  letter-spacing: 0.14em;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
 }
 
 .app-container.is-editorial-site .catalog-standalone-wrapper .statement-headline {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
   color: #16223f;
-  letter-spacing: -0.02em;
-}
-
-.app-container.is-editorial-site .catalog-standalone-wrapper .statement-block h4 {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 600;
-  color: #16223f;
-  font-size: 16px;
 }
 
 .app-container.is-editorial-site .catalog-standalone-wrapper .btn-wp-primary {
   background-color: #16223f;
-  color: #ffffff;
+  color: #fbf9f4;
   border: 1.5px solid #16223f;
-  border-radius: 4px;
+  border-radius: 3px;
   box-shadow: none;
-  padding: 13px 26px;
+  padding: 14px 30px;
   font-weight: 500;
 }
 
@@ -995,27 +986,29 @@
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive
    ========================================================================== */
 @media (max-width: 1024px) {
   .home-ed-hero {
     grid-template-columns: 1fr;
-    max-height: none;
     min-height: auto;
   }
   .home-ed-hero-media {
     order: -1;
     aspect-ratio: 16 / 10;
   }
-  .home-ed-hero-copy {
-    padding: 40px 24px 44px;
+  .home-ed-quiz-inner,
+  .home-ed-location-grid {
+    grid-template-columns: 1fr;
   }
   .home-ed-zeiss-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .home-ed-location-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .home-ed-zeiss-item:last-child {
+    grid-column: span 2;
+  }
+  .home-ed-zeiss-item:last-child .home-ed-zeiss-photo {
+    aspect-ratio: 16 / 9;
   }
   .app-container.is-editorial-site .catalog-products .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1030,15 +1023,7 @@
     aspect-ratio: 4 / 3;
   }
   .home-ed-hero-copy {
-    padding: 32px 16px 36px;
-  }
-  .home-ed-hero-title {
-    font-size: 36px;
-  }
-  .home-ed-hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    padding: 40px 20px;
   }
   .home-ed-specs-bar {
     padding: 14px 16px;
@@ -1053,77 +1038,62 @@
     gap: 14px;
   }
   .home-ed-wrapper .wp-carousel-section {
-    padding: 48px 0;
-  }
-  .home-ed-wrapper .wp-section-header {
-    padding: 0 16px;
-    margin-bottom: 24px;
-  }
-  .home-ed-wrapper .wp-slider {
-    padding: 0 16px 8px;
-    gap: 16px;
-  }
-  .home-ed-quiz-split {
-    padding: 0 16px;
-    margin-top: 40px;
-  }
-  .home-ed-quiz-inner {
-    grid-template-columns: 1fr;
+    padding: 56px 0;
   }
   .home-ed-quiz-body {
-    padding: 28px 20px;
-  }
-  .home-ed-quiz-body .home-ed-btn-primary {
-    width: 100%;
+    padding: 40px 20px;
   }
   .home-ed-services {
-    padding: 48px 16px;
+    padding: 56px 0 0;
   }
   .home-ed-services-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 24px;
+    margin-bottom: 36px;
   }
   .home-ed-services-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+  }
+  .home-ed-service-feature:nth-child(even) {
+    background-color: #ffffff;
+  }
+  .home-ed-service-feature:nth-child(odd) {
+    background-color: var(--wp-cream);
   }
   .home-ed-zeiss {
-    padding: 48px 16px;
+    padding: 56px 0 44px;
   }
   .home-ed-zeiss-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
   }
-  .home-ed-location {
-    padding: 48px 16px;
+  .home-ed-zeiss-item:last-child {
+    grid-column: auto;
   }
-  .home-ed-location-actions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+  .home-ed-zeiss-photo,
+  .home-ed-zeiss-item:last-child .home-ed-zeiss-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .home-ed-location-info {
+    padding: 48px 20px;
   }
   .app-container.is-editorial-site .catalog-standalone-wrapper {
     padding-top: 90px !important;
   }
   .app-container.is-editorial-site .catalog-standalone-title {
-    padding: 36px 16px;
-    font-size: 30px;
+    padding: 40px 16px;
+    font-size: 32px;
   }
   .app-container.is-editorial-site .catalog-products {
-    padding: 20px 16px 48px;
+    padding: 24px 16px 52px;
   }
   .app-container.is-editorial-site .catalog-products .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .app-container.is-editorial-site .footer {
-    padding: 48px 16px 32px;
+    padding: 52px 20px 32px;
   }
   .app-container.is-editorial-site .footer-support-block {
     border-left: none;
-    border-top: 1px solid rgba(22, 34, 63, 0.1);
+    border-top: 1px solid rgba(22, 34, 63, 0.08);
     padding-left: 0;
     padding-top: 24px;
   }

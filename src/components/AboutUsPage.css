@@ -1,6 +1,9 @@
 /* ==========================================================================
-   Nosotros — Pure Warby Parker (Photos · Typography · Whitespace)
-   ZERO decorative icons · ZERO text boxes/cards · ZERO colored callouts
+   Nosotros — Definitive Warby Parker Edge-to-Edge Symmetry
+   - Full-bleed 50/50 Hero & Location · Full-bleed 3x2 Edge-to-Edge Photo Grid (gap: 0)
+   - Single primary CTA per section + clean underlined secondary links
+   - Playfair Display ONLY on main section headlines · Inter sans-serif rest
+   - ZERO icons · ZERO text boxes/cards · ZERO callouts
    ========================================================================== */
 
 .about-page-wrapper {
@@ -11,27 +14,35 @@
   overflow: hidden;
 }
 
-/* 1. Photo-First 50/50 Hero */
+/* 1. Full-Bleed 50/50 Edge-to-Edge Hero */
 .about-hero {
-  background-color: #f7f3ec;
+  background-color: #fbf9f4;
 }
 
 .about-hero-split {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 64px 24px;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
+  gap: 0;
+  min-height: 560px;
+  align-items: stretch;
+}
+
+.about-hero-copy {
+  padding: 64px clamp(32px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  text-align: center;
 }
 
 .about-hero-badge {
   display: block;
-  color: #8f7a55;
-  font-size: 12px;
+  color: #7b602d;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
@@ -43,29 +54,32 @@
   color: #16223f;
   line-height: 1.08;
   letter-spacing: -0.02em;
+  max-width: 460px;
   margin: 0 0 16px;
 }
 
 .about-hero-text {
   font-size: 16px;
-  line-height: 1.55;
-  color: #475569;
-  margin: 0 0 28px;
-  max-width: 440px;
+  line-height: 1.6;
+  color: #3a4454;
+  margin: 0 0 32px;
+  max-width: 420px;
 }
 
 .about-hero-actions {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .about-hero-media {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: 460px;
   overflow: hidden;
-  background-color: #eae7e0;
+  border-radius: 0;
+  background-color: #ebe6dc;
 }
 
 .about-hero-media img {
@@ -79,11 +93,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 26px;
+  padding: 14px 32px;
   background-color: #16223f;
-  color: #ffffff;
+  color: #fbf9f4;
   border: 1.5px solid #16223f;
-  border-radius: 4px;
+  border-radius: 3px;
   font-size: 14.5px;
   font-weight: 500;
   cursor: pointer;
@@ -94,15 +108,15 @@
   background-color: #0e172c;
 }
 
+/* Secondary action = clean underlined link */
 .about-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 24px;
-  background-color: transparent;
+  display: inline-block;
+  padding: 4px 0;
+  background: transparent;
   color: #16223f;
-  border: 1.5px solid rgba(22, 34, 63, 0.28);
-  border-radius: 4px;
+  border: none;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.42);
+  border-radius: 0;
   font-size: 14.5px;
   font-weight: 500;
   cursor: pointer;
@@ -110,70 +124,72 @@
 }
 
 .about-btn-secondary:hover {
-  border-color: #16223f;
-  background-color: #16223f;
-  color: #ffffff;
+  color: #7b602d;
+  border-bottom-color: #9a7b3e;
 }
 
-/* 2. Uniform 3-Column Photo Grid (Zero Boxes) */
+/* 2. Full-Bleed Edge-to-Edge 3x2 Spaces Mosaic (gap: 0) */
 .about-gallery-section {
-  padding: 80px 24px;
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: 88px 0 0;
+  width: 100%;
 }
 
 .about-section-header {
   text-align: center;
-  max-width: 600px;
-  margin: 0 auto 44px;
+  max-width: 580px;
+  margin: 0 auto 52px;
+  padding: 0 24px;
 }
 
 .about-section-badge {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #8f7a55;
-  margin-bottom: 8px;
+  letter-spacing: 0.14em;
+  color: #7b602d;
+  margin-bottom: 10px;
 }
 
 .about-section-title {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(26px, 2.8vw, 34px);
-  font-weight: 600;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 400;
   color: #16223f;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  margin: 0 0 10px;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  margin: 0 0 12px;
 }
 
 .about-section-subtitle {
-  font-size: 15px;
-  color: #475569;
-  line-height: 1.55;
+  font-size: 15.5px;
+  color: #3a4454;
+  line-height: 1.6;
   margin: 0;
 }
 
 .about-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 24px;
+  gap: 0;
+  width: 100%;
 }
 
 .about-space-card {
   display: flex;
   flex-direction: column;
-  background: transparent;
-  border: none;
+  text-align: center;
+  padding-bottom: 40px;
+  background-color: #ffffff;
 }
 
 .about-space-img-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background-color: #eae7e0;
-  margin-bottom: 14px;
+  border-radius: 0;
+  background-color: #ebe6dc;
+  margin-bottom: 20px;
 }
 
 .about-space-img {
@@ -184,36 +200,41 @@
 }
 
 .about-space-tag {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #8f7a55;
-  margin-bottom: 4px;
+  letter-spacing: 0.12em;
+  color: #7b602d;
+  margin-bottom: 6px;
+  padding: 0 24px;
 }
 
 .about-space-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 500;
   color: #16223f;
-  margin: 0 0 4px;
+  margin: 0 0 6px;
+  padding: 0 24px;
 }
 
 .about-space-desc {
-  font-size: 14.5px;
-  color: #475569;
-  line-height: 1.5;
-  margin: 0;
+  font-size: 14px;
+  color: #4b5565;
+  line-height: 1.55;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-/* 3. Simple Editorial List (Serif Titles + 1 Line · ZERO Icons · ZERO Boxes) */
+/* 3. Centered Symmetric 3-Column Pillars (ZERO Boxes · ZERO Icons) */
 .about-pillars-section {
-  padding: 80px 24px;
-  background-color: #f7f3ec;
+  padding: 88px 24px;
+  background-color: #fbf9f4;
 }
 
 .about-pillars-container {
-  max-width: 1200px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
@@ -221,6 +242,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 44px;
+  text-align: center;
 }
 
 .about-pillar-item {
@@ -230,109 +252,118 @@
 }
 
 .about-pillar-title {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 22px;
-  font-weight: 400;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
   color: #16223f;
   margin: 0 0 8px;
 }
 
 .about-pillar-text {
-  font-size: 15px;
-  color: #475569;
-  line-height: 1.55;
+  font-size: 14.5px;
+  color: #4b5565;
+  line-height: 1.6;
   margin: 0;
 }
 
-/* 4. Location 50/50 Split */
+/* 4. Full-Bleed 50/50 Location Split (gap: 0) */
 .about-location-section {
-  padding: 80px 24px;
+  padding: 0;
   background-color: #16223f;
 }
 
 .about-location-card {
-  max-width: 1200px;
-  margin: 0 auto;
-  color: #ffffff;
+  width: 100%;
+  color: #fbf9f4;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
+  gap: 0;
+  align-items: stretch;
+}
+
+.about-location-info {
+  padding: 72px clamp(32px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  text-align: center;
 }
 
 .about-location-info h2 {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(26px, 2.8vw, 34px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  margin: 0 0 12px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 400;
+  color: #fbf9f4;
+  margin: 0 0 14px;
 }
 
 .about-location-info p {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 15px;
-  line-height: 1.55;
-  margin: 0 0 24px;
+  color: rgba(251, 249, 244, 0.8);
+  font-size: 15.5px;
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0 0 28px;
 }
 
 .about-location-items {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 
 .about-loc-item {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(251, 249, 244, 0.86);
   font-size: 14.5px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .about-loc-item strong {
   color: #c8b694;
   display: block;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   margin-bottom: 4px;
 }
 
+/* Single Primary CTA + clean underlined secondary links */
 .about-location-actions {
   display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
 .about-btn-white {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
-  background-color: #ffffff;
+  padding: 14px 32px;
+  background-color: #fbf9f4;
   color: #16223f;
-  border: 1.5px solid #ffffff;
-  border-radius: 4px;
-  font-size: 14px;
+  border: 1.5px solid #fbf9f4;
+  border-radius: 3px;
+  font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
 }
 
 .about-btn-white:hover {
-  background-color: #f7f3ec;
+  background-color: #ffffff;
 }
 
 .about-btn-wa {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 22px;
-  background-color: transparent;
-  color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.36);
-  border-radius: 4px;
+  display: inline-block;
+  padding: 4px 0;
+  background: transparent;
+  color: #fbf9f4;
+  border: none;
+  border-bottom: 1px solid rgba(251, 249, 244, 0.45);
+  border-radius: 0;
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
@@ -340,19 +371,20 @@
 }
 
 .about-btn-wa:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: #ffffff;
+  color: #c8b694;
+  border-bottom-color: #c8b694;
 }
 
 .about-location-media {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 0;
 }
 
 .about-location-facade {
+  border-radius: 0;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   background-color: #0e172c;
 }
 
@@ -364,22 +396,36 @@
 }
 
 .about-location-map {
+  border-radius: 0;
   overflow: hidden;
-  height: 220px;
-  background-color: #ffffff;
+  min-height: 260px;
+  background-color: #e8e3d9;
 }
 
 .about-location-map iframe {
   width: 100%;
   height: 100%;
+  min-height: 260px;
   border: 0;
   display: block;
 }
 
 @media (max-width: 900px) {
-  .about-gallery-grid,
-  .about-pillars-grid {
+  .about-hero-split,
+  .about-location-card {
+    grid-template-columns: 1fr;
+  }
+  .about-hero-media {
+    order: -1;
+    min-height: 320px;
+    aspect-ratio: 4 / 3;
+  }
+  .about-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
 
@@ -387,28 +433,17 @@
   .about-page-wrapper {
     padding-top: 88px;
   }
-  .about-hero-split {
+  .about-hero-copy,
+  .about-location-info {
+    padding: 44px 20px;
+  }
+  .about-gallery-section {
+    padding: 56px 0 0;
+  }
+  .about-gallery-grid {
     grid-template-columns: 1fr;
-    padding: 36px 16px;
-    gap: 24px;
   }
-  .about-hero-media {
-    order: -1;
-  }
-  .about-hero-actions,
-  .about-location-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .about-gallery-section,
-  .about-pillars-section,
-  .about-location-section {
-    padding: 52px 16px;
-  }
-  .about-gallery-grid,
-  .about-pillars-grid,
-  .about-location-card {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .about-pillars-section {
+    padding: 56px 20px;
   }
 }

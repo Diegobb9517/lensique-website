@@ -114,34 +114,34 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
 
         <div className="examen-steps-grid">
           <div className="examen-step-card">
-            <span className="examen-step-number">Paso 01</span>
-            <h3 className="examen-step-title">Refracción digital computarizada</h3>
+            <span className="examen-step-number">01</span>
+            <h3 className="examen-step-title">Refracción computarizada</h3>
             <p className="examen-step-desc">
-              Medición automatizada de tu sistema óptico para detectar con precisión milimétrica miopía, astigmatismo, hipermetropía o presbicia.
+              Medición digital milimétrica de miopía, astigmatismo, hipermetropía o presbicia.
             </p>
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">Paso 02</span>
-            <h3 className="examen-step-title">Graduación con foróptero digital</h3>
+            <span className="examen-step-number">02</span>
+            <h3 className="examen-step-title">Foróptero digital CV-7600</h3>
             <p className="examen-step-desc">
-              Utilizamos el foróptero computarizado CV-7600 para alternar lentes al instante, evitando el cansancio visual y logrando la graduación más nítida.
+              Alternamos graduaciones al instante para lograr máxima nitidez sin fatiga visual.
             </p>
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">Paso 03</span>
+            <span className="examen-step-number">03</span>
             <h3 className="examen-step-title">Agudeza y balance binocular</h3>
             <p className="examen-step-desc">
-              Evaluación de visión lejana, intermedia (computadora) y cercana (lectura/celular), asegurando que ambos ojos trabajen en perfecta armonía.
+              Evaluamos visión lejana, computadora y lectura para que ambos ojos trabajen en armonía.
             </p>
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">Paso 04</span>
+            <span className="examen-step-number">04</span>
             <h3 className="examen-step-title">Asesoría óptica personalizada</h3>
             <p className="examen-step-desc">
-              Te explicamos con honestidad qué tipo de micas (monofocales, progresivos, filtro azul ZEISS BlueGuard o fotocromáticos) se adaptan mejor a tu estilo de vida.
+              Te recomendamos las micas ZEISS o lentes de contacto ideales para tu rutina diaria.
             </p>
           </div>
         </div>

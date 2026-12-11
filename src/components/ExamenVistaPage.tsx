@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import './ExamenVistaPage.css';
 import { 
-  Calendar, ShieldCheck, Eye, Clock, MapPin, 
+  Calendar, ShieldCheck, Eye, Clock, 
   MessageCircle, CheckCircle2, Award, Stethoscope, 
   Layers, ArrowRight, Glasses, Sparkles 
 } from 'lucide-react';
@@ -31,6 +31,7 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
   }, []);
 
   const cleanPhone = (contactWhatsapp || '523316929111').replace(/\D/g, '');
+  const displayPhone = cleanPhone.endsWith('3316929111') ? '33 1692 9111' : contactWhatsapp;
 
   return (
     <div className="examen-page-wrapper">
@@ -234,63 +235,53 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
         </div>
       </section>
 
-      {/* 6. Location & Map */}
-      <section className="examen-section" style={{ paddingTop: 0 }}>
+      {/* 6. Location & Map — Split editorial 50/50 de borde a borde, sin recuadros ni íconos */}
+      <section className="examen-location-section">
         <div className="examen-location-card">
           <div className="examen-location-info">
-            <span className="examen-section-eyebrow">Ubicación</span>
-            <h2 style={{ fontFamily: 'Playfair Display, Georgia, serif', fontSize: '30px', color: '#15223e', margin: '0 0 16px' }}>
-              Visítanos en Chapalita, Zapopan
-            </h2>
-            <p style={{ color: '#64748b', fontSize: '15px', lineHeight: 1.6, marginBottom: '24px' }}>
-              Nuestro consultorio está ubicado en una zona céntrica y accesible de Zapopan, con estacionamiento cercano y fácil acceso.
-            </p>
+            <div className="examen-location-inner">
+              <span className="examen-location-eyebrow">Ubicación</span>
+              <h2 className="examen-location-title">Visítanos en Chapalita, Zapopan</h2>
+              <p className="examen-location-lead">
+                Consultorio en zona céntrica de Zapopan, con estacionamiento y fácil acceso.
+              </p>
 
-            <div className="examen-loc-item">
-              <div className="examen-loc-icon"><MapPin size={20} /></div>
-              <div>
-                <div className="examen-loc-title">Dirección</div>
-                <div className="examen-loc-desc">{contactLocation}</div>
-              </div>
-            </div>
+              <div className="examen-loc-list">
+                <div className="examen-loc-item">
+                  <div className="examen-loc-title">Dirección</div>
+                  <div className="examen-loc-desc">{contactLocation}</div>
+                </div>
 
-            <div className="examen-loc-item">
-              <div className="examen-loc-icon"><Clock size={20} /></div>
-              <div>
-                <div className="examen-loc-title">Horarios de atención</div>
-                <div className="examen-loc-desc">
-                  Lunes a Viernes: 10:00 AM – 8:00 PM<br />
-                  Sábados: 10:00 AM – 5:00 PM
+                <div className="examen-loc-item">
+                  <div className="examen-loc-title">Horarios de atención</div>
+                  <div className="examen-loc-desc">
+                    Lunes a viernes 10:00 a 20:00 · Sábados 10:00 a 18:00
+                  </div>
+                </div>
+
+                <div className="examen-loc-item">
+                  <div className="examen-loc-title">WhatsApp y citas</div>
+                  <div className="examen-loc-desc">{displayPhone}</div>
                 </div>
               </div>
-            </div>
 
-            <div className="examen-loc-item">
-              <div className="examen-loc-icon"><MessageCircle size={20} /></div>
-              <div>
-                <div className="examen-loc-title">WhatsApp y Citas</div>
-                <div className="examen-loc-desc">{contactWhatsapp}</div>
-              </div>
+              <button
+                className="examen-location-cta"
+                onClick={() => onOpenBooking('Examen de la Vista')}
+              >
+                Agendar cita ahora
+              </button>
             </div>
-
-            <button 
-              className="examen-btn-primary" 
-              onClick={() => onOpenBooking('Examen de la Vista')}
-              style={{ marginTop: '10px', alignSelf: 'flex-start' }}
-            >
-              <Calendar size={18} />
-              <span>Agendar cita ahora</span>
-            </button>
           </div>
 
           <div className="examen-map-wrap">
-            <iframe 
+            <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.3776262453664!2d-103.4009712850734!3d20.65431698620248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428ae7d4a46a489%3A0x6b8f75c6c06b29f!2sAv.%20Guadalupe%201296%2C%20Chapalita%2C%2044500%20Guadalajara%2C%20Jal.%2C%20Mexico!5e0!3m2!1sen!2sus!4v1711949100000!5m2!1sen!2sus"
-              width="100%" 
-              height="100%" 
-              style={{ border: 0 }} 
-              allowFullScreen={true} 
-              loading="lazy" 
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={true}
+              loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="examen-map-frame"
               title="Ubicación de Óptica Lensique en Zapopan"

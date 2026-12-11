@@ -160,29 +160,29 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
 
           <div className="examen-freq-grid">
             <div className="examen-freq-card">
-              <span className="examen-freq-tag">Niños y Jóvenes (hasta 17 años)</span>
+              <span className="examen-freq-tag">Niños y jóvenes · Hasta 17 años</span>
+              <div className="examen-freq-cadence">Cada año</div>
               <h3 className="examen-freq-title">Desarrollo visual y aprendizaje</h3>
-              <div className="examen-freq-cadence">Revisión recomendada: Cada año</div>
               <p className="examen-freq-text">
-                El 80% de lo que aprende un niño entra por la vista. Un examen anual descarta miopía progresiva, astigmatismo y problemas de enfoque escolar.
+                El 80% del aprendizaje infantil entra por la vista. Una revisión anual detecta a tiempo miopía, astigmatismo y fatiga escolar.
               </p>
             </div>
 
             <div className="examen-freq-card">
-              <span className="examen-freq-tag">Adultos (18 a 39 años)</span>
+              <span className="examen-freq-tag">Adultos · 18 a 39 años</span>
+              <div className="examen-freq-cadence">Cada 1 a 2 años</div>
               <h3 className="examen-freq-title">Trabajo digital y pantallas</h3>
-              <div className="examen-freq-cadence">Revisión recomendada: Cada 1 a 2 años</div>
               <p className="examen-freq-text">
-                Indispensable si trabajas más de 6 horas diarias frente a computadora o celular. Monitoreamos fatiga visual, resequedad y ligeros cambios de graduación.
+                Clave si pasas más de 6 horas frente a computadora o celular. Monitoreamos fatiga visual, resequedad y cambios de graduación.
               </p>
             </div>
 
             <div className="examen-freq-card">
               <span className="examen-freq-tag">A partir de los 40 años</span>
+              <div className="examen-freq-cadence">Cada año</div>
               <h3 className="examen-freq-title">Presbicia y salud preventiva</h3>
-              <div className="examen-freq-cadence">Revisión recomendada: Cada año</div>
               <p className="examen-freq-text">
-                A partir de los 40 años disminuye la elasticidad natural del cristalino (dificultad para leer de cerca). Valoramos soluciones progresivas personalizadas.
+                El cristalino pierde flexibilidad natural para enfocar de cerca. Evaluamos tu salud ocular y soluciones progresivas a medida.
               </p>
             </div>
           </div>

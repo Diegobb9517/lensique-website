@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
 import './ExamenVistaPage.css';
-import {
-  Calendar, Eye, Layers, ArrowRight, Glasses
-} from 'lucide-react';
-
 import heroExamImg from '../assets/phoropter_chart.jpg';
 import cv7600Img from '../assets/cv7600_phoropter.jpg';
 import clinicRoomImg from '../assets/clinic-room.jpg';
 import slitLampImg from '../assets/slit_lamp_exam.jpg';
+import framesDisplayImg from '../assets/frames_display.jpg';
+import zeissMicasImg from '../assets/DSC09710.jpg';
+import contactLensHeroImg from '../assets/contact_lens/hero.webp';
 
 interface ExamenVistaPageProps {
   onOpenBooking: (reason?: string) => void;
@@ -284,93 +283,124 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
         </div>
       </section>
 
-      {/* 7. Cross-linking / Next steps */}
-      <section className="examen-section" style={{ paddingTop: 0 }}>
-        <div className="examen-section-header" style={{ marginBottom: '32px' }}>
-          <span className="examen-section-eyebrow">Complementa tu visita</span>
-          <h2 className="examen-section-title">Elige la mejor opción para tu visión</h2>
+      {/* 7. Complementa tu visita — Tríptico fotográfico borde a borde, sin recuadros ni íconos */}
+      <section className="examen-complement-section">
+        <div className="examen-complement-header">
+          <span className="examen-complement-eyebrow">Complementa tu visita</span>
+          <h2 className="examen-complement-title">Elige la mejor opción para tu visión</h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
-          <div style={{ background: '#f8fafc', padding: '28px', borderRadius: '18px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
-            <Glasses size={28} style={{ color: '#15223e', marginBottom: '14px' }} />
-            <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#15223e', margin: '0 0 8px' }}>Armazones de diseñador</h3>
-            <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, flex: 1, margin: '0 0 20px' }}>
-              Encuentra armazones que armonicen con tus facciones y reflejen tu estilo personal.
-            </p>
-            <a 
-              href="/catalogo" 
-              onClick={(e) => {
-                if (onOpenCatalog) {
+        <div className="examen-complement-grid">
+          <div className="examen-complement-panel" data-photo-slot="examen-complementa-armazones">
+            <div className="examen-complement-media">
+              <img
+                src={framesDisplayImg}
+                alt="Armazones de diseñador en Óptica Lensique"
+                loading="lazy"
+                decoding="async"
+                width="640"
+                height="480"
+              />
+            </div>
+            <div className="examen-complement-body">
+              <h3 className="examen-complement-name">Armazones de diseñador</h3>
+              <p className="examen-complement-desc">
+                Monturas ligeras elegidas para equilibrar tus facciones.
+              </p>
+              <a
+                href="/catalogo"
+                className="examen-complement-link"
+                onClick={(e) => {
+                  if (onOpenCatalog) {
+                    e.preventDefault();
+                    onOpenCatalog();
+                  }
+                }}
+              >
+                Explorar catálogo
+              </a>
+            </div>
+          </div>
+
+          <div className="examen-complement-panel" data-photo-slot="examen-complementa-micas">
+            <div className="examen-complement-media">
+              <img
+                src={zeissMicasImg}
+                alt="Micas oftálmicas ZEISS en Óptica Lensique"
+                loading="lazy"
+                decoding="async"
+                width="640"
+                height="480"
+              />
+            </div>
+            <div className="examen-complement-body">
+              <h3 className="examen-complement-name">Micas ZEISS</h3>
+              <p className="examen-complement-desc">
+                Óptica alemana con antirreflejante, filtro azul y progresivos.
+              </p>
+              <a
+                href="/micas"
+                className="examen-complement-link"
+                onClick={(e) => {
                   e.preventDefault();
-                  onOpenCatalog();
-                }
-              }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600, color: '#0284c7', textDecoration: 'none', fontSize: '14px' }}
-            >
-              <span>Explorar catálogo</span>
-              <ArrowRight size={16} />
-            </a>
+                  window.history.pushState(null, '', '/micas');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                Conocer micas ZEISS
+              </a>
+            </div>
           </div>
 
-          <div style={{ background: '#f8fafc', padding: '28px', borderRadius: '18px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
-            <Layers size={28} style={{ color: '#15223e', marginBottom: '14px' }} />
-            <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#15223e', margin: '0 0 8px' }}>Micas ZEISS</h3>
-            <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, flex: 1, margin: '0 0 20px' }}>
-              Tecnología óptica alemana: antirreflejante DuraVision, filtro azul BlueGuard y progresivos de alta gama.
-            </p>
-            <a 
-              href="/micas" 
-              onClick={(e) => {
-                e.preventDefault();
-                window.history.pushState(null, '', '/micas');
-                window.dispatchEvent(new PopStateEvent('popstate'));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600, color: '#0284c7', textDecoration: 'none', fontSize: '14px' }}
-            >
-              <span>Conocer micas ZEISS</span>
-              <ArrowRight size={16} />
-            </a>
-          </div>
-
-          <div style={{ background: '#f8fafc', padding: '28px', borderRadius: '18px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
-            <Eye size={28} style={{ color: '#15223e', marginBottom: '14px' }} />
-            <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#15223e', margin: '0 0 8px' }}>Lentes de contacto</h3>
-            <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, flex: 1, margin: '0 0 20px' }}>
-              Marcas líderes originales (Acuvue, Biofinity, Air Optix) con asesoría de adaptación por especialista.
-            </p>
-            <a 
-              href="/lentes-de-contacto" 
-              onClick={(e) => {
-                e.preventDefault();
-                window.history.pushState(null, '', '/lentes-de-contacto');
-                window.dispatchEvent(new PopStateEvent('popstate'));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600, color: '#0284c7', textDecoration: 'none', fontSize: '14px' }}
-            >
-              <span>Ver lentes de contacto</span>
-              <ArrowRight size={16} />
-            </a>
+          <div className="examen-complement-panel" data-photo-slot="examen-complementa-contacto">
+            <div className="examen-complement-media">
+              <img
+                src={contactLensHeroImg}
+                alt="Lentes de contacto originales con adaptación profesional"
+                loading="lazy"
+                decoding="async"
+                width="640"
+                height="480"
+              />
+            </div>
+            <div className="examen-complement-body">
+              <h3 className="examen-complement-name">Lentes de contacto</h3>
+              <p className="examen-complement-desc">
+                Marcas originales con adaptación validada por especialista.
+              </p>
+              <a
+                href="/lentes-de-contacto"
+                className="examen-complement-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState(null, '', '/lentes-de-contacto');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                Ver lentes de contacto
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 8. Final CTA Banner */}
-      <div className="examen-cta-banner">
-        <h2 className="examen-cta-title">Tu salud visual merece la mejor atención</h2>
-        <p className="examen-cta-text">
-          Agenda tu examen de la vista hoy mismo en Zapopan. Vive una experiencia clínica confortable y obtén una graduación respaldada por especialistas.
-        </p>
-        <button 
-          className="examen-cta-btn"
-          onClick={() => onOpenBooking('Examen de la Vista')}
-        >
-          <Calendar size={20} />
-          <span>Agendar mi cita en Lensique</span>
-        </button>
-      </div>
+      {/* 8. Final CTA Banner — Banda editorial navy de borde a borde, sin degradado ni recuadro */}
+      <section className="examen-cta-banner">
+        <div className="examen-cta-inner">
+          <h2 className="examen-cta-title">Tu salud visual merece la mejor atención</h2>
+          <p className="examen-cta-text">
+            Agenda tu examen de la vista en Zapopan y obtén una graduación respaldada por especialistas.
+          </p>
+          <button
+            className="examen-cta-btn"
+            onClick={() => onOpenBooking('Examen de la Vista')}
+          >
+            Agendar mi cita en Lensique
+          </button>
+        </div>
+      </section>
     </div>
   );
 };

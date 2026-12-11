@@ -6,7 +6,7 @@ import {
   Layers, ArrowRight, Glasses, Sparkles 
 } from 'lucide-react';
 
-import cv7600Img from '../assets/cv-7600.jpg';
+import cv7600Img from '../assets/cv7600_phoropter.jpg';
 import clinicRoomImg from '../assets/clinic-room.jpg';
 import slitLampImg from '../assets/slit_lamp_exam.jpg';
 
@@ -189,49 +189,49 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
         </div>
       </section>
 
-      {/* 5. Technology & Clinic */}
-      <section className="examen-section">
-        <div className="examen-section-header">
+      {/* 5. Technology & Clinic — Galería editorial de borde a borde, sin recuadros */}
+      <section className="examen-tech-section">
+        <div className="examen-tech-header">
           <span className="examen-section-eyebrow">Precisión e Innovación</span>
           <h2 className="examen-section-title">Equipo de alta precisión en nuestro consultorio</h2>
           <p className="examen-section-subtitle">
-            Combinamos tecnología óptica avanzada con un trato cercano y profesional para garantizar que tu graduación sea exacta desde el primer día.
+            Tecnología óptica avanzada y atención cercana para lograr una graduación exacta desde el primer día.
           </p>
         </div>
 
         <div className="examen-tech-grid">
-          <div className="examen-tech-card">
+          <div className="examen-tech-card" data-photo-slot="examen-equipo-foroptero">
             <div className="examen-tech-imgwrap">
-              <img src={cv7600Img} alt="Foróptero digital CV-7600 en Óptica Lensique" loading="lazy" decoding="async" width="400" height="220" />
+              <img src={cv7600Img} alt="Foróptero digital CV-7600 en Óptica Lensique" loading="lazy" decoding="async" width="640" height="480" />
             </div>
             <div className="examen-tech-body">
               <h3 className="examen-tech-name">Foróptero digital CV-7600</h3>
               <p className="examen-tech-desc">
-                Sistema computarizado de cambio de lentes que permite comparar opciones de graduación en milisegundos, eliminando dudas y fatiga.
+                Cambio computarizado de lentes en milisegundos para comparar graduaciones sin dudas ni fatiga.
               </p>
             </div>
           </div>
 
-          <div className="examen-tech-card">
+          <div className="examen-tech-card" data-photo-slot="examen-equipo-consultorio">
             <div className="examen-tech-imgwrap">
-              <img src={clinicRoomImg} alt="Consultorio optométrico en Zapopan Lensique" loading="lazy" decoding="async" width="400" height="220" />
+              <img src={clinicRoomImg} alt="Consultorio optométrico en Zapopan Lensique" loading="lazy" decoding="async" width="640" height="480" />
             </div>
             <div className="examen-tech-body">
               <h3 className="examen-tech-name">Consultorio clínico privado</h3>
               <p className="examen-tech-desc">
-                Espacio acogedor y tranquilo en Zapopan, diseñado para que tu consulta sea relajada, sin prisas ni interrupciones.
+                Un espacio tranquilo en Zapopan, diseñado para una consulta relajada, sin prisas ni interrupciones.
               </p>
             </div>
           </div>
 
-          <div className="examen-tech-card">
+          <div className="examen-tech-card" data-photo-slot="examen-equipo-biomicroscopia">
             <div className="examen-tech-imgwrap">
-              <img src={slitLampImg} alt="Examen con lámpara de hendidura en Lensique" loading="lazy" decoding="async" width="400" height="220" />
+              <img src={slitLampImg} alt="Examen con lámpara de hendidura en Lensique" loading="lazy" decoding="async" width="640" height="480" />
             </div>
             <div className="examen-tech-body">
               <h3 className="examen-tech-name">Biomicroscopía ocular</h3>
               <p className="examen-tech-desc">
-                Lámpara de hendidura para inspeccionar con detalle la salud de la córnea, la superficie ocular y la adaptación para lentes de contacto.
+                Lámpara de hendidura para evaluar con detalle la córnea, la superficie ocular y lentes de contacto.
               </p>
             </div>
           </div>

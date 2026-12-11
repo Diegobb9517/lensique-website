@@ -342,56 +342,101 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. Equipment & Clinic Gallery
+   5. Equipment & Clinic Gallery — Full-bleed edge-to-edge sin recuadros
    -------------------------------------------------------------------------- */
+.examen-tech-section {
+  width: 100%;
+  padding: 72px 0 64px;
+  background-color: #ffffff;
+}
+
+.examen-tech-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+}
+
+.examen-tech-header .examen-section-eyebrow {
+  color: #7b602d;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
 .examen-tech-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
 }
 
 .examen-tech-card {
   background-color: #ffffff;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid #e2e8f0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
 }
 
 .examen-tech-imgwrap {
   width: 100%;
-  height: 220px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   position: relative;
-  background-color: #f1f5f9;
+  border-radius: 0;
+  background-color: #ebe6dc;
 }
 
 .examen-tech-imgwrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  display: block;
+  transition: opacity 180ms ease;
 }
 
 .examen-tech-card:hover .examen-tech-imgwrap img {
-  transform: scale(1.04);
+  opacity: 0.94;
 }
 
 .examen-tech-body {
-  padding: 24px;
+  padding: 26px 28px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .examen-tech-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: #15223e;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17.5px;
+  font-weight: 600;
+  color: #16223f;
+  line-height: 1.35;
   margin: 0 0 8px;
 }
 
 .examen-tech-desc {
-  font-size: 14px;
-  color: #475569;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  color: #4b5565;
   line-height: 1.6;
   margin: 0;
+  max-width: 320px;
+}
+
+@media (max-width: 860px) {
+  .examen-tech-section {
+    padding: 52px 0 40px;
+  }
+  .examen-tech-grid {
+    grid-template-columns: 1fr;
+  }
+  .examen-tech-body {
+    padding: 22px 24px 36px;
+  }
 }
 
 /* --------------------------------------------------------------------------

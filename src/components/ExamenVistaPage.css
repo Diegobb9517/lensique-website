@@ -11,58 +11,65 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Hero Editorial
+   1. Hero Editorial — Split 50/50 edge-to-edge, foto protagonista, 1 CTA
    -------------------------------------------------------------------------- */
 .examen-hero {
-  position: relative;
-  padding: 70px 24px 50px;
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-  text-align: center;
-  border-bottom: 1px solid #f1f5f9;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: 100%;
+  min-height: 500px;
+  background-color: #fbf9f4;
+  border-bottom: none;
 }
 
-.examen-hero-container {
-  max-width: 900px;
-  margin: 0 auto;
+.examen-hero-content {
+  padding: 64px clamp(28px, 6vw, 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #fbf9f4;
 }
 
-.examen-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background-color: #eaf3ec;
-  color: #2c4436;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.examen-hero-inner {
+  max-width: 470px;
+  width: 100%;
+  margin-left: auto;
+}
+
+.examen-hero-eyebrow {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 20px;
+  color: #7b602d;
+  margin-bottom: 14px;
 }
 
 .examen-hero-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(34px, 5vw, 56px);
-  font-weight: 700;
-  color: #15223e;
-  line-height: 1.15;
-  margin: 0 0 20px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 400;
+  color: #16223f;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
 }
 
 .examen-hero-text {
-  font-size: clamp(16px, 2vw, 19px);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
   line-height: 1.65;
-  color: #475569;
-  margin: 0 auto 32px;
-  max-width: 760px;
+  color: #4b5565;
+  margin: 0 0 32px;
 }
 
 .examen-hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
@@ -70,92 +77,124 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background-color: #15223e;
-  color: #ffffff;
-  border: 1px solid #15223e;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 13px 28px;
+  background-color: #16223f;
+  color: #f7f3ec;
+  border: 1.5px solid #16223f;
+  border-radius: 4px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .examen-btn-primary:hover {
-  background-color: #0d172a;
-  transform: translateY(-1px);
+  background-color: #0f172a;
+  border-color: #0f172a;
 }
 
-.examen-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background-color: #ffffff;
-  color: #15223e;
-  border: 1px solid #cbd5e1;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
+.examen-hero-link {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #16223f;
   text-decoration: none;
-  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.42);
+  padding-bottom: 2px;
+  transition: color 160ms ease, border-color 160ms ease;
 }
 
-.examen-btn-secondary:hover {
-  background-color: #f8fafc;
-  border-color: #94a3b8;
+.examen-hero-link:hover {
+  color: #7b602d;
+  border-bottom-color: #9a7b3e;
+}
+
+.examen-hero-media {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #ebe6dc;
+}
+
+.examen-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .examen-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .examen-hero-media {
+    order: -1;
+    min-height: 260px;
+    aspect-ratio: 4 / 3;
+  }
+  .examen-hero-content {
+    padding: 40px 24px 44px;
+  }
+  .examen-hero-inner {
+    margin-left: 0;
+    max-width: 100%;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   2. Highlights / Key Pillars Bar
+   2. Highlights / Key Pillars Bar — Tipográfico limpio sin íconos ni cajas
    -------------------------------------------------------------------------- */
 .examen-pillars-bar {
   background-color: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 24px;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.08);
+  padding: 32px 24px;
 }
 
 .examen-pillars-grid {
   max-width: 1100px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
 }
 
 .examen-pillar-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.examen-pillar-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  text-align: center;
 }
 
 .examen-pillar-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #15223e;
-  margin-bottom: 2px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #16223f;
+  margin-bottom: 4px;
 }
 
 .examen-pillar-desc {
-  font-size: 13px;
-  color: #475569;
-  line-height: 1.4;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  color: #4b5565;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .examen-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .examen-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -175,11 +214,12 @@
 
 .examen-section-eyebrow {
   display: inline-block;
-  font-size: 13px;
-  font-weight: 700;
-  color: #0284c7;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7b602d;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   margin-bottom: 10px;
 }
 
@@ -631,9 +671,6 @@
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
-  .examen-hero {
-    padding: 40px 20px 30px;
-  }
   .examen-section {
     padding: 50px 20px;
   }

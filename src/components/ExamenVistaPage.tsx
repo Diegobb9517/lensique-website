@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react';
 import './ExamenVistaPage.css';
-import { 
-  Calendar, ShieldCheck, Eye, Clock, 
-  MessageCircle, CheckCircle2, Award, Stethoscope, 
-  Layers, ArrowRight, Glasses, Sparkles 
+import {
+  Calendar, Eye, Layers, ArrowRight, Glasses
 } from 'lucide-react';
 
+import heroExamImg from '../assets/phoropter_chart.jpg';
 import cv7600Img from '../assets/cv7600_phoropter.jpg';
 import clinicRoomImg from '../assets/clinic-room.jpg';
 import slitLampImg from '../assets/slit_lamp_exam.jpg';
@@ -35,69 +34,64 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
 
   return (
     <div className="examen-page-wrapper">
-      {/* 1. Hero Editorial */}
+      {/* 1. Hero Editorial — Split 50/50 de borde a borde con foto real, 1 CTA + enlace */}
       <section className="examen-hero">
-        <div className="examen-hero-container">
-          <div className="examen-hero-badge">
-            <Stethoscope size={16} />
-            <span>Salud Visual · Zapopan y Guadalajara</span>
+        <div className="examen-hero-content">
+          <div className="examen-hero-inner">
+            <span className="examen-hero-eyebrow">Salud visual · Zapopan y Guadalajara</span>
+            <h1 className="examen-hero-title">Examen de la vista en Zapopan</h1>
+            <p className="examen-hero-text">
+              Evaluación clínica integral en Chapalita con tecnología diagnóstica digital y respaldo de oftalmólogo, para obtener tu graduación exacta.
+            </p>
+            <div className="examen-hero-actions">
+              <button
+                className="examen-btn-primary"
+                onClick={() => onOpenBooking('Examen de la Vista')}
+              >
+                Agendar mi examen
+              </button>
+              <a
+                href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent('Hola, me gustaría agendar un examen de la vista en Óptica Lensique')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="examen-hero-link"
+              >
+                Consultar por WhatsApp
+              </a>
+            </div>
           </div>
-          <h1 className="examen-hero-title">Examen de la vista en Zapopan</h1>
-          <p className="examen-hero-text">
-            Evaluación clínica integral realizada por especialista y con respaldo de oftalmólogo en Chapalita. 
-            Tecnología diagnóstica digital para determinar tu graduación exacta con absoluta precisión y comodidad.
-          </p>
-          <div className="examen-hero-actions">
-            <button 
-              className="examen-btn-primary"
-              onClick={() => onOpenBooking('Examen de la Vista')}
-            >
-              <Calendar size={18} />
-              <span>Agendar mi examen</span>
-            </button>
-            <a 
-              href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent('Hola, me gustaría agendar un examen de la vista en Óptica Lensique')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="examen-btn-secondary"
-            >
-              <MessageCircle size={18} />
-              <span>Consultar por WhatsApp</span>
-            </a>
-          </div>
+        </div>
+
+        <div className="examen-hero-media" data-photo-slot="examen-hero">
+          <img
+            src={heroExamImg}
+            alt="Foróptero y cartilla de examen de la vista en Óptica Lensique Zapopan"
+            width="1024"
+            height="685"
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
       </section>
 
-      {/* 2. Key Pillars Bar */}
+      {/* 2. Key Pillars Bar — Franja editorial sin íconos ni recuadros */}
       <div className="examen-pillars-bar">
         <div className="examen-pillars-grid">
           <div className="examen-pillar-item">
-            <div className="examen-pillar-icon"><Award size={22} /></div>
-            <div>
-              <div className="examen-pillar-title">Atención por especialista</div>
-              <div className="examen-pillar-desc">Consulta personalizada respaldada por oftalmólogo.</div>
-            </div>
+            <div className="examen-pillar-title">Atención por especialista</div>
+            <div className="examen-pillar-desc">Respaldo clínico de oftalmólogo.</div>
           </div>
           <div className="examen-pillar-item">
-            <div className="examen-pillar-icon"><Sparkles size={22} /></div>
-            <div>
-              <div className="examen-pillar-title">Tecnología CV-7600</div>
-              <div className="examen-pillar-desc">Foróptero digital para graduaciones exactas sin fatiga.</div>
-            </div>
+            <div className="examen-pillar-title">Tecnología CV-7600</div>
+            <div className="examen-pillar-desc">Foróptero digital de alta precisión.</div>
           </div>
           <div className="examen-pillar-item">
-            <div className="examen-pillar-icon"><ShieldCheck size={22} /></div>
-            <div>
-              <div className="examen-pillar-title">Garantía de adaptación</div>
-              <div className="examen-pillar-desc">Ajuste fino garantizado para tus nuevas micas o pupilentes.</div>
-            </div>
+            <div className="examen-pillar-title">Garantía de adaptación</div>
+            <div className="examen-pillar-desc">Ajuste fino para tus nuevas micas.</div>
           </div>
           <div className="examen-pillar-item">
-            <div className="examen-pillar-icon"><Clock size={22} /></div>
-            <div>
-              <div className="examen-pillar-title">Rápido y preciso (10-15 min)</div>
-              <div className="examen-pillar-desc">Evaluación ágil y exacta con tecnología digital, sin esperas.</div>
-            </div>
+            <div className="examen-pillar-title">Rápido y preciso</div>
+            <div className="examen-pillar-desc">Evaluación en 10 a 15 minutos.</div>
           </div>
         </div>
       </div>

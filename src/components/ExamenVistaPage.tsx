@@ -114,7 +114,6 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
 
         <div className="examen-steps-grid">
           <div className="examen-step-card">
-            <span className="examen-step-number">01</span>
             <h3 className="examen-step-title">Refracción computarizada</h3>
             <p className="examen-step-desc">
               Medición digital milimétrica de miopía, astigmatismo, hipermetropía o presbicia.
@@ -122,7 +121,6 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">02</span>
             <h3 className="examen-step-title">Foróptero digital CV-7600</h3>
             <p className="examen-step-desc">
               Alternamos graduaciones al instante para lograr máxima nitidez sin fatiga visual.
@@ -130,7 +128,6 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">03</span>
             <h3 className="examen-step-title">Agudeza y balance binocular</h3>
             <p className="examen-step-desc">
               Evaluamos visión lejana, computadora y lectura para que ambos ojos trabajen en armonía.
@@ -138,7 +135,6 @@ export const ExamenVistaPage: React.FC<ExamenVistaPageProps> = ({
           </div>
 
           <div className="examen-step-card">
-            <span className="examen-step-number">04</span>
             <h3 className="examen-step-title">Asesoría óptica personalizada</h3>
             <p className="examen-step-desc">
               Te recomendamos las micas ZEISS o lentes de contacto ideales para tu rutina diaria.

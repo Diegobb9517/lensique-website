@@ -232,15 +232,6 @@
   text-align: center;
 }
 
-.examen-step-number {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: 38px;
-  font-weight: 400;
-  color: #b8a484;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  margin-bottom: 14px;
-}
 
 .examen-step-title {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;

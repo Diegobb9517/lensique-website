@@ -80,6 +80,7 @@ import zeissSmartLifeImg from './assets/zeiss/smartlife.jpg';
 import zeissUVProtectImg from './assets/zeiss/uvprotect.jpg';
 import solutionImg from './assets/contact_lens/solution.webp';
 import './App.css';
+import './styles/home-editorial.css';
 
 if (typeof window !== 'undefined') {
   const warmBackend = () => fetch('https://lensique-pos.onrender.com/api/ping').catch(() => {});
@@ -2984,13 +2985,11 @@ function App() {
             <h1 className="hero-title">{settings.hero_title}</h1>
             <h2 className="hero-subheading" style={{ fontSize: 'inherit', fontWeight: 'inherit', margin: 'inherit', color: 'inherit', lineHeight: 'inherit' }}>{settings.hero_subtitle}</h2>
             <div className="hero-actions-left">
-              <button 
-                className="btn btn-wp-primary" 
+              <button
+                className="btn btn-wp-primary"
                 onClick={() => handleOpenBooking('Examen de la Vista')}
-                style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
               >
-                <Calendar size={18} />
-                <span>Agenda tu examen</span>
+                Agenda tu examen
               </button>
               <button 
                 className="btn btn-wp-secondary" 
@@ -3007,7 +3006,7 @@ function App() {
             </div>
             <div className="hero-link">
               <a href="#populares" onClick={(e) => { e.preventDefault(); document.getElementById('populares')?.scrollIntoView({behavior: 'smooth'})}}>
-                Descubre nuestra colección &gt;
+                Descubre nuestra colección
               </a>
             </div>
           </div>
@@ -3073,15 +3072,17 @@ function App() {
                   ))}
                 </div>
 
-                <div style={{ marginTop: '48px', background: 'linear-gradient(145deg, #ffffff 0%, #f7f7f9 100%)', borderRadius: '24px', padding: '48px', textAlign: 'center', border: '1px solid rgba(0,0,0,0.04)', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
-                  <h3 style={{ fontSize: '24px', fontWeight: 600, color: '#1d1d1f', marginBottom: '12px' }}>¿No estás seguro de cómo elegir tus lentes de contacto?</h3>
-                  <p style={{ color: '#4b5563', marginBottom: '32px', fontSize: '16px', maxWidth: '600px', margin: '0 auto 32px' }}>Nuestra guía interactiva te ayudará a encontrar el par perfecto basado en tu receta, tus necesidades visuales y la frecuencia de uso que prefieras.</p>
-                  <button 
-                    className="btn btn-wp-primary glow-btn" 
-                    onClick={() => { setIsContactQuizOpen(true); }}
-                  >
-                    Iniciar guía interactiva
-                  </button>
+                <div className="home-quiz-band">
+                  <div className="home-quiz-band-inner">
+                    <h3>¿No estás seguro de cómo elegir tus lentes de contacto?</h3>
+                    <p>Nuestra guía interactiva te ayudará a encontrar el par perfecto según tu receta, tus necesidades visuales y la frecuencia de uso que prefieras.</p>
+                    <button
+                      className="btn btn-wp-primary"
+                      onClick={() => { setIsContactQuizOpen(true); }}
+                    >
+                      Iniciar guía interactiva
+                    </button>
+                  </div>
                 </div>
               </section> 
             )}
@@ -3118,7 +3119,7 @@ function App() {
           </section>
         )}
 
-        <section id="servicios" className="wp-services-section" style={{ padding: '80px 40px', backgroundColor: '#fff' }}>
+        <section id="servicios" className="wp-services-section">
           <div className="wp-section-header" style={{ marginBottom: '48px', display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', maxWidth: 'var(--max-width)', margin: '0 auto 48px' }}>
             <h2 
               className="wp-section-title" 
@@ -3565,58 +3566,48 @@ function App() {
           />
         </LazySection>
 
-        <section id="contacto" className="location-section">
-          <div className="location-grid">
-            <div className="location-info">
-              <span className="hero-eyebrow">Ubicación</span>
-              <h2 className="section-title">Visítanos hoy mismo</h2>
-              <div className="info-item">
-                <div className="info-icon"><MapPin /></div>
-                <div>
-                  <h3>Dirección</h3>
-                  <p>{settings.contact_location || 'Av. Guadalupe 1296, Jardines de San Ignacio, 45040 Zapopan, Jal.'}</p>
+        <section id="contacto" className="home-location-section">
+          <div className="home-location-grid">
+            <div className="home-location-info">
+              <div className="home-location-inner">
+                <span className="home-location-eyebrow">Ubicación</span>
+                <h2 className="home-location-title">Visítanos hoy mismo</h2>
+                <div className="home-loc-list">
+                  <div>
+                    <div className="home-loc-label">Dirección</div>
+                    <div className="home-loc-value">{settings.contact_location || 'Av. Guadalupe 1296, Jardines de San Ignacio, 45040 Zapopan, Jal.'}</div>
+                  </div>
+                  <div>
+                    <div className="home-loc-label">WhatsApp y citas</div>
+                    <div className="home-loc-value">{formatWhatsappNumber(settings.contact_whatsapp)}</div>
+                  </div>
+                  <div>
+                    <div className="home-loc-label">Horarios de atención</div>
+                    <div className="home-loc-value">Lunes a viernes 10:00 a 20:00 · Sábados 10:00 a 18:00</div>
+                  </div>
                 </div>
+                <button
+                  className="home-location-cta"
+                  onClick={() => handleOpenBooking()}
+                >
+                  Agendar cita
+                </button>
               </div>
-              <div className="info-item">
-                <div className="info-icon"><MessageCircle /></div>
-                <div>
-                  <h3>WhatsApp</h3>
-                  <p>{formatWhatsappNumber(settings.contact_whatsapp)}</p>
-                </div>
-              </div>
-              <div className="info-item">
-                <div className="info-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
-                <div>
-                  <h3>Horarios</h3>
-                  <p>Lunes a Viernes: 10:00 AM - 8:00 PM<br/>Sábados: 10:00 AM - 5:00 PM</p>
-                </div>
-              </div>
-              <button 
-                className="btn btn-primary" 
-                onClick={() => handleOpenBooking()}
-                style={{ marginTop: '20px' }}
-              >
-                Agendar Cita
-              </button>
             </div>
-            <div className="location-visual map-container">
-              <iframe 
+            <div className="home-location-map">
+              <iframe
                 title="Ubicación de Óptica Lensique en Zapopan"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.3776262453664!2d-103.4009712850734!3d20.65431698620248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428ae7d4a46a489%3A0x6b8f75c6c06b29f!2sAv.%20Guadalupe%201296%2C%20Chapalita%2C%2044500%20Guadalajara%2C%20Jal.%2C%20Mexico!5e0!3m2!1sen!2sus!4v1711949100000!5m2!1sen!2sus"
-                width="100%" 
-                height="100%" 
-                style={{ border: 0 }} 
-                allowFullScreen={true} 
-                loading="lazy" 
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={true}
+                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="location-map-frame"
               ></iframe>
-              <div className="map-overlay-badge">
-                Jardines de San Ignacio
-                </div>
-              </div>
             </div>
-          </section>
+          </div>
+        </section>
 
           {selectedServiceInfo && (
             <React.Suspense fallback={null}>

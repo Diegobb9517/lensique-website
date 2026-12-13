@@ -116,56 +116,56 @@ export const MicasZeissPage: React.FC<MicasZeissPageProps> = () => {
           <h2>Elige la mica según tu día a día</h2>
         </div>
 
-        <div className="mz-row-three">
-          <div className="mz-panel" data-photo-slot="micas-blueguard">
-            <div className="mz-imgwrap">
-              <img src={imgBlueGuard} alt="ZEISS BlueGuard" loading="lazy" decoding="async" />
+        <div className="mz-container">
+          <div className="mz-row-five">
+            <div className="mz-panel" data-photo-slot="micas-blueguard">
+              <div className="mz-imgwrap">
+                <img src={imgBlueGuard} alt="ZEISS BlueGuard" width="320" height="400" loading="lazy" decoding="async" />
+              </div>
+              <div className="mz-cbody">
+                <h3 className="mz-ct">ZEISS BlueGuard</h3>
+                <p className="mz-cb">Filtra la luz azul de pantallas para reducir la fatiga visual.</p>
+              </div>
             </div>
-            <div className="mz-cbody">
-              <h3 className="mz-ct">ZEISS BlueGuard</h3>
-              <p className="mz-cb">Filtra la luz azul de pantallas para reducir la fatiga visual.</p>
-            </div>
-          </div>
 
-          <div className="mz-panel" data-photo-slot="micas-photofusion">
-            <div className="mz-imgwrap">
-              <img src={imgPhotoFusion} alt="ZEISS PhotoFusion X" loading="lazy" decoding="async" />
+            <div className="mz-panel" data-photo-slot="micas-photofusion">
+              <div className="mz-imgwrap">
+                <img src={imgPhotoFusion} alt="ZEISS PhotoFusion X" width="300" height="400" loading="lazy" decoding="async" />
+              </div>
+              <div className="mz-cbody">
+                <h3 className="mz-ct">ZEISS PhotoFusion X</h3>
+                <p className="mz-cb">Fotocromático: se oscurece al sol y se aclara en interiores.</p>
+              </div>
             </div>
-            <div className="mz-cbody">
-              <h3 className="mz-ct">ZEISS PhotoFusion X</h3>
-              <p className="mz-cb">Fotocromático: se oscurece al sol y se aclara en interiores.</p>
-            </div>
-          </div>
 
-          <div className="mz-panel" data-photo-slot="micas-duravision">
-            <div className="mz-imgwrap">
-              <img src={imgDuraVision} alt="ZEISS DuraVision" loading="lazy" decoding="async" />
+            <div className="mz-panel" data-photo-slot="micas-duravision">
+              <div className="mz-imgwrap">
+                <img src={imgDuraVision} alt="ZEISS DuraVision" width="320" height="400" loading="lazy" decoding="async" />
+              </div>
+              <div className="mz-cbody">
+                <h3 className="mz-ct">ZEISS DuraVision</h3>
+                <p className="mz-cb">Antirreflejante de alta gama: mayor nitidez, menos reflejos y alta resistencia.</p>
+              </div>
             </div>
-            <div className="mz-cbody">
-              <h3 className="mz-ct">ZEISS DuraVision</h3>
-              <p className="mz-cb">Antirreflejante de alta gama: mayor nitidez, menos reflejos y alta resistencia.</p>
-            </div>
-          </div>
-        </div>
 
-        <div className="mz-row-two">
-          <div className="mz-panel" data-photo-slot="micas-progresivo">
-            <div className="mz-imgwrap mz-imgwrap-wide">
-              <img src={imgProgresivo} alt="ZEISS Progresivo" loading="lazy" decoding="async" />
+            <div className="mz-panel" data-photo-slot="micas-progresivo">
+              <div className="mz-imgwrap">
+                <img src={imgProgresivo} alt="ZEISS Progresivo" width="300" height="400" loading="lazy" decoding="async" />
+              </div>
+              <div className="mz-cbody">
+                <h3 className="mz-ct">ZEISS Progresivo</h3>
+                <p className="mz-cb">Visión clara a todas las distancias, adaptada a tu rutina diaria.</p>
+              </div>
             </div>
-            <div className="mz-cbody">
-              <h3 className="mz-ct">ZEISS Progresivo</h3>
-              <p className="mz-cb">Visión clara a todas las distancias, adaptada a tu rutina diaria.</p>
-            </div>
-          </div>
 
-          <div className="mz-panel" data-photo-slot="micas-uvprotect">
-            <div className="mz-imgwrap mz-imgwrap-wide">
-              <img src={imgUVProtect} alt="ZEISS UVProtect" loading="lazy" decoding="async" />
-            </div>
-            <div className="mz-cbody">
-              <h3 className="mz-ct">ZEISS UVProtect</h3>
-              <p className="mz-cb">Protección solar UV total integrada en lentes transparentes.</p>
+            <div className="mz-panel" data-photo-slot="micas-uvprotect">
+              <div className="mz-imgwrap">
+                <img src={imgUVProtect} alt="ZEISS UVProtect" width="320" height="400" loading="lazy" decoding="async" />
+              </div>
+              <div className="mz-cbody">
+                <h3 className="mz-ct">ZEISS UVProtect</h3>
+                <p className="mz-cb">Protección solar UV total integrada en lentes transparentes.</p>
+              </div>
             </div>
           </div>
         </div>

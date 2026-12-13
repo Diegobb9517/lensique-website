@@ -12,8 +12,19 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Hero + Perks Bar
+   1. Hero + Perks Bar — Tipografía navy #16223f sin sombra sobre fondo cálido
    -------------------------------------------------------------------------- */
+.hero::before {
+  background: none !important;
+}
+
+.hero-title {
+  color: #16223f !important;
+  text-shadow: none !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+}
+
 .hero-actions-left {
   display: flex;
   align-items: center;
@@ -52,9 +63,9 @@
 
 .btn.btn-wp-secondary,
 .btn-wp-secondary {
-  background-color: rgba(22, 34, 63, 0.28) !important;
-  color: #f7f3ec !important;
-  border: 1.5px solid rgba(247, 243, 236, 0.9) !important;
+  background-color: rgba(251, 249, 244, 0.45) !important;
+  color: #16223f !important;
+  border: 1.5px solid #16223f !important;
   border-radius: 4px !important;
   padding: 13px 28px !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -62,15 +73,14 @@
   font-weight: 500 !important;
   letter-spacing: 0.01em;
   box-shadow: none !important;
-  backdrop-filter: blur(4px);
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease !important;
 }
 
 .btn.btn-wp-secondary:hover,
 .btn-wp-secondary:hover {
-  background-color: #f7f3ec !important;
-  color: #16223f !important;
-  border-color: #f7f3ec !important;
+  background-color: #16223f !important;
+  color: #f7f3ec !important;
+  border-color: #16223f !important;
   transform: none !important;
 }
 
@@ -79,20 +89,31 @@
 }
 
 .hero-link a {
-  color: #f7f3ec !important;
+  color: #16223f !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px !important;
   font-weight: 500 !important;
   text-decoration: none;
-  border-bottom: 1px solid rgba(247, 243, 236, 0.72);
+  border-bottom: 1px solid rgba(22, 34, 63, 0.55);
   padding-bottom: 2px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-  transition: opacity 160ms ease, border-color 160ms ease;
+  text-shadow: none !important;
+  transition: color 160ms ease, border-color 160ms ease;
 }
 
 .hero-link a:hover {
-  opacity: 0.85;
-  border-bottom-color: #ffffff;
+  color: #7b602d !important;
+  border-bottom-color: #9a7b3e;
+}
+
+@media (max-width: 768px) {
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(251, 249, 244, 0.34);
+    z-index: 2;
+    pointer-events: none;
+  }
 }
 
 /* Perks bar en crema cálido Lensique (adiós verde menta) */

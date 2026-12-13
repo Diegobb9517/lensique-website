@@ -1,0 +1,532 @@
+/* ==========================================================================
+   El Blog de Lensique — Sistema Editorial (coherente con /examen-de-la-vista)
+   Paleta: Navy #16223f · Crema #fbf9f4 / #f7f3ec · Dorado #7b602d / #9a7b3e
+   ========================================================================== */
+
+.blog-page {
+  padding-top: 80px;
+  background-color: #ffffff;
+  color: #16223f;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   1. Encabezado editorial del Blog
+   -------------------------------------------------------------------------- */
+.blog-header {
+  background-color: #fbf9f4;
+  padding: 68px 24px 60px;
+  text-align: center;
+}
+
+.blog-header-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.blog-eyebrow {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7b602d;
+  margin-bottom: 12px;
+}
+
+.blog-h1 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(34px, 4.2vw, 50px);
+  font-weight: 400;
+  color: #16223f;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.blog-lead {
+  font-size: 15.5px;
+  color: #4b5565;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Artículo destacado — Split 50/50 de borde a borde
+   -------------------------------------------------------------------------- */
+.blog-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  background-color: #ffffff;
+}
+
+.blog-featured-media {
+  width: 100%;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #ebe6dc;
+}
+
+.blog-featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 180ms ease;
+}
+
+.blog-featured:hover .blog-featured-media img {
+  opacity: 0.94;
+}
+
+.blog-featured-content {
+  padding: 64px clamp(28px, 6vw, 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.blog-featured-inner {
+  max-width: 460px;
+  width: 100%;
+}
+
+.blog-date {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7b602d;
+  margin-bottom: 12px;
+}
+
+.blog-featured-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 400;
+  color: #16223f;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+}
+
+.blog-featured-excerpt {
+  font-size: 15px;
+  color: #4b5565;
+  line-height: 1.65;
+  margin: 0 0 26px;
+}
+
+.blog-read-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #16223f;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.42);
+  padding-bottom: 2px;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.blog-featured:hover .blog-read-link,
+.blog-grid-item:hover .blog-read-link {
+  color: #7b602d;
+  border-bottom-color: #9a7b3e;
+}
+
+@media (max-width: 860px) {
+  .blog-featured {
+    grid-template-columns: 1fr;
+  }
+  .blog-featured-media {
+    min-height: 260px;
+    aspect-ratio: 4 / 3;
+  }
+  .blog-featured-content {
+    padding: 36px 24px 44px;
+  }
+  .blog-featured-inner {
+    max-width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Cuadrícula de artículos — Tríptico fotográfico de borde a borde (gap: 0)
+   -------------------------------------------------------------------------- */
+.blog-grid-section {
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.blog-grid-heading-bar {
+  text-align: center;
+  padding: 64px 24px 40px;
+  background-color: #ffffff;
+}
+
+.blog-grid-heading {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 400;
+  color: #16223f;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+}
+
+.blog-grid-item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+  background-color: #fbf9f4;
+}
+
+.blog-grid-item:nth-child(even) {
+  background-color: #ffffff;
+}
+
+.blog-grid-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #ebe6dc;
+}
+
+.blog-grid-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 180ms ease;
+}
+
+.blog-grid-item:hover .blog-grid-media img {
+  opacity: 0.94;
+}
+
+.blog-grid-body {
+  padding: 28px 28px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.blog-grid-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #16223f;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  max-width: 340px;
+}
+
+.blog-grid-excerpt {
+  font-size: 14.5px;
+  color: #4b5565;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  max-width: 330px;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+  .blog-grid-body {
+    padding: 24px 24px 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Banda Final CTA — Navy sólido de borde a borde
+   -------------------------------------------------------------------------- */
+.blog-cta-band {
+  width: 100%;
+  background-color: #16223f;
+  color: #f7f3ec;
+  padding: 76px 24px;
+  text-align: center;
+}
+
+.blog-cta-inner {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.blog-cta-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 400;
+  color: #f7f3ec;
+  line-height: 1.18;
+  margin: 0 0 14px;
+}
+
+.blog-cta-text {
+  font-size: 15.5px;
+  color: rgba(247, 243, 236, 0.78);
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+.blog-cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.blog-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  background-color: #f7f3ec;
+  color: #16223f;
+  border: 1.5px solid #f7f3ec;
+  border-radius: 4px;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.blog-cta-btn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.blog-cta-secondary {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #f7f3ec;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247, 243, 236, 0.5);
+  padding-bottom: 2px;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+.blog-cta-secondary:hover {
+  opacity: 0.85;
+  border-bottom-color: #f7f3ec;
+}
+
+/* --------------------------------------------------------------------------
+   5. Artículo individual (/blog/[slug]) — Columna de lectura editorial angosta
+   -------------------------------------------------------------------------- */
+.blog-post-header {
+  background-color: #fbf9f4;
+  padding: 48px 24px 44px;
+  text-align: center;
+}
+
+.blog-post-header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.blog-back-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4b5565;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(75, 85, 101, 0.35);
+  padding-bottom: 2px;
+  margin-bottom: 24px;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.blog-back-link:hover {
+  color: #16223f;
+  border-bottom-color: #16223f;
+}
+
+.blog-post-meta {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 12px;
+}
+
+.blog-post-hero-media {
+  width: 100%;
+  max-height: 520px;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #ebe6dc;
+}
+
+.blog-post-hero-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-article-container {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+}
+
+.blog-content-wrapper {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #16223f;
+}
+
+/* El título H1 ya se muestra arriba en el encabezado editorial */
+.blog-content-wrapper > h1:first-child {
+  display: none;
+}
+
+.blog-content-wrapper h1,
+.blog-content-wrapper h2 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: #16223f;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.blog-content-wrapper h2 {
+  font-size: clamp(24px, 2.8vw, 30px);
+  margin: 44px 0 16px;
+}
+
+.blog-content-wrapper h3 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #16223f;
+  margin: 32px 0 10px;
+}
+
+.blog-content-wrapper p {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #374151;
+  margin: 0 0 20px;
+}
+
+.blog-content-wrapper strong {
+  color: #16223f;
+  font-weight: 600;
+}
+
+.blog-content-wrapper ul,
+.blog-content-wrapper ol {
+  margin: 0 0 24px;
+  padding-left: 22px;
+}
+
+.blog-content-wrapper li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #374151;
+  margin-bottom: 10px;
+}
+
+.blog-content-wrapper a {
+  color: #16223f;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.42);
+  padding-bottom: 1px;
+  font-weight: 500;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.blog-content-wrapper a:hover {
+  color: #7b602d;
+  border-bottom-color: #9a7b3e;
+}
+
+.blog-content-wrapper blockquote {
+  border-left: 2px solid #9a7b3e;
+  background: transparent;
+  padding: 2px 0 2px 18px;
+  margin: 32px 0;
+  border-radius: 0;
+  font-style: italic;
+  font-size: 16.5px;
+  color: #4b5565;
+}
+
+.blog-content-wrapper blockquote p {
+  margin-bottom: 0;
+  color: #4b5565;
+}
+
+.blog-content-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0;
+  font-size: 14.5px;
+  display: block;
+  overflow-x: auto;
+}
+
+.blog-content-wrapper th,
+.blog-content-wrapper td {
+  border-bottom: 1px solid rgba(22, 34, 63, 0.12);
+  padding: 12px 14px;
+  text-align: left;
+  color: #374151;
+}
+
+.blog-content-wrapper th {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7b602d;
+  background: transparent;
+  border-bottom: 1px solid rgba(22, 34, 63, 0.22);
+}
+
+.blog-not-found {
+  padding: 140px 24px 100px;
+  text-align: center;
+  min-height: 60vh;
+}
+
+.blog-not-found h1 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #16223f;
+  margin: 0 0 18px;
+}
+
+@media (max-width: 768px) {
+  .blog-header {
+    padding: 48px 20px 44px;
+  }
+  .blog-article-container {
+    padding: 40px 20px 56px;
+  }
+  .blog-cta-band {
+    padding: 56px 20px;
+  }
+}

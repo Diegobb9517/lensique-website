@@ -1,118 +1,124 @@
 import React from 'react';
 import { blogPosts } from '../data/blogPosts';
-import { ArrowLeft } from 'lucide-react';
 import { marked } from 'marked';
+import './BlogEditorial.css';
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('es-MX', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
 
 export default function BlogPost({ slug }: { slug: string }) {
-  const post = blogPosts.find(p => p.slug === slug);
+  const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
     return (
-      <div style={{ paddingTop: '120px', textAlign: 'center', minHeight: '60vh' }}>
-        <h2>Artículo no encontrado</h2>
-        <a href="/blog" style={{ color: '#0066cc', textDecoration: 'none' }}>Volver al blog</a>
+      <div className="blog-page">
+        <div className="blog-not-found">
+          <h1>Artículo no encontrado</h1>
+          <a href="/blog" className="blog-read-link">
+            Volver al blog
+          </a>
+        </div>
       </div>
     );
   }
 
   const contentHtml = marked.parse(post.body) as string;
+  const cleanTitle = post.title.replace(' | Óptica Lensique', '');
+  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <div style={{ backgroundColor: '#fff', minHeight: '100vh' }}>
-      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '100px 20px 80px' }}>
-        <a href="/blog" style={{ display: 'inline-flex', alignItems: 'center', color: '#64748b', textDecoration: 'none', marginBottom: '32px', fontSize: '14px', fontWeight: 500 }}>
-          <ArrowLeft size={16} style={{ marginRight: '6px' }} />
-          Todos los artículos
-        </a>
-        
-        <div style={{ width: '100%', height: 'auto', maxHeight: '450px', overflow: 'hidden', borderRadius: '16px', marginBottom: '40px' }}>
-          <img src={post.image} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    <div className="blog-page">
+      {/* Encabezado editorial del artículo */}
+      <header className="blog-post-header">
+        <div className="blog-post-header-inner">
+          <a href="/blog" className="blog-back-link">
+            Todos los artículos
+          </a>
+          <span className="blog-date">{formatDate(post.datePublished)}</span>
+          <h1 className="blog-h1">{cleanTitle}</h1>
+          <div className="blog-post-meta">{post.author}</div>
         </div>
-        
-        <div className="blog-content-wrapper" dangerouslySetInnerHTML={{ __html: contentHtml }} />
-        
-        <style dangerouslySetInnerHTML={{__html: `
-          .blog-content-wrapper {
-            font-family: 'Inter', sans-serif;
-            color: '#1d1d1f';
-          }
-          .blog-content-wrapper h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 42px;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin-bottom: 24px;
-            line-height: 1.2;
-          }
-          .blog-content-wrapper h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 28px;
-            font-weight: 600;
-            color: #1d1d1f;
-            margin-top: 48px;
-            margin-bottom: 20px;
-          }
-          .blog-content-wrapper p {
-            font-size: 18px;
-            line-height: 1.6;
-            color: #333336;
-            margin-bottom: 20px;
-          }
-          .blog-content-wrapper ul {
-            margin-bottom: 24px;
-            padding-left: 24px;
-          }
-          .blog-content-wrapper li {
-            font-size: 18px;
-            line-height: 1.6;
-            color: #333336;
-            margin-bottom: 10px;
-          }
-          .blog-content-wrapper a {
-            color: #0066cc;
-            text-decoration: none;
-            font-weight: 500;
-          }
-          .blog-content-wrapper a:hover {
-            text-decoration: underline;
-          }
-          .blog-content-wrapper blockquote {
-            border-left: 4px solid #0066cc;
-            background: #f8fafc;
-            padding: 24px;
-            margin: 32px 0;
-            border-radius: 0 8px 8px 0;
-            font-style: italic;
-            font-size: 18px;
-            color: #1e293b;
-          }
-          .blog-content-wrapper blockquote p {
-            margin-bottom: 0;
-          }
-          @media (max-width: 768px) {
-            .blog-content-wrapper h1 { font-size: 32px; }
-            .blog-content-wrapper h2 { font-size: 24px; }
-            .blog-content-wrapper p, .blog-content-wrapper li, .blog-content-wrapper blockquote { font-size: 16px; }
-          }
-          .blog-content-wrapper table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 24px 0;
-            font-size: 15px;
-            display: block;
-            overflow-x: auto;
-            white-space: nowrap;
-          }
-          .blog-content-wrapper th, .blog-content-wrapper td {
-            border: 1px solid #e5e5e5;
-            padding: 10px 12px;
-            text-align: left;
-          }
-          .blog-content-wrapper th {
-            background: #f7f7f7;
-          }
-        `}} />
+      </header>
+
+      {/* Imagen principal de borde a borde */}
+      <div className="blog-post-hero-media">
+        <img
+          src={post.image}
+          alt={cleanTitle}
+          width="1200"
+          height="675"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
+
+      {/* Cuerpo del artículo en columna angosta editorial */}
+      <article className="blog-article-container">
+        <div
+          className="blog-content-wrapper"
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
+        />
+      </article>
+
+      {/* Más artículos en tríptico borde a borde */}
+      {relatedPosts.length > 0 && (
+        <section className="blog-grid-section">
+          <div className="blog-grid-heading-bar">
+            <span className="blog-eyebrow">Sigue leyendo</span>
+            <h2 className="blog-grid-heading">Más artículos de Lensique</h2>
+          </div>
+          <div className="blog-grid">
+            {relatedPosts.map((rel) => (
+              <a
+                key={rel.slug}
+                href={`/blog/${rel.slug}`}
+                className="blog-grid-item"
+              >
+                <div className="blog-grid-media">
+                  <img
+                    src={rel.image}
+                    alt={rel.title.replace(' | Óptica Lensique', '')}
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="blog-grid-body">
+                  <span className="blog-date">{formatDate(rel.datePublished)}</span>
+                  <h3 className="blog-grid-title">
+                    {rel.title.replace(' | Óptica Lensique', '')}
+                  </h3>
+                  <p className="blog-grid-excerpt">{rel.excerpt}</p>
+                  <span className="blog-read-link">Leer artículo</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Banda final CTA */}
+      <section className="blog-cta-band">
+        <div className="blog-cta-inner">
+          <h2 className="blog-cta-title">¿Quieres una valoración personalizada?</h2>
+          <p className="blog-cta-text">
+            Agenda tu examen de la vista en Chapalita, Zapopan con respaldo de oftalmólogo y tecnología digital.
+          </p>
+          <div className="blog-cta-actions">
+            <a href="/examen-de-la-vista" className="blog-cta-btn">
+              Agendar examen de la vista
+            </a>
+            <a href="/catalogo" className="blog-cta-secondary">
+              Explorar catálogo
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

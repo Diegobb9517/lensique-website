@@ -530,3 +530,21 @@
     padding: 56px 20px;
   }
 }
+
+/* Mobile Polish (< 600px) */
+@media (max-width: 600px) {
+  .blog-h1 {
+    font-size: 32px;
+  }
+  .blog-featured-media {
+    min-height: 220px;
+    max-height: 280px;
+  }
+  .blog-cta-actions {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .blog-cta-btn {
+    width: 100%;
+  }
+}

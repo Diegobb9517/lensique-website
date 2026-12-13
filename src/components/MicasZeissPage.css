@@ -445,3 +445,33 @@
     border-radius: 4px;
   }
 }
+
+/* Mobile Polish (< 600px) */
+@media (max-width: 600px) {
+  .micas-zeiss-page .mz-hero-media {
+    min-height: 220px;
+    max-height: 280px;
+  }
+  .micas-zeiss-page .mz-hero-content {
+    padding: 32px 20px 36px;
+  }
+  .micas-zeiss-page .mz-hero h1 {
+    font-size: 32px;
+  }
+  .micas-zeiss-page .mz-hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .micas-zeiss-page .mz-btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+  .micas-zeiss-page .mz-panel {
+    margin: 0 auto;
+    width: 100%;
+  }
+  .micas-zeiss-page .mz-cotizador-section {
+    padding: 40px 8px 56px;
+  }
+}

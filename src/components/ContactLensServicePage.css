@@ -1009,3 +1009,41 @@
     padding: 60px 20px;
   }
 }
+
+/* Mobile Polish (< 600px) */
+@media (max-width: 600px) {
+  .cl-hero-media {
+    min-height: 220px;
+    max-height: 280px;
+  }
+  .cl-hero-content {
+    padding: 32px 20px 36px;
+  }
+  .cl-hero-title {
+    font-size: 32px;
+  }
+  .cl-hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .cl-btn-primary,
+  .cl-cta-btn-cream {
+    width: 100%;
+    text-align: center;
+  }
+  .cl-cta-final-actions {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .cl-split-content,
+  .cl-location-info {
+    padding: 36px 20px;
+  }
+  .cl-brands-row {
+    gap: 12px 24px;
+  }
+  .cl-brands-row span {
+    font-size: 17px;
+  }
+}

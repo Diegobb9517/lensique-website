@@ -6395,3 +6395,17 @@ body.no-scroll .whatsapp-float {
   content-visibility: auto;
   contain-intrinsic-size: auto 560px;
 }
+
+/* Footer 4-icon single row polish on small phones */
+@media (max-width: 440px) {
+  .support-actions {
+    gap: 12px;
+  }
+  .support-icon-circle {
+    width: 40px;
+    height: 40px;
+  }
+  .support-action-item {
+    font-size: 11px;
+  }
+}

@@ -950,8 +950,10 @@ body.no-scroll {
 
 .support-actions {
   display: flex;
-  gap: 32px;
-  margin-bottom: 24px;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 0;
 }
 
 .support-action-item {
@@ -961,13 +963,13 @@ body.no-scroll {
   gap: 8px;
   text-decoration: none;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
 }
 
 .support-icon-circle {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--border);
   display: flex;
@@ -977,8 +979,8 @@ body.no-scroll {
 }
 
 .support-icon-circle svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
 }
 
 .support-action-item:hover .support-icon-circle {

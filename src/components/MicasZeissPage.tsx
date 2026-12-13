@@ -55,7 +55,7 @@ export const MicasZeissPage: React.FC<MicasZeissPageProps> = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const iframeSrc = `/asesor_zeiss.html?v=2.1.0${
+  const iframeSrc = `/asesor_zeiss.html?v=2.1.1${
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tipo')
       ? `&initialType=${encodeURIComponent(new URLSearchParams(window.location.search).get('tipo')!)}`
       : ''

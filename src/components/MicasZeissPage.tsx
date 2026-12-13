@@ -2,10 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import './MicasZeissPage.css';
 
 import zeissLogo from '../assets/zeiss_logo.png';
+import heroMicasImg from '../assets/DSC09710.jpg';
 import imgBlueGuard from '../assets/zeiss/blueguard.jpg';
 import imgPhotoFusion from '../assets/zeiss/photofusion.jpg';
 import imgDuraVision from '../assets/zeiss/duravision.jpg';
-import imgSmartLife from '../assets/zeiss/zeiss_smartlife_progresivos.jpg';
+import imgProgresivo from '../assets/zeiss/zeiss_smartlife_progresivos.jpg';
 import imgUVProtect from '../assets/zeiss/uvprotect.jpg';
 
 interface MicasZeissPageProps {
@@ -47,75 +48,132 @@ export const MicasZeissPage: React.FC<MicasZeissPageProps> = () => {
     }
   };
 
+  const goToExamen = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    window.history.pushState(null, '', '/examen-de-la-vista');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const iframeSrc = `/asesor_zeiss.html?v=2.0.0${
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tipo')
+      ? `&initialType=${encodeURIComponent(new URLSearchParams(window.location.search).get('tipo')!)}`
+      : ''
+  }${
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('montaje')
+      ? `&montaje=${encodeURIComponent(new URLSearchParams(window.location.search).get('montaje')!)}`
+      : ''
+  }`;
+
   return (
     <div className="micas-zeiss-page">
-      <div className="mz-hero">
-        <img className="mz-zl" src={zeissLogo} alt="ZEISS" />
-        <h1>Micas ZEISS en Zapopan</h1>
-        <p>Micas ZEISS con tecnología óptica alemana de precisión en Zapopan y Guadalajara. Tratamientos antirreflejantes, protección contra luz azul y micas progresivas personalizadas para una visión nítida y confortable.</p>
-      </div>
+      {/* 1. Hero Editorial 50/50 de borde a borde */}
+      <section className="mz-hero">
+        <div className="mz-hero-content">
+          <div className="mz-hero-inner">
+            <div className="mz-brand-row">
+              <img className="mz-zl" src={zeissLogo} alt="ZEISS" width="28" height="28" />
+              <span className="mz-eyebrow">Tecnología óptica alemana · Zapopan</span>
+            </div>
+            <h1>Micas ZEISS en Zapopan</h1>
+            <p className="mz-hero-copy">
+              Tratamientos antirreflejantes, protección contra luz azul y micas progresivas personalizadas para una visión nítida y confortable cada día.
+            </p>
+            <div className="mz-hero-actions">
+              <a
+                href="#cotizador-micas"
+                className="mz-btn-primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToCotizador();
+                }}
+              >
+                Cotizar mis micas
+              </a>
+              <a href="/examen-de-la-vista" className="mz-text-link" onClick={goToExamen}>
+                Agendar examen de la vista
+              </a>
+            </div>
+          </div>
+        </div>
 
-      <div className="mz-wrap">
-        <div className="mz-lead">
-          <div className="mz-k">Tecnología ZEISS</div>
+        <div className="mz-hero-media" data-photo-slot="micas-hero">
+          <img
+            src={heroMicasImg}
+            alt="Micas oftálmicas ZEISS en Óptica Lensique Zapopan"
+            width="800"
+            height="600"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+      </section>
+
+      {/* 2. Tecnología ZEISS — Galería editorial de borde a borde (gap: 0, sin recuadros) */}
+      <section className="mz-gallery-section">
+        <div className="mz-section-header">
+          <span className="mz-eyebrow">Tecnología ZEISS</span>
           <h2>Elige la mica según tu día a día</h2>
         </div>
 
-        <div className="mz-grid">
-          <div className="mz-card">
+        <div className="mz-row-three">
+          <div className="mz-panel" data-photo-slot="micas-blueguard">
             <div className="mz-imgwrap">
-              <img src={imgBlueGuard} alt="ZEISS BlueGuard" loading="lazy" />
+              <img src={imgBlueGuard} alt="ZEISS BlueGuard" loading="lazy" decoding="async" />
             </div>
             <div className="mz-cbody">
-              <div className="mz-ct">ZEISS BlueGuard</div>
-              <div className="mz-cb">Filtra la luz azul de pantallas; menos fatiga visual.</div>
+              <h3 className="mz-ct">ZEISS BlueGuard</h3>
+              <p className="mz-cb">Filtra la luz azul de pantallas para reducir la fatiga visual.</p>
             </div>
           </div>
 
-          <div className="mz-card">
+          <div className="mz-panel" data-photo-slot="micas-photofusion">
             <div className="mz-imgwrap">
-              <img src={imgPhotoFusion} alt="ZEISS PhotoFusion X" loading="lazy" />
+              <img src={imgPhotoFusion} alt="ZEISS PhotoFusion X" loading="lazy" decoding="async" />
             </div>
             <div className="mz-cbody">
-              <div className="mz-ct">ZEISS PhotoFusion X</div>
-              <div className="mz-cb">Fotocromático: se oscurece al sol y se aclara en interiores.</div>
+              <h3 className="mz-ct">ZEISS PhotoFusion X</h3>
+              <p className="mz-cb">Fotocromático: se oscurece al sol y se aclara en interiores.</p>
             </div>
           </div>
 
-          <div className="mz-card">
+          <div className="mz-panel" data-photo-slot="micas-duravision">
             <div className="mz-imgwrap">
-              <img src={imgDuraVision} alt="ZEISS DuraVision" loading="lazy" />
+              <img src={imgDuraVision} alt="ZEISS DuraVision" loading="lazy" decoding="async" />
             </div>
             <div className="mz-cbody">
-              <div className="mz-ct">ZEISS DuraVision</div>
-              <div className="mz-cb">Antirreflejante premium: más nitidez, menos reflejos, más resistencia.</div>
-            </div>
-          </div>
-
-          <div className="mz-card">
-            <div className="mz-imgwrap">
-              <img src={imgSmartLife} alt="ZEISS Progresivo" loading="lazy" />
-            </div>
-            <div className="mz-cbody">
-              <div className="mz-ct">ZEISS Progresivo</div>
-              <div className="mz-cb">Visión clara en todo lugar, adaptada a tu edad y tu día digital.</div>
-            </div>
-          </div>
-
-          <div className="mz-card">
-            <div className="mz-imgwrap">
-              <img src={imgUVProtect} alt="ZEISS UVProtect" loading="lazy" />
-            </div>
-            <div className="mz-cbody">
-              <div className="mz-ct">ZEISS UVProtect</div>
-              <div className="mz-cb">Protección UV total en lentes transparentes.</div>
+              <h3 className="mz-ct">ZEISS DuraVision</h3>
+              <p className="mz-cb">Antirreflejante de alta gama: mayor nitidez, menos reflejos y alta resistencia.</p>
             </div>
           </div>
         </div>
 
-        <div className="mz-cta">
+        <div className="mz-row-two">
+          <div className="mz-panel" data-photo-slot="micas-progresivo">
+            <div className="mz-imgwrap mz-imgwrap-wide">
+              <img src={imgProgresivo} alt="ZEISS Progresivo" loading="lazy" decoding="async" />
+            </div>
+            <div className="mz-cbody">
+              <h3 className="mz-ct">ZEISS Progresivo</h3>
+              <p className="mz-cb">Visión clara a todas las distancias, adaptada a tu rutina diaria.</p>
+            </div>
+          </div>
+
+          <div className="mz-panel" data-photo-slot="micas-uvprotect">
+            <div className="mz-imgwrap mz-imgwrap-wide">
+              <img src={imgUVProtect} alt="ZEISS UVProtect" loading="lazy" decoding="async" />
+            </div>
+            <div className="mz-cbody">
+              <h3 className="mz-ct">ZEISS UVProtect</h3>
+              <p className="mz-cb">Protección solar UV total integrada en lentes transparentes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mz-cta-bar">
           <a
             href="#cotizador-micas"
+            className="mz-btn-primary"
             onClick={(e) => {
               e.preventDefault();
               scrollToCotizador();
@@ -123,70 +181,74 @@ export const MicasZeissPage: React.FC<MicasZeissPageProps> = () => {
           >
             Elegir mis micas
           </a>
-          <span className="mz-s">Cotiza tus micas en menos de un minuto con tecnología ZEISS.</span>
+          <span className="mz-cta-caption">Cotiza tus micas en menos de un minuto con tecnología ZEISS.</span>
         </div>
+      </section>
 
-        {/* Sección Educativa SEO: ¿Qué mica necesito? */}
-        <section className="mz-guide-section" style={{ marginTop: '50px', paddingTop: '40px', borderTop: '1px solid #e8eaed' }}>
-          <div className="mz-lead" style={{ marginBottom: '24px' }}>
-            <div className="mz-k">Guía de Elección</div>
+      {/* 3. Guía de Elección — 3 columnas abiertas en crema, sin recuadros */}
+      <section className="mz-guide-section">
+        <div className="mz-container">
+          <div className="mz-section-header">
+            <span className="mz-eyebrow">Guía de elección</span>
             <h2>¿Qué tipo de mica necesito para mis lentes?</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', textAlign: 'left' }}>
-            <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#16223f', margin: '0 0 8px' }}>Micas Monofocales</h3>
-              <p style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-                Corrigen una sola distancia de enfoque: ideales para miopía, astigmatismo o hipermetropía. Proporcionan nitidez completa de lejos o exclusiva para lectura.
+
+          <div className="mz-guide-grid">
+            <div className="mz-guide-item">
+              <h3>Micas monofocales</h3>
+              <p>
+                Corrigen una sola distancia de enfoque: ideales para miopía, astigmatismo o hipermetropía, de lejos o exclusivamente para lectura.
               </p>
             </div>
-            <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#16223f', margin: '0 0 8px' }}>Micas Progresivas</h3>
-              <p style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-                La solución más avanzada para presbicia (vista cansada a partir de los 40 años). Permiten enfocar de lejos, distancia intermedia (computadora) y lectura sin líneas divisorias.
+
+            <div className="mz-guide-item">
+              <h3>Micas progresivas</h3>
+              <p>
+                Diseñadas para presbicia a partir de los 40 años. Permiten enfocar de lejos, computadora y lectura en un solo lente sin líneas divisorias.
               </p>
             </div>
-            <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#16223f', margin: '0 0 8px' }}>Tratamientos Antirreflejantes</h3>
-              <p style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-                ZEISS DuraVision elimina reflejos molestos de luces nocturnas y pantallas, otorga mayor transparencia y facilita la limpieza repeliendo polvo y agua.
+
+            <div className="mz-guide-item">
+              <h3>Tratamientos antirreflejantes</h3>
+              <p>
+                ZEISS DuraVision elimina reflejos molestos de luces nocturnas y pantallas, mejora la transparencia y repele polvo y agua.
               </p>
             </div>
           </div>
-        </section>
-
-        {/* Sección Educativa SEO: Micas Progresivas */}
-        <section className="mz-progresivos-section" style={{ marginTop: '40px', paddingTop: '30px' }}>
-          <div className="mz-lead" style={{ marginBottom: '20px' }}>
-            <div className="mz-k">Tecnología Especializada</div>
-            <h2>Micas progresivas ZEISS: visión nítida en todas las distancias</h2>
-          </div>
-          <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.7, maxWidth: '800px', margin: '0 auto 24px' }}>
-            A diferencia de los bifocales tradicionales con línea divisoria visible, las micas progresivas ZEISS SmartLife ofrecen una transición óptica imperceptible y suave entre zonas de visión. En Óptica Lensique en Zapopan, tomamos medidas de centrado y alturas pupilares con precisión digital para asegurar una rápida adaptación y máximo confort visual en tu jornada diaria.
-          </p>
-        </section>
-
-        <div className="mz-note">
-          Imágenes y marca ZEISS usadas con autorización. © Carl Zeiss. Lensique es distribuidor autorizado de lentes oftálmicos Carl Zeiss Vision en México.
         </div>
-      </div>
+      </section>
 
-      {/* Cotizador de Micas Restaurado */}
+      {/* 4. Micas progresivas — Columna editorial angosta sin caja */}
+      <section className="mz-editorial-section">
+        <div className="mz-editorial-inner">
+          <span className="mz-eyebrow">Precisión personalizada</span>
+          <h2>Micas progresivas ZEISS: visión nítida en todas las distancias</h2>
+          <p>
+            A diferencia de los bifocales tradicionales con línea visible, las micas progresivas personalizadas ZEISS ofrecen una transición óptica suave entre cada zona de visión. En Óptica Lensique en Zapopan tomamos medidas de centrado y alturas pupilares con precisión digital para una adaptación cómoda desde el primer día.
+          </p>
+          <p className="mz-note">
+            Imágenes y marca ZEISS usadas con autorización. © Carl Zeiss. Lensique es distribuidor autorizado de lentes oftálmicos Carl Zeiss Vision en México.
+          </p>
+        </div>
+      </section>
+
+      {/* 5. Cotizador Interactivo de Micas (100% intacto funcionalmente) */}
       <section id="cotizador-micas" className="mz-cotizador-section">
         <div className="mz-cotizador-header">
-          <div className="mz-k">Cotizador Interactivo</div>
+          <span className="mz-eyebrow">Cotizador interactivo</span>
           <h2 className="mz-cotizador-title">Cotiza tus micas en menos de un minuto</h2>
           <p className="mz-cotizador-sub">
-            Descubre las opciones de micas monofocales o progresivas con tecnología ZEISS y calcula el costo exacto según tu receta y necesidades.
+            Descubre opciones monofocales o progresivas con tecnología ZEISS y calcula el costo exacto según tu receta.
           </p>
         </div>
-        <div 
+        <div
           className="mz-cotizador-iframe-wrap"
           style={{ height: iframeHeight ? `${iframeHeight}px` : undefined }}
         >
-          <iframe 
+          <iframe
             ref={iframeRef}
             onLoad={handleIframeLoad}
-            src={`/asesor_zeiss.html?v=2.0.0${typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tipo') ? `&initialType=${encodeURIComponent(new URLSearchParams(window.location.search).get('tipo')!)}` : ''}${typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('montaje') ? `&montaje=${encodeURIComponent(new URLSearchParams(window.location.search).get('montaje')!)}` : ''}`}
+            src={iframeSrc}
             title="Asesor Visual ZEISS · Cotizador de Micas"
             className="mz-cotizador-iframe"
           />

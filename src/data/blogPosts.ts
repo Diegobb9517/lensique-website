@@ -1,4 +1,4 @@
-import eyeExamImg from '../assets/eye_exam_2.jpg';
+import eyeExamImg from '../assets/DSC00118.jpg';
 import storeShowroomImg from '../assets/store_showroom.jpg';
 import framesDisplayImg from '../assets/frames_display.jpg';
 import micasImg from '../assets/DSC09710.jpg';

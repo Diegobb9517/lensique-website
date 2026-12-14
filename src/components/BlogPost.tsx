@@ -44,13 +44,13 @@ export default function BlogPost({ slug }: { slug: string }) {
         </div>
       </header>
 
-      {/* Imagen principal de borde a borde */}
+      {/* Imagen principal editorial en proporción natural 3:2 */}
       <div className="blog-post-hero-media">
         <img
           src={post.image}
           alt={cleanTitle}
           width="1200"
-          height="675"
+          height="800"
           fetchPriority="high"
           decoding="async"
         />
@@ -64,7 +64,7 @@ export default function BlogPost({ slug }: { slug: string }) {
         />
       </article>
 
-      {/* Más artículos en tríptico borde a borde */}
+      {/* Más artículos en tríptico 3:2 */}
       {relatedPosts.length > 0 && (
         <section className="blog-grid-section">
           <div className="blog-grid-heading-bar">
@@ -82,7 +82,7 @@ export default function BlogPost({ slug }: { slug: string }) {
                   <img
                     src={rel.image}
                     alt={rel.title.replace(' | Óptica Lensique', '')}
-                    width="640"
+                    width="720"
                     height="480"
                     loading="lazy"
                     decoding="async"

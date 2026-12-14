@@ -25,14 +25,14 @@ export default function BlogList() {
         </div>
       </section>
 
-      {/* 2. Artículo destacado — Split 50/50 de borde a borde */}
+      {/* 2. Artículo destacado — Split 50/50 en proporción natural 3:2 */}
       {featured && (
         <a href={`/blog/${featured.slug}`} className="blog-featured">
           <div className="blog-featured-media" data-photo-slot="blog-destacado">
             <img
               src={featured.image}
               alt={featured.title.replace(' | Óptica Lensique', '')}
-              width="800"
+              width="900"
               height="600"
               fetchPriority="high"
               decoding="async"
@@ -51,7 +51,7 @@ export default function BlogList() {
         </a>
       )}
 
-      {/* 3. Más artículos — Tríptico fotográfico de borde a borde (gap: 0) */}
+      {/* 3. Más artículos — Tríptico fotográfico 3:2 */}
       {restPosts.length > 0 && (
         <section className="blog-grid-section">
           <div className="blog-grid">
@@ -65,7 +65,7 @@ export default function BlogList() {
                   <img
                     src={post.image}
                     alt={post.title.replace(' | Óptica Lensique', '')}
-                    width="640"
+                    width="720"
                     height="480"
                     loading="lazy"
                     decoding="async"

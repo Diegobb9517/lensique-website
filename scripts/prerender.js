@@ -1505,59 +1505,63 @@ Cuidar tu vista es más barato y más fácil cuando lo haces a tiempo. Si ya te 
   },
   {
     slug: 'filtro-luz-azul-sirve',
-    title: 'Lentes con filtro de luz azul: ¿de verdad sirven? | Óptica Lensique',
-    metaDescription: '¿Los lentes con filtro de luz azul reducen la fatiga o protegen tus ojos? Esto es lo que dice la ciencia, explicado con honestidad por Óptica Lensique en Zapopan.',
+    title: 'Lentes con filtro de luz azul: ¿de verdad sirven? Esto dice la ciencia | Óptica Lensique',
+    metaDescription: '¿Los lentes con filtro de luz azul protegen tus ojos o reducen la fatiga visual? Esto dice la ciencia (AAO, Cleveland Clinic, Cochrane), explicado con honestidad por Óptica Lensique.',
     image: 'https://www.lensique.com.mx/blog/filtro-luz-azul.jpg',
     author: 'Equipo Óptica Lensique (revisado por oftalmólogo)',
-    datePublished: '2024-03-21T10:00:00Z',
-    excerpt: 'Vas a encontrar el "filtro de luz azul" en casi cualquier anuncio de lentes. Aquí te explicamos qué es real, qué es marketing, y si de verdad vale la pena.',
-    body: `# Lentes con filtro de luz azul: ¿de verdad sirven?
+    datePublished: '2026-12-14T10:00:00Z',
+    excerpt: 'Vas a encontrar el "filtro de luz azul" en casi cualquier anuncio de lentes. Aquí te explicamos, con base en fuentes oftalmológicas serias, qué es real, qué es marketing y cuándo vale la pena.',
+    body: `# Lentes con filtro de luz azul: ¿de verdad sirven? Esto dice la ciencia
 
-Vas a encontrar el "filtro de luz azul" en casi cualquier anuncio de lentes: que si descansa tus ojos, que si te protege de las pantallas, que si te ayuda a dormir. En Lensique preferimos decirte la verdad, aunque no sea la más comercial: **la mayoria de esas promesas no están respaldadas por la ciencia.** Aquí te explicamos qué es real y qué es marketing, para que decidas informado.
+_Actualizado en diciembre de 2026_
 
-## ¿Qué es la luz azul?
+Vas a encontrar el "filtro de luz azul" en casi cualquier anuncio de lentes. Aquí te explicamos, con base en fuentes oftalmológicas serias, qué es real, qué es marketing y cuándo vale la pena — sin venderte humo.
 
-Es una parte de la luz visible, de longitud de onda corta y alta energía. La fuente **más grande de luz azul con diferencia es el sol**; las pantallas de tu celular o computadora emiten una cantidad muchísimo menor. Ese dato por sí solo ya pone en perspectiva varias de las promesas que verás abajo.
+## ¿La luz azul de las pantallas daña tus ojos?
 
-## Lo que promete el marketing vs. lo que dice la evidencia
+La respuesta corta, según la **Academia Americana de Oftalmología (AAO)**, es **no**: no existe evidencia científica de que la luz azul que emiten las pantallas dañe los ojos. De hecho, la cantidad de luz azul que recibes de una pantalla es **mucho menor** que la que recibes del sol a lo largo del día.
 
-**"Reduce la fatiga visual de las pantallas."**
-La evidencia dice que **no**. Una revisión sistemática de Cochrane (2023) que analizó varios estudios concluyó que los lentes con filtro de luz azul **no reducen la fatiga visual** por uso de pantallas frente a los lentes normales. La Academia Americana de Oftalmología tampoco los recomienda para eso. La fatiga frente a pantallas viene de que **parpadeamos menos**, del esfuerzo de enfoque sostenido y del deslumbramiento, no de la luz azul.
+Por eso la AAO **no recomienda** comprar lentes con filtro de luz azul con el argumento de "proteger" tus ojos del daño de las pantallas: no hay un daño comprobado que prevenir.
 
-**"Protege tus ojos del daño de las pantallas."**
-**No hay evidencia** de que la luz azul que emiten las pantallas dañe la retina o cause enfermedades oculares. Las cantidades son bajas y muy lejanas a las del sol. Aquí el que sí importa es el sol: para proteger tus ojos a largo plazo, lo respaldado es usar **lentes con protección UV** al aire libre.
+## Entonces, ¿por qué me cansan los ojos frente a la pantalla?
 
-**"Te ayuda a dormir mejor."**
-Esta es la más matizada. La luz azul por la noche sí puede afectar tu ritmo de sueño, pero la evidencia de que unos lentes lo mejoren es **débil y mixta**. Lo que de verdad funciona es **reducir pantallas antes de dormir** y usar el modo nocturno del dispositivo.
+Lo que sientes tiene nombre: **fatiga visual digital**, y no la causa la luz azul. La causan hábitos:
 
-## Entonces, ¿por qué alguien elegiría un filtro de luz azul?
+- **Parpadeas mucho menos** cuando ves una pantalla, y tus ojos se resecan.
+- **Enfocas de cerca durante horas**, sin descanso.
+- Mala iluminación, reflejos o una graduación mal corregida.
 
-No todo es blanco o negro. Hay razones **legítimas** para elegirlo, siempre que no esperes un milagro de salud:
+La forma comprobada de aliviarla **no es un filtro**, son hábitos:
 
-- **Comodidad subjetiva:** a algunas personas simplemente les resulta más cómodo el tono, sobre todo de noche. Si a ti te gusta, es válido.
-- **Estética:** ciertos filtros reducen el reflejo azulado en fotos y videollamadas.
+- **Regla 20-20-20:** cada 20 minutos, mira algo a ~6 metros (20 pies) durante 20 segundos.
+- Parpadea a conciencia y usa lágrimas artificiales si sientes resequedad.
+- Buena iluminación y la pantalla a distancia y altura correctas.
+- Y si las molestias persisten, hazte un **[examen de la vista](/examen-de-la-vista)**: muchas veces es una graduación sin corregir, no la pantalla.
 
-Lo importante es que lo elijas **sabiendo qué hace y qué no**, no porque un anuncio te prometió proteger tu vista.
+## ¿Entonces los lentes con filtro no sirven para nada?
 
-## Lo que SÍ ayuda a tus ojos frente a las pantallas
+No exactamente. Hay que separar dos cosas:
 
-Si lo que buscas es dejar de sentir los ojos cansados, esto es lo que de verdad tiene respaldo:
+- **Para proteger tus ojos del "daño" de las pantallas:** la evidencia no lo respalda. Revisiones científicas recientes concluyen que los filtros de luz azul **probablemente hacen poca o ninguna diferencia** en la fatiga visual por pantallas.
+- **Para el sueño:** aquí sí hay algo de evidencia. La luz azul influye en tu **ritmo circadiano**, así que reducir la exposición en la noche (con filtros o con el modo nocturno del celular) **puede ayudarte a dormir mejor.**
+- **Para comodidad personal:** algunas personas simplemente se sienten más cómodas o con menos deslumbramiento. Si es tu caso, está bien usarlos.
 
-- **La regla 20-20-20:** cada 20 minutos, mira algo a 20 pies (unos 6 metros) durante 20 segundos.
-- **Parpadea a conciencia** y usa lágrimas artificiales si sientes los ojos secos.
-- **Cuida la iluminación** para reducir reflejos y deslumbramiento en la pantalla.
-- **Antirreflejante (AR):** este sí tiene un beneficio real y notable — **reduce los reflejos** de la pantalla y las luces, y mejora la nitidez y el confort. Es, honestamente, mucho más útil que un filtro azul.
-- **La graduación correcta:** gran parte de la "fatiga" es simplemente una graduación mal hecha o desactualizada. Un examen bien hecho lo resuelve.
+## Nuestra postura honesta
 
-## En resumen
+En Lensique no te vamos a vender un filtro prometiéndote que "salva tus ojos", porque no sería cierto. Lo más importante para tu salud visual son **buenos hábitos** y, si tienes molestias, un **examen con especialista** para descartar que sea tu graduación.
 
-El filtro de luz azul **no reduce la fatiga ni protege tus ojos del daño de las pantallas** — eso es marketing, no ciencia. Si te gusta por comodidad, adelante; pero si tu meta es sentirte mejor frente a la computadora, invierte en un **antirreflejante** y, sobre todo, en una **graduación correcta**.
+Si después de eso quieres un filtro de luz azul por comodidad o por el tema del sueño, con gusto te ofrecemos opciones de **[micas ZEISS](/micas)** de alta calidad, bien explicadas y sin exageraciones.
 
-En Óptica Lensique preferimos que gastes tu dinero en lo que de verdad funciona. Si quieres, **agenda tu examen con nuestro oftalmólogo** y te asesoramos con honestidad sobre qué micas te convienen —incluido el antirreflejante— según tu caso. 🔓
+[**Agenda tu examen de la vista**](/examen-de-la-vista) y resolvemos tus dudas con información real, no marketing.
 
-**¿Los ojos cansados frente a la pantalla?** [Agenda tu cita aquí](/#servicios) y te decimos qué necesitas de verdad. También puedes [Ver nuestras micas](/#micas) o [Ir al cotizador](/cotizador).
+---
 
-*Artículo informativo del equipo de Óptica Lensique (Zapopan, Guadalajara), revisado por oftalmólogo. Basado en evidencia científica disponible (revisión Cochrane 2023; recomendaciones de la Academia Americana de Oftalmología). No sustituye una consulta profesional.*`
+## Fuentes
+
+- American Academy of Ophthalmology — [*Are Blue Light-Blocking Glasses Worth It?*](https://www.aao.org/eye-health/tips-prevention/are-computer-glasses-worth-it)
+- American Academy of Ophthalmology — [*Should You Be Worried About Blue Light?*](https://www.aao.org/eye-health/tips-prevention/should-you-be-worried-about-blue-light)
+- Cleveland Clinic — [*Do Blue Light-Blocking Glasses Actually Work?*](https://health.clevelandclinic.org/do-blue-light-blocking-glasses-actually-work)
+- Revisión Cochrane 2023 sobre lentes con filtro de luz azul (citada en las fuentes anteriores).`
   }
 ];
 

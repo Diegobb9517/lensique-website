@@ -5,10 +5,9 @@ import { useCart, isKitItem, isContactLensItem } from '../context/CartContext';
 import { resolveImageUrl } from '../App';
 import { parseCartItemDisplay } from '../lib/format';
 import { priceWithMP } from '../lib/contactLensUtils';
+import { POS_API_BASE as API_BASE } from '../lib/apiConfig';
 import logo from '../assets/logo.png';
 import solutionImg from '../assets/contact_lens/solution.jpg';
-
-const API_BASE = typeof window !== 'undefined' && window.location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://lensique-pos.onrender.com';
 
 const DEFAULT_CARE_KIT = {
   id: 1446,

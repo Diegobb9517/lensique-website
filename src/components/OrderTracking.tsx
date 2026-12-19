@@ -3,6 +3,7 @@ import {
   Package, Search, Check, Clock, Truck, Store, ExternalLink, 
   MessageCircle, AlertCircle, ArrowLeft, Loader2 
 } from 'lucide-react';
+import { POS_API_BASE as API_BASE } from '../lib/apiConfig';
 
 interface OrderTrackingProps {
   currentPath: string;
@@ -48,10 +49,6 @@ interface TrackingData {
   public_token?: string;
   envia_tracking?: EnviaTrackingInfo | null;
 }
-
-const API_BASE = typeof window !== 'undefined' && window.location.hostname === 'localhost'
-  ? 'http://localhost:3000'
-  : 'https://lensique-pos.onrender.com';
 
 function formatDate(dateStr: string | null): string | null {
   if (!dateStr) return null;

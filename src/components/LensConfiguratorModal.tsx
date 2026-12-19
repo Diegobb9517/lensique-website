@@ -6,11 +6,28 @@ import { getDisplayName, formatBrandName } from '../lib/format';
 import './LensConfiguratorModal.css';
 
 // ==========================================
-// 1. CONSTANTES & MOTOR ZEISS (PARIDAD POS LENSIQUE)
+// 1. CONSTANTES DE FACTIBILIDAD (PRECIOS SOLO DESDE EL SERVIDOR)
 // ==========================================
-const POS_API_BASE = (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
-  ? 'http://localhost:3000'
-  : 'https://lensique-pos.onrender.com';
+import { POS_API_BASE } from '../lib/apiConfig';
+
+interface ServerQuoteData {
+  disponible: boolean;
+  precio?: number;
+  precioPublico?: number;
+  indiceBase?: string;
+  indiceAdelgazado?: string | null;
+  adelgazadoOpcional?: boolean;
+  indiceActual?: string;
+  preciosDesde?: { mono: number; prog: number };
+  opciones?: {
+    adelgazado?: { disponible: boolean; indice: string | null; opcional?: boolean; delta: number };
+    azul?: { disponible: boolean; delta: number };
+    foto?: { disponible: boolean; indice: string | null; delta: number | null };
+  };
+  motivo?: string | null;
+}
+
+const FALLBACK_QUOTE_MSG = 'No pudimos calcular tu precio en este momento. Escríbenos por WhatsApp y te cotizamos al instante.';
 
 export const RANGES: Record<string, [number, number, number]> = {
   '1.5': [-7, 6, 4],
@@ -20,106 +37,6 @@ export const RANGES: Record<string, [number, number, number]> = {
 };
 
 export const ORDER = ['1.5', '1.6', '1.67', '1.74'];
-
-const PRICING_TRAMOS = [
-  { h: 600,   m: 2.45 },
-  { h: 1500,  m: 2.20 },
-  { h: 3000,  m: 1.85 },
-  { h: 5000,  m: 1.62 },
-  { h: 1e9,   m: 1.47 }
-];
-
-export function multFor(c: number): number {
-  c = c || 0;
-  for (let i = 0; i < PRICING_TRAMOS.length; i++) {
-    if (c < PRICING_TRAMOS[i].h) return PRICING_TRAMOS[i].m;
-  }
-  return 1.47;
-}
-
-export function charmPrice(n: number): number {
-  return Math.round(n / 100) * 100 - 1;
-}
-
-const MONO_COST: Record<string, Record<string, { term?: number; proc?: number }>> = {
-  chrome: {
-    '1.5': { term: 422 }
-  },
-  verde: {
-    '1.5':  { term: 747, proc: 1288 },
-    '1.6':  { term: 829, proc: 1617 },
-    '1.67': { term: 922, proc: 2019 },
-    '1.74': { proc: 2857 }
-  },
-  azul: {
-    '1.5':  { term: 747, proc: 1288 },
-    '1.6':  { term: 829, proc: 1694 },
-    '1.67': { term: 922, proc: 2019 },
-    '1.74': { proc: 2922 }
-  },
-  foto: {
-    '1.5':  { proc: 1679 },
-    '1.6':  { term: 1179, proc: 1921 },
-    '1.67': { proc: 2416 }
-  }
-};
-
-function isTermStock(e: number, c: number, idx: string, trat?: string) {
-  if (trat === 'foto') return false;
-  return (Math.abs(c) <= 2 && e >= -6 && e <= 4 && (idx === '1.5' || idx === '1.6'));
-}
-
-function t167Stock(e: number, c: number) {
-  return (e >= 3 && e <= 6 && Math.abs(c) <= 2) || (e >= -10 && e <= -6.25 && c === 0);
-}
-
-// Cálculo idéntico a mostrador POS Lensique
-export function calcLocalZeiss(
-  tipo: 'mono' | 'prog',
-  idx: string,
-  trat: 'none' | 'azul' | 'foto',
-  e: number = 0,
-  c: number = 0
-): number {
-  e = typeof e === 'number' ? e : 0;
-  c = typeof c === 'number' ? c : 0;
-  if (tipo === 'mono') {
-    const k = trat === 'foto' ? 'foto' : (trat === 'azul' ? 'azul' : 'verde');
-    const d = (MONO_COST[k] && MONO_COST[k][idx]) ? MONO_COST[k][idx] : (MONO_COST.verde[idx] || MONO_COST.verde['1.5']);
-    const stock = isTermStock(e, c, idx, trat) || (idx === '1.67' && trat !== 'foto' && t167Stock(e, c));
-    let cost: number;
-    if (stock && d.term) {
-      cost = d.term;
-    } else if (d.proc) {
-      cost = d.proc;
-    } else {
-      cost = d.term || 1288;
-    }
-    const iva = cost * 1.16;
-    const m = multFor(cost);
-    const raw = iva * m;
-    return charmPrice(raw);
-  } else {
-    // Progresivo ZEISS Light 3Dv (Comfort) - Paridad exacta con mostrador POS ($4,600 base)
-    let cost = 2129;
-    if (trat === 'foto') cost = 2439;
-    else if (trat === 'azul') cost = 2191;
-    const iva = cost * 1.16;
-    const m = multFor(cost);
-    const raw = iva * m;
-    return Math.round(raw / 100) * 100;
-  }
-}
-
-export function getMicaPrice(
-  type: 'mono' | 'prog',
-  index: string,
-  trat: 'none' | 'azul' | 'foto',
-  e: number = 0,
-  c: number = 0
-): number {
-  return calcLocalZeiss(type, index, trat, e, c);
-}
 
 export function recommend(e: number, c: number): string | null {
   const pot = Math.max(Math.abs(e), Math.abs(e + c));
@@ -482,8 +399,13 @@ export default function LensConfiguratorModal({
     return getFeasibleIndices(numVal(odSph), numVal(odCyl), numVal(oiSph), numVal(oiCyl));
   }, [need, tab, odSph, odCyl, oiSph, oiCyl]);
 
-  // Estado de precios en vivo devueltos por el endpoint del POS
-  const [posPrices, setPosPrices] = useState<Record<string, number>>({});
+  // Estado de cotización exclusivamente desde el servidor (/api/precio-mica)
+  const [quoteCache, setQuoteCache] = useState<Record<string, ServerQuoteData>>({});
+  const [desdePrices, setDesdePrices] = useState<{ mono: number | null; prog: number | null }>({ mono: null, prog: null });
+  const [quoteLoading, setQuoteLoading] = useState<boolean>(false);
+  const [quoteError, setQuoteError] = useState<boolean>(false);
+  const [quoteRetryTick, setQuoteRetryTick] = useState<number>(0);
+  const [userPickedIdx, setUserPickedIdx] = useState<string | null>(null);
 
   const effRx = useMemo(() => {
     const e1 = numVal(odSph);
@@ -494,126 +416,188 @@ export default function LensConfiguratorModal({
     const p2 = Math.max(Math.abs(e2), Math.abs(e2 + c2));
     const e = p1 >= p2 ? e1 : e2;
     const c = p1 >= p2 ? c1 : c2;
-    const addVal = need === 'prog' ? numVal(add) : 0;
+    const addVal = need === 'prog' ? (numVal(add) || 1) : 0;
     return { e, c, add: addVal, odE: e1, odC: c1, oiE: e2, oiC: c2 };
   }, [odSph, odCyl, oiSph, oiCyl, sameEye, need, add]);
 
-  const getMicaPriceVal = useCallback((
-    type: 'mono' | 'prog',
-    index: string,
-    trat: 'none' | 'azul' | 'foto',
-    e: number = 0,
-    c: number = 0
-  ): number => {
-    const cacheKey = `${type}|${index}|${trat}|${e}|${c}`;
-    if (posPrices[cacheKey] != null) return posPrices[cacheKey];
-    return calcLocalZeiss(type, index, trat, e, c);
-  }, [posPrices]);
-
-  // Consulta en vivo al cotizador POS (Lensique)
+  // Reset user index override when prescription or type changes
   useEffect(() => {
-    if (need === 'frame') return;
-    const curIdx = selectedIdx;
-    const trat = selectedTrat;
-    const effE = effRx.e;
-    const effC = effRx.c;
-    const effAdd = effRx.add;
-    const cacheKey = `${need}|${curIdx}|${trat}|${effE}|${effC}`;
+    setUserPickedIdx(null);
+  }, [need, tab, odSph, odCyl, oiSph, oiCyl, sameEye, add]);
 
-    if (posPrices[cacheKey] != null) return;
+  const activeCacheKey = useMemo(() => {
+    if (need === 'frame') return '';
+    const isRxTab = tab === 'rx';
+    const e1 = isRxTab ? effRx.odE : 0;
+    const c1 = isRxTab ? effRx.odC : 0;
+    const e2 = isRxTab ? effRx.oiE : 0;
+    const c2 = isRxTab ? effRx.oiC : 0;
+    const addV = need === 'prog' ? (isRxTab ? effRx.add : 1) : 0;
+    return `${need}|${selectedTrat}|${userPickedIdx || ''}|${e1}|${c1}|${e2}|${c2}|${addV}`;
+  }, [need, tab, selectedTrat, userPickedIdx, effRx]);
 
-    const payload = {
+  const activeQuote: ServerQuoteData | null = activeCacheKey ? (quoteCache[activeCacheKey] || null) : null;
+
+  // Cargar precios "Desde" públicos del servidor al abrir el modal
+  useEffect(() => {
+    if (desdePrices.mono != null && desdePrices.prog != null) return;
+    let active = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    fetch(POS_API_BASE + '/api/precio-mica', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tipo: 'monofocal',
+        esfera: 0,
+        cilindro: 0,
+        eje: 0,
+        adicion: 0,
+        tratamiento: 'ninguno',
+        incluirOpciones: true
+      }),
+      signal: controller.signal
+    })
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then((data: ServerQuoteData) => {
+        clearTimeout(timer);
+        if (!active || !data) return;
+        if (data.preciosDesde) {
+          setDesdePrices({
+            mono: data.preciosDesde.mono || null,
+            prog: data.preciosDesde.prog || null
+          });
+        } else if (data.disponible && typeof (data.precioPublico ?? data.precio) === 'number') {
+          setDesdePrices(prev => ({ ...prev, mono: (data.precioPublico ?? data.precio) || null }));
+        }
+      })
+      .catch(() => {
+        clearTimeout(timer);
+      });
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [desdePrices.mono, desdePrices.prog, quoteRetryTick]);
+
+  // Consulta en vivo al servidor de precios (/api/precio-mica) — fuente única del precio
+  useEffect(() => {
+    if (need === 'frame' || !activeCacheKey) {
+      setQuoteLoading(false);
+      setQuoteError(false);
+      return;
+    }
+
+    if (quoteCache[activeCacheKey]) {
+      setQuoteLoading(false);
+      setQuoteError(false);
+      return;
+    }
+
+    const isRxTab = tab === 'rx';
+    const e1 = isRxTab ? effRx.odE : 0;
+    const c1 = isRxTab ? effRx.odC : 0;
+    const e2 = isRxTab ? effRx.oiE : 0;
+    const c2 = isRxTab ? effRx.oiC : 0;
+    const effE = isRxTab ? effRx.e : 0;
+    const effC = isRxTab ? effRx.c : 0;
+    const effAdd = need === 'prog' ? (isRxTab ? effRx.add : 1) : 0;
+    const odAx = isRxTab ? (numVal(odAxis) || 0) : 0;
+    const oiAx = isRxTab ? (sameEye ? odAx : (numVal(oiAxis) || 0)) : 0;
+
+    const payload: Record<string, any> = {
       tipo: need === 'prog' ? 'progresivo' : 'monofocal',
       nivel: need === 'prog' ? '3dv' : undefined,
       esfera: effE,
       cilindro: effC,
-      eje: numVal(odAxis) || 0,
+      eje: odAx,
       adicion: effAdd,
-      indice: curIdx === '1.5' ? '1.50' : curIdx === '1.6' ? '1.60' : curIdx,
-      tratamiento: trat === 'foto' ? 'fotocromatico' : (trat === 'azul' ? 'filtro_azul' : 'ninguno'),
-      od: { esfera: effRx.odE, cilindro: effRx.odC, eje: numVal(odAxis) || 0, adicion: effAdd },
-      oi: { esfera: effRx.oiE, cilindro: effRx.oiC, eje: sameEye ? (numVal(odAxis) || 0) : (numVal(oiAxis) || 0), adicion: effAdd }
+      tratamiento: selectedTrat === 'foto' ? 'fotocromatico' : (selectedTrat === 'azul' ? 'filtro_azul' : 'ninguno'),
+      od: { esfera: e1, cilindro: c1, eje: odAx, adicion: effAdd },
+      oi: { esfera: e2, cilindro: c2, eje: oiAx, adicion: effAdd },
+      incluirOpciones: true
     };
+    if (userPickedIdx) {
+      payload.indice = userPickedIdx === '1.5' ? '1.50' : userPickedIdx === '1.6' ? '1.60' : userPickedIdx;
+    }
 
     let active = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    setQuoteLoading(true);
+    setQuoteError(false);
+
     fetch(POS_API_BASE + '/api/precio-mica', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller.signal
     })
-      .then(r => r.json())
-      .then(data => {
-        if (!active) return;
-        if (data && data.disponible && typeof data.precio === 'number') {
-          const finalP = need === 'mono' ? charmPrice(data.precio) : data.precio;
-          setPosPrices(prev => ({ ...prev, [cacheKey]: finalP }));
-        }
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
       })
-      .catch(() => {});
+      .then((data: ServerQuoteData) => {
+        clearTimeout(timer);
+        if (!active) return;
+        if (!data || typeof data.disponible !== 'boolean') {
+          setQuoteError(true);
+          setQuoteLoading(false);
+          return;
+        }
+        if (data.preciosDesde) {
+          setDesdePrices({
+            mono: data.preciosDesde.mono || null,
+            prog: data.preciosDesde.prog || null
+          });
+        }
+        setQuoteCache(prev => ({ ...prev, [activeCacheKey]: data }));
+        setQuoteLoading(false);
+        setQuoteError(false);
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        if (!active) return;
+        setQuoteLoading(false);
+        setQuoteError(true);
+      });
 
-    return () => { active = false; };
-  }, [need, selectedIdx, selectedTrat, effRx, odAxis, oiAxis, sameEye, posPrices]);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [need, tab, selectedTrat, userPickedIdx, effRx, odAxis, oiAxis, sameEye, activeCacheKey, quoteCache, quoteRetryTick]);
 
-  // Cálculo de adelgazamiento y opciones ofrecidas
+  // Opciones de adelgazamiento devueltas por el servidor
   const thinningOffer = useMemo(() => {
     if (need === 'frame' || tab !== 'rx') return null;
-    if (feasibleIndices.length === 0) return null;
-
-    // Base más económica feasible con la graduación actual
-    let base = feasibleIndices[0];
-    let minP = getMicaPriceVal(need, base, selectedTrat, effRx.e, effRx.c);
-    for (let i = 1; i < feasibleIndices.length; i++) {
-      const p = getMicaPriceVal(need, feasibleIndices[i], selectedTrat, effRx.e, effRx.c);
-      if (p < minP) {
-        minP = p;
-        base = feasibleIndices[i];
-      }
+    if (!activeQuote || !activeQuote.disponible) return null;
+    const base = activeQuote.indiceBase || '1.5';
+    const ad = activeQuote.opciones?.adelgazado;
+    if (!ad || !ad.disponible || !ad.indice) {
+      return { base, offer: null as string | null, optional: false, delta: 0 };
     }
+    return {
+      base,
+      offer: ad.indice,
+      optional: Boolean(ad.opcional),
+      delta: ad.delta || 0
+    };
+  }, [need, tab, activeQuote]);
 
-    const rec = getRecommendation(numVal(odSph), numVal(odCyl), numVal(oiSph), numVal(oiCyl));
-    const baseOrder = ORDER.indexOf(base);
-    let offer: string | null = null;
-    let optional = false;
-
-    if (rec && ORDER.indexOf(rec) > baseOrder && feasibleIndices.includes(rec)) {
-      const pRec = getMicaPriceVal(need, rec, selectedTrat, effRx.e, effRx.c);
-      if (pRec >= minP) {
-        offer = rec;
-        optional = false;
-      }
-    }
-
-    if (!offer) {
-      for (let i = baseOrder + 1; i < ORDER.length; i++) {
-        const cand = ORDER[i];
-        if (feasibleIndices.includes(cand)) {
-          const pCand = getMicaPriceVal(need, cand, selectedTrat, effRx.e, effRx.c);
-          if (pCand >= minP) {
-            offer = cand;
-            optional = true;
-            break;
-          }
-        }
-      }
-    }
-
-    if (!offer) {
-      return { base, offer: null, optional: false };
-    }
-    return { base, offer, optional };
-  }, [need, tab, feasibleIndices, odSph, odCyl, oiSph, oiCyl, selectedTrat, effRx, getMicaPriceVal]);
-
-  // Sincronizar índice seleccionado con base/oferta cuando cambie la graduación
+  // Sincronizar índice seleccionado con el índice calculado por el servidor
   useEffect(() => {
-    if (!thinningOffer) {
-      setSelectedIdx('1.5');
-      return;
+    if (!activeQuote || !activeQuote.disponible) return;
+    const resolved = activeQuote.indiceActual || activeQuote.indiceBase || '1.5';
+    if (selectedIdx !== resolved) {
+      setSelectedIdx(resolved);
     }
-    const { base, offer } = thinningOffer;
-    if (selectedIdx !== base && selectedIdx !== offer) {
-      setSelectedIdx(base);
-    }
-  }, [thinningOffer, selectedIdx]);
+  }, [activeQuote, selectedIdx]);
 
   // Navegación
   const handlePickNeed = (n: 'mono' | 'prog' | 'frame') => {
@@ -680,36 +664,43 @@ export default function LensConfiguratorModal({
     setRxError('');
   };
 
-  // Precios dinámicos y totales
+  // Precios dinámicos y totales (exclusivamente desde servidor)
   const lowestMonoPrice = useMemo(() => {
-    return framePrice + calcLocalZeiss('mono', '1.5', 'none');
-  }, [framePrice]);
+    return desdePrices.mono != null ? framePrice + desdePrices.mono : null;
+  }, [framePrice, desdePrices.mono]);
 
   const lowestProgPrice = useMemo(() => {
-    return framePrice + calcLocalZeiss('prog', '1.5', 'none');
-  }, [framePrice]);
+    return desdePrices.prog != null ? framePrice + desdePrices.prog : null;
+  }, [framePrice, desdePrices.prog]);
 
   const currentSummaryPricing = useMemo(() => {
     if (need === 'frame') {
       const msi = getMsiInfo(framePrice);
-      return { price: framePrice, n: msi.n, monthly: msi.monthly, micaNet: 0 };
+      return { price: framePrice as number | null, n: msi.n, monthly: msi.monthly, micaNet: 0, ready: true };
     }
-    const micaNet = getMicaPriceVal(need, selectedIdx, selectedTrat, effRx.e, effRx.c);
-    const net = framePrice + micaNet;
+    const serverPrice = activeQuote && activeQuote.disponible
+      ? (typeof activeQuote.precioPublico === 'number' ? activeQuote.precioPublico : activeQuote.precio)
+      : null;
+    if (typeof serverPrice !== 'number' || serverPrice <= 0) {
+      return { price: null as number | null, n: 0, monthly: 0, micaNet: 0, ready: false };
+    }
+    const net = framePrice + serverPrice;
     const msi = getMsiInfo(net);
-    return { price: net, n: msi.n, monthly: msi.monthly, micaNet };
-  }, [need, framePrice, selectedIdx, selectedTrat, effRx, getMicaPriceVal]);
+    return { price: net as number | null, n: msi.n, monthly: msi.monthly, micaNet: serverPrice, ready: true };
+  }, [need, framePrice, activeQuote]);
 
-  // Diferencia de precio de tratamientos adicionales al índice actual
+  // Diferencias de precio de tratamientos adicionales devueltas por el servidor
   const diffAzul = useMemo(() => {
-    if (need === 'frame') return 0;
-    return getMicaPriceVal(need, selectedIdx, 'azul', effRx.e, effRx.c) - getMicaPriceVal(need, selectedIdx, 'none', effRx.e, effRx.c);
-  }, [need, selectedIdx, effRx, getMicaPriceVal]);
+    if (need === 'frame' || !activeQuote || !activeQuote.disponible) return null;
+    const d = activeQuote.opciones?.azul?.delta;
+    return typeof d === 'number' ? d : null;
+  }, [need, activeQuote]);
 
   const diffFoto = useMemo(() => {
-    if (need === 'frame') return 0;
-    return getMicaPriceVal(need, selectedIdx, 'foto', effRx.e, effRx.c) - getMicaPriceVal(need, selectedIdx, 'none', effRx.e, effRx.c);
-  }, [need, selectedIdx, effRx, getMicaPriceVal]);
+    if (need === 'frame' || !activeQuote || !activeQuote.disponible) return null;
+    const d = activeQuote.opciones?.foto?.delta;
+    return typeof d === 'number' ? d : null;
+  }, [need, activeQuote]);
 
   // Finalizar configuración y enviar al carrito
   const handleAddToCart = () => {
@@ -722,6 +713,7 @@ export default function LensConfiguratorModal({
       return;
     }
 
+    if (!currentSummaryPricing.ready || currentSummaryPricing.price == null) return;
     const etiqueta = need === 'mono' ? 'Una distancia' : 'Progresivo';
     const tipoFab = selectedIdx === '1.5' ? 'Estándar' : (selectedIdx === '1.74' ? 'Ultra delgada' : 'Adelgazada');
     const tratNombre = selectedTrat === 'azul'
@@ -740,7 +732,7 @@ export default function LensConfiguratorModal({
       montaje: product?.montaje || 'completo',
       tratamiento: selectedTrat,
       tratamientoNombre: tratNombre,
-      pvp: currentSummaryPricing.price - framePrice,
+      pvp: currentSummaryPricing.micaNet,
       framePrice,
       total: currentSummaryPricing.price,
       mpRate: 0,
@@ -792,8 +784,8 @@ export default function LensConfiguratorModal({
             <div className="lsq-mobile-topbar-info">
               <span className="lsq-mobile-topbar-title">{frameDisplayName}</span>
               <span className="lsq-mobile-topbar-total">
-                ${currentSummaryPricing.price.toLocaleString('es-MX')}
-                {currentSummaryPricing.n > 0 && (
+                {currentSummaryPricing.price != null ? `${currentSummaryPricing.price.toLocaleString('es-MX')}` : (quoteLoading ? 'Calculando...' : '—')}
+                {currentSummaryPricing.price != null && currentSummaryPricing.n > 0 && (
                   <span className="lsq-mobile-topbar-msi"> · ${currentSummaryPricing.monthly.toLocaleString('es-MX')}/mes a {currentSummaryPricing.n} MSI</span>
                 )}
               </span>
@@ -850,11 +842,15 @@ export default function LensConfiguratorModal({
                   <>
                     <div className="lsq-pdesde">Desde</div>
                     <b className="lsq-price-val">
-                      ${(need === 'mono' ? lowestMonoPrice : lowestProgPrice).toLocaleString('es-MX')}
+                      {(() => {
+                        const basePrice = need === 'mono' ? lowestMonoPrice : lowestProgPrice;
+                        return basePrice != null ? `${basePrice.toLocaleString('es-MX')}` : '...';
+                      })()}
                     </b>
                     <div className="lsq-pnote">con micas incluidas</div>
                     {(() => {
                       const basePrice = need === 'mono' ? lowestMonoPrice : lowestProgPrice;
+                      if (basePrice == null) return null;
                       const msi = getMsiInfo(basePrice);
                       return msi.n > 0 ? (
                         <div style={{ fontSize: '11px', color: '#047857', fontWeight: 600, marginTop: '4px' }}>
@@ -912,7 +908,7 @@ export default function LensConfiguratorModal({
                       <div className="lsq-opt-name">Una distancia</div>
                       <div className="lsq-opt-desc">Para ver de lejos, o solo para leer de cerca.</div>
                       <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--lsq-forest, #1e3a2b)', marginTop: '4px' }}>
-                        Desde ${lowestMonoPrice.toLocaleString('es-MX')} · con micas graduadas
+                        {lowestMonoPrice != null ? `Desde ${lowestMonoPrice.toLocaleString('es-MX')} · con micas graduadas` : 'Con micas graduadas'}
                       </div>
                     </div>
                     <div className="lsq-opt-radio">{need === 'mono' ? '✓' : ''}</div>
@@ -937,7 +933,7 @@ export default function LensConfiguratorModal({
                       </div>
                       {isAptoProg && (
                         <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--lsq-forest, #1e3a2b)', marginTop: '4px' }}>
-                          Desde ${lowestProgPrice.toLocaleString('es-MX')} · con micas graduadas
+                          {lowestProgPrice != null ? `Desde ${lowestProgPrice.toLocaleString('es-MX')} · con micas graduadas` : 'Con micas graduadas'}
                         </div>
                       )}
                     </div>
@@ -1506,7 +1502,7 @@ export default function LensConfiguratorModal({
                       {/* Opción Base (Estándar incluida) */}
                       <div
                         className={`lsq-addon-item ${selectedIdx === thinningOffer.base ? 'lsq-addon-on' : ''}`}
-                        onClick={() => setSelectedIdx(thinningOffer.base)}
+                        onClick={() => { setUserPickedIdx(thinningOffer.base); setSelectedIdx(thinningOffer.base); }}
                       >
                         <div className="lsq-addon-icon">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1523,7 +1519,7 @@ export default function LensConfiguratorModal({
                       {/* Opción Adelgazada recomendada u opcional */}
                       {(() => {
                         const offer = thinningOffer.offer;
-                        const diff = getMicaPriceVal(need, offer, selectedTrat, effRx.e, effRx.c) - getMicaPriceVal(need, thinningOffer.base, selectedTrat, effRx.e, effRx.c);
+                        const diff = thinningOffer.delta;
                         const offerNames: Record<string, string> = {
                           '1.6': 'Más delgada (1.60)',
                           '1.67': 'Más delgada y ligera (1.67)',
@@ -1532,7 +1528,7 @@ export default function LensConfiguratorModal({
                         return (
                           <div
                             className={`lsq-addon-item ${selectedIdx === offer ? 'lsq-addon-on' : ''}`}
-                            onClick={() => setSelectedIdx(offer)}
+                            onClick={() => { setUserPickedIdx(offer); setSelectedIdx(offer); }}
                           >
                             <div className="lsq-addon-icon">
                               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1581,7 +1577,7 @@ export default function LensConfiguratorModal({
                             Reduce el cansancio visual de pantallas (celular, computadora). Ideal si pasas muchas horas frente a ellas.
                           </div>
                         </div>
-                        <span className="lsq-addon-pr">{diffAzul > 0 ? `+$${diffAzul.toLocaleString('es-MX')}` : 'incluido'}</span>
+                        <span className="lsq-addon-pr">{diffAzul == null ? '...' : (diffAzul > 0 ? `+${diffAzul.toLocaleString('es-MX')}` : 'incluido')}</span>
                       </div>
 
                       {/* Fotocromático */}
@@ -1601,7 +1597,7 @@ export default function LensConfiguratorModal({
                             Se oscurece con el sol y se aclara en interiores: tus lentes y lentes de sol en uno solo.
                           </div>
                         </div>
-                        <span className="lsq-addon-pr">{diffFoto > 0 ? `+$${diffFoto.toLocaleString('es-MX')}` : 'incluido'}</span>
+                        <span className="lsq-addon-pr">{diffFoto == null ? '...' : (diffFoto > 0 ? `+${diffFoto.toLocaleString('es-MX')}` : 'incluido')}</span>
                       </div>
                     </div>
                   )}
@@ -1620,7 +1616,7 @@ export default function LensConfiguratorModal({
                   {/* Subtotal Total */}
                   <div className="lsq-total-row">
                     <span className="lsq-total-label">Subtotal · productos</span>
-                    <b className="lsq-total-val">${currentSummaryPricing.price.toLocaleString('es-MX')}</b>
+                    <b className="lsq-total-val">{currentSummaryPricing.price != null ? `${currentSummaryPricing.price.toLocaleString('es-MX')}` : (quoteLoading ? 'Calculando...' : '—')}</b>
                   </div>
 
                   {/* Banner de Meses Sin Intereses (MSI) */}
@@ -1661,9 +1657,36 @@ export default function LensConfiguratorModal({
                       >
                         Agendar valoración por WhatsApp
                       </a>
+                    ) : need !== 'frame' && quoteError ? (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
+                        <div style={{ fontSize: '13.5px', color: 'var(--lsq-navy)', background: '#fbf9f4', borderLeft: '2px solid #9a7b3e', padding: '10px 14px', lineHeight: 1.5 }}>
+                          {FALLBACK_QUOTE_MSG}
+                        </div>
+                        <a
+                          href={`https://wa.me/523316929111?text=${encodeURIComponent(`Hola Lensique, quiero cotizar ${frameDisplayName} con micas ${need === 'prog' ? 'progresivas' : 'monofocales'}.`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="lsq-btn-cta"
+                          style={{ textDecoration: 'none', background: '#166534', color: '#ffffff' }}
+                        >
+                          Escribir por WhatsApp (33 1692 9111)
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setQuoteRetryTick(t => t + 1)}
+                          style={{ background: 'transparent', border: '1px solid rgba(22,34,63,0.25)', borderRadius: '4px', padding: '10px', fontSize: '13.5px', cursor: 'pointer', color: '#16223f' }}
+                        >
+                          Intentar de nuevo
+                        </button>
+                      </div>
                     ) : (
-                      <button className="lsq-btn-cta" onClick={handleAddToCart}>
-                        Agregar al carrito
+                      <button
+                        className="lsq-btn-cta"
+                        onClick={handleAddToCart}
+                        disabled={need !== 'frame' && (!currentSummaryPricing.ready || quoteLoading)}
+                        style={need !== 'frame' && (!currentSummaryPricing.ready || quoteLoading) ? { opacity: 0.6, cursor: 'wait' } : undefined}
+                      >
+                        {need !== 'frame' && quoteLoading ? 'Calculando precio...' : 'Agregar al carrito'}
                       </button>
                     )}
                   </div>

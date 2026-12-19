@@ -17,8 +17,7 @@ import {
   type ContactLensSpecs
 } from '../lib/contactLensUtils';
 export { MP_BASE, MSI_RATE3, MSI_RATE6, MSI_T3, MSI_T6, charm, priceWithMP, getContactLensSpecs, type ContactLensSpecs };
-
-const API_BASE = window.location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://lensique-pos.onrender.com';
+import { POS_API_BASE as API_BASE } from '../lib/apiConfig';
 
 const DEFAULT_CARE_KIT = {
   id: 1446,

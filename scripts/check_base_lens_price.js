@@ -1,150 +1,67 @@
 import fs from 'fs';
 import path from 'path';
-import vm from 'vm';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const projectRoot = path.join(__dirname, '..');
 
-const htmlPath = path.join(__dirname, '..', 'public', 'asesor_zeiss.html');
-const html = fs.readFileSync(htmlPath, 'utf8');
-
-const scripts = html.match(/<script[\s\S]*?>([\s\S]*?)<\/script>/g);
-let scriptContent = '';
-if (scripts) {
-  for (const s of scripts) {
-    scriptContent += '\n' + s.replace(/<script[\s\S]*?>|<\/script>/g, '');
-  }
-}
-
-if (!scriptContent) {
-  console.error('No script tags found in asesor_zeiss.html');
-  process.exit(1);
-}
-
-const createStubElement = () => {
-  const el = {
-    style: {},
-    setAttribute: () => {},
-    getAttribute: () => null,
-    removeAttribute: () => {},
-    appendChild: (child) => child,
-    removeChild: (child) => child,
-    insertBefore: () => {},
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    classList: {
-      add: () => {},
-      remove: () => {},
-      toggle: () => {},
-      contains: () => false
-    },
-    querySelector: () => el,
-    querySelectorAll: () => [],
-    innerHTML: '',
-    innerText: '',
-    textContent: ''
-  };
-  return el;
-};
-
-const stubEl = createStubElement();
-
-const stubDoc = {
-  getElementById: () => stubEl,
-  querySelector: () => stubEl,
-  querySelectorAll: () => [],
-  createElement: () => createStubElement(),
-  createElementNS: () => createStubElement(),
-  createTextNode: () => stubEl,
-  addEventListener: () => {},
-  removeEventListener: () => {},
-  body: stubEl,
-  head: stubEl,
-  documentElement: stubEl
-};
-
-const loc = { search: '', hash: '', pathname: '', href: '', hostname: '', protocol: 'https:' };
-
-const sandbox = {
-  location: loc,
-  window: {
-    location: loc,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    scrollTo: () => {}
-  },
-  document: stubDoc,
-  console: console,
-  setTimeout: () => {},
-  requestAnimationFrame: () => {},
-  URLSearchParams: URLSearchParams,
-  global: {}
-};
-sandbox.global = sandbox;
-sandbox.window.document = stubDoc;
-sandbox.window.window = sandbox.window;
-sandbox.window.self = sandbox.window;
-sandbox.window.top = sandbox.window;
-
-const context = vm.createContext(sandbox);
-
-try {
-  vm.runInContext(`
-    try {
-      ${scriptContent}
-    } catch(e) {
-      console.log("EXEC ERROR", e);
-    }
-  `, context);
-} catch (e) {
-  console.log("VM ERROR", e);
-}
-
-const engine = sandbox.ZeissEngine || sandbox.window.ZeissEngine;
-if (!engine) {
-  console.error("No ZeissEngine found in asesor_zeiss.html");
-  process.exit(1);
-}
-
-const multFn = sandbox.multFor;
-if (!multFn) {
-  console.error("No multFor found in asesor_zeiss.html");
-  process.exit(1);
-}
-
-const defaultQuote = engine.cotizar({
-  tipo: "mono",
-  esf: 0,
-  cil: 0,
-  opcion: "chrome",
-  indice: "1.5"
-});
-
-if (!defaultQuote || !defaultQuote.disponible) {
-  console.error("Base quote is not available!");
-  process.exit(1);
-}
-
-const costoLista = defaultQuote.costoLista;
-const m = multFn(costoLista);
-const pvp = Math.round(costoLista * 1.16 * m / 50) * 50;
-
-console.log(`Calculated Base PVP from motor: $${pvp}`);
-
-const constantsPath = path.join(__dirname, '..', 'src', 'lib', 'constants.ts');
+// 1. Verify BASE_LENS_PRICE constant exists and is a valid positive integer
+const constantsPath = path.join(projectRoot, 'src', 'lib', 'constants.ts');
 const constantsContent = fs.readFileSync(constantsPath, 'utf8');
 const match = constantsContent.match(/export const BASE_LENS_PRICE\s*=\s*(\d+);/);
 if (!match) {
-  console.error("BASE_LENS_PRICE not found in src/lib/constants.ts");
+  console.error('ERROR: BASE_LENS_PRICE not found in src/lib/constants.ts');
   process.exit(1);
 }
-
 const definedBasePrice = parseInt(match[1], 10);
-
-if (pvp !== definedBasePrice) {
-  console.error(`ERROR: BASE_LENS_PRICE in constants.ts is $${definedBasePrice}, but motor calculated $${pvp}`);
+if (isNaN(definedBasePrice) || definedBasePrice <= 0) {
+  console.error(`ERROR: BASE_LENS_PRICE invalid: ${definedBasePrice}`);
   process.exit(1);
 }
 
-console.log(`✅ BASE_LENS_PRICE ($${definedBasePrice}) validado correctamente con el motor de ZEISS.`);
+// 2. Security guard: ensure NO cost tables, multipliers, margin formulas, or localhost URLs exist in public/ or src/
+const forbiddenTokens = [
+  'MONO_COST',
+  'PROG_BASE_COST',
+  'PRICING_TRAMOS',
+  'multFor',
+  'ZeissEngine',
+  'costoLista',
+  'costoIva',
+  'localhost:3000'
+];
+
+const scanDirs = [
+  path.join(projectRoot, 'public'),
+  path.join(projectRoot, 'src')
+];
+
+const violations = [];
+
+function walk(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walk(full);
+    } else if (/\.(ts|tsx|js|mjs|cjs|html)$/i.test(entry.name)) {
+      const content = fs.readFileSync(full, 'utf8');
+      for (const token of forbiddenTokens) {
+        if (content.includes(token)) {
+          violations.push(`${path.relative(projectRoot, full)} contains forbidden token "${token}"`);
+        }
+      }
+    }
+  }
+}
+
+for (const d of scanDirs) walk(d);
+
+if (violations.length > 0) {
+  console.error('❌ SECURITY CHECK FAILED — Sensitive pricing data or test URL found in frontend:');
+  for (const v of violations) console.error('  - ' + v);
+  process.exit(1);
+}
+
+console.log(`✅ BASE_LENS_PRICE ($${definedBasePrice}) y auditoría de seguridad frontend validados (0 costos/márgenes/localhost expuestos).`);
